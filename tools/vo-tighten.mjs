@@ -9,6 +9,8 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { loadWords, pauseKind } from "./lib/words.mjs";
+// ffmpeg 7+ reads the graph file with -/filter_complex; ffmpeg 6 (Ubuntu 24.04 apt) only knows -filter_complex_script
+const FC_FLAG = /ffmpeg version (\d+)/.exec(execFileSync("ffmpeg", ["-version"]).toString())?.[1] >= 7 ? "-/filter_complex" : "-filter_complex_script";
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? Number(args[i + 1]) : d; };
@@ -49,7 +51,7 @@ keep.push([p, dur]);
 const graph = keep.map(([a, b], i) => `[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=0.006,afade=t=out:st=${Math.max(0, b - a - 0.006).toFixed(4)}:d=0.006[k${i}]`);
 graph.push(`${keep.map((_, i) => `[k${i}]`).join("")}concat=n=${keep.length}:v=0:a=1[o]`);
 fs.writeFileSync(out + ".graph.txt", graph.join(";\n"));
-execFileSync("ffmpeg", ["-v", "error", "-y", "-i", inp, "-/filter_complex", out + ".graph.txt", "-map", "[o]", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s24le", out], { stdio: "inherit" });
+execFileSync("ffmpeg", ["-v", "error", "-y", "-i", inp, FC_FLAG, out + ".graph.txt", "-map", "[o]", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s24le", out], { stdio: "inherit" });
 fs.rmSync(out + ".graph.txt");
 // shift every word by the silence removed before it
 const shift = (t) => cuts.reduce((x, [a, b]) => x + (b <= t ? b - a : a < t ? t - a : 0), 0);
