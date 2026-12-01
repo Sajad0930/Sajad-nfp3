@@ -306,7 +306,7 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
             const x = -100 + i * 240;
             return <path key={i} d={`M${x},${slope(x) + 30 + (i % 3) * 30} L${x + 260},${slope(x + 260) + 34 + (i % 3) * 30}`} stroke="#A9BDF2" strokeWidth={10 + (i % 2) * 8} strokeLinecap="round" />;
           })}
-          <Hero p={p} t={t} color={C.ink} />
+          <Hero p={p} t={t} dim={0.62} rim="#BFD4FF" />
         </g>
         {Array.from({ length: 60 }, (_, i) => {
           const x = ((rnd(i) * 2200 - t * (500 + rnd(i * 3) * 600)) % 2200 + 2200) % 2200 - 100;
@@ -324,7 +324,7 @@ const DawnSky: React.FC<{ k: number; bright?: number }> = ({ k, bright = 0 }) =>
 );
 const summitKeys: [number, Partial<HPose>][] = [
   [0, { x: 900, y: 0, s: 0.78, torso: 2, wind: 0.8, bow: 1, aF: [10, 4], aB: [-8, 6] }],
-  [22.9, { aF: [82, 0], aB: [40, 60], head: -4 }],
+  [22.9, { aF: [92, 0], aB: [40, 60], head: -10 }],
   [23.8, { arrow: true, aB: [70, 110], draw: 0.15 }],
   [24.6, { draw: 0.85, aB: [70, 150], torso: -4 }],
 ];
@@ -352,14 +352,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             <Cloud x={1650} y={860} s={1.4} fill={C.cream} shade="#E7B98C" />
             <path d={`M300,1200 L860,${PEAK_Y} L940,${PEAK_Y - 14} L1020,${PEAK_Y} L1700,1200 Z`} fill={C.violet} />
             <path d={`M860,${PEAK_Y} L940,${PEAK_Y - 14} L1020,${PEAK_Y} L990,${PEAK_Y + 60} L940,${PEAK_Y + 30} L900,${PEAK_Y + 70} Z`} fill="#8D9BF0" />
-            <Hero p={p} t={t} color={C.ink} rim={C.sun} />
+            <Hero p={p} t={t} dim={0.9} rim={C.sun} />
           </Cam>
         </Svg>
       </AbsoluteFill>
     );
   }
   // the close shot: shoulders, bow and string against the huge sun
-  const cp: HPose = { ...p, x: 760, y: 900, s: 2.2, wind: 0.3, lF: [4, 2], lB: [-4, 2] };
+  const cp: HPose = { ...p, x: 860, y: 790, s: 2.2, wind: 0.3, lF: [4, 2], lB: [-4, 2] };
   const tremble = Math.sin(t * 40) * 3 * ramp(t, 26.8, RELEASE);
   cp.x += tremble;
   return (
@@ -369,7 +369,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
           <DawnSky k={1} />
           <circle cx={1060} cy={560} r={600} fill="url(#sunHalo)" />
           <circle cx={1060} cy={560} r={400} fill={C.sun} />
-          <Hero p={cp} t={t} color={C.ink} rim={C.sun} />
+          <Hero p={cp} t={t} dim={0.92} rim={C.sun} />
         </Cam>
       </Svg>
     </AbsoluteFill>
@@ -397,9 +397,9 @@ export const SceneF: React.FC<{ t: number }> = ({ t }) => {
           <path d={`M300,1200 L860,${PEAK_Y} L940,${PEAK_Y - 14} L1020,${PEAK_Y} L1700,1200 Z`} fill={C.violet} />
           <path d={`M860,${PEAK_Y} L940,${PEAK_Y - 14} L1020,${PEAK_Y} L990,${PEAK_Y + 60} L940,${PEAK_Y + 30} L900,${PEAK_Y + 70} Z`} fill="#8D9BF0" />
           <g opacity={1 - fade}>
-            <Hero p={p} t={t} color={C.ink} rim={C.sun} />
+            <Hero p={p} t={t} dim={0.9} rim={C.sun} />
           </g>
-          {fade > 0 && fade < 1 && <Hero p={p} t={t} color="#FFF4D2" glow={Math.sin(fade * Math.PI)} />}
+          {fade > 0 && fade < 1 && <Hero p={p} t={t} mode="light" glow={Math.sin(fade * Math.PI)} />}
           {/* light flakes leaving him, drifting up and right with the wind */}
           {Array.from({ length: 40 }, (_, i) => {
             const st = RELEASE + 0.5 + rnd(i) * 1.6;
