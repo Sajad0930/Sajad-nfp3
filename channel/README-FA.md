@@ -63,3 +63,19 @@
 ## برای ویدیوهای بعدی
 - هر ویدیو: عنوان + تامبنیل هماهنگ (مهارت youtube-title-thumbnail-fa)، منبع تاریخی در توضیحات، هشتگ‌های ثابت `#تاریخ_ایران` و `#کاروانسرا`.
 - شورت (عمودی): از هر ویدیو یک نسخه‌ی ۹:۱۶ زیر ۶۰ ثانیه هم می‌شود ساخت.
+
+---
+
+## پرامپت لوگو برای ChatGPT (به‌جای لوگوی کدی)
+نسبت تصویر را **مربع (1:1)** بگذار. اسم «کاروانسرا» را **داخل تصویر نخواه** (هوش مصنوعی حروف فارسی را خراب می‌کند)؛ اسم کانال کنار لوگو نوشته می‌شود.
+
+### گزینه‌ی ۱ · نشان کاروانسرا و شتر
+```
+A round YouTube channel logo badge, bold and simple so it reads at tiny sizes. Inside a warm crimson circle with a thin gold ring: a cute cartoon camel with a big round head, small black dot eyes and a gentle smile, carrying a small glowing brass lantern on its saddle, standing in front of a Persian caravanserai arched gateway with turquoise and gold tile patterns around the arch, a few stars in a deep-blue night sky behind. Hand-drawn cartoon storybook style with clean thick dark ink outlines, soft watercolor-like colours, warm amber lantern light, a strong clear silhouette and high contrast. Centered composition with generous margin inside the circle. Plain flat background outside the circle. No lettering anywhere. Square 1:1 composition.
+```
+
+### گزینه‌ی ۲ · قصه‌گوی کاروانسرا (کاراکتر کانال)
+```
+A round YouTube channel logo badge, bold and simple so it reads at tiny sizes. Inside a deep-blue night circle with a thin gold ring: a cute cartoon old storyteller with a big round head, small black dot eyes, a long grey beard and a white turban, wearing a warm red robe, sitting by a small campfire and raising one hand mid-story, his face lit warmly by the fire, a sleeping cartoon camel curled behind him and a Persian caravanserai arch softly visible in the background. Hand-drawn cartoon storybook style with clean thick dark ink outlines, soft watercolor-like colours, warm firelight against cool night blue, a strong clear silhouette and high contrast. Centered composition with generous margin inside the circle. Plain flat background outside the circle. No lettering anywhere. Square 1:1 composition.
+```
+> اگر ChatGPT متن یا حروف اضافه کرد، بگو: «Remove all text and letters, keep everything else the same.»

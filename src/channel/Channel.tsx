@@ -50,18 +50,41 @@ export const Avatar: React.FC = () => {
   );
 };
 
+/** a strip of Persian tile diamonds */
+const Tiles: React.FC<{ w: number; y: number }> = ({ w, y }) => (
+  <g>
+    <rect x={0} y={y} width={w} height={34} fill={C.deep} />
+    {Array.from({ length: Math.ceil(w / 40) }, (_, i) => (
+      <g key={i}>
+        <rect x={i * 40 + 11} y={y + 6} width={18} height={18} transform={`rotate(45 ${i * 40 + 20} ${y + 15})`} fill={i % 2 ? "#2A8F9A" : C.gold} />
+        <circle cx={i * 40 + 40} cy={y + 17} r={3.5} fill={C.cream} />
+      </g>
+    ))}
+    <line x1={0} y1={y} x2={w} y2={y} stroke={C.gold} strokeWidth={3} />
+    <line x1={0} y1={y + 34} x2={w} y2={y + 34} stroke={C.gold} strokeWidth={3} />
+  </g>
+);
 export const Banner: React.FC = () => {
   useFonts();
+  const PW = 1320, PH = 360; // panel well inside the 1546×423 all-devices safe area
   return (
     <AbsoluteFill style={{ background: C.deep }}>
-      <Img src={staticFile("v05/f08.png")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "saturate(1.05) brightness(0.8)" }} />
-      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(30,12,6,0.15) 0%, rgba(30,12,6,0.55) 50%, rgba(30,12,6,0.15) 100%)" }} />
-      {/* everything that matters inside the centre 1546×423 */}
-      <div style={{ position: "absolute", left: (2560 - 1546) / 2, top: (1440 - 423) / 2, width: 1546, height: 423, display: "flex", alignItems: "center", justifyContent: "center", gap: 40, direction: "rtl" }}>
-        <svg width={300} height={300} viewBox="-220 -230 440 440"><Mark /></svg>
-        <div style={{ textAlign: "right" }}>
-          <div style={{ fontFamily: NUM, fontSize: 190, lineHeight: 1.05, color: C.cream, textShadow: OUT }}>کاروانسرا</div>
-          <div style={{ fontFamily: BLACK, fontSize: 60, color: C.yellow, textShadow: OUT, marginTop: 6 }}>قصه‌های ایران، کارتونی و کوتاه</div>
+      <Img src={staticFile("v05/f08.png")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "saturate(1.15) brightness(1.0)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(30,12,6,0.0) 30%, rgba(30,12,6,0.45) 100%)" }} />
+      <div style={{ position: "absolute", left: (2560 - PW) / 2, top: (1440 - PH) / 2, width: PW, height: PH }}>
+        <svg width={PW} height={PH} style={{ position: "absolute", inset: 0 }}>
+          <rect x={0} y={0} width={PW} height={PH} rx={28} fill="rgba(36,14,8,0.78)" stroke={C.gold} strokeWidth={5} />
+          <g clipPath="inset(0 round 28px)">
+            <Tiles w={PW} y={10} />
+            <Tiles w={PW} y={PH - 44} />
+          </g>
+        </svg>
+        <div style={{ position: "absolute", inset: "44px 60px", display: "flex", alignItems: "center", justifyContent: "center", gap: 46, direction: "rtl" }}>
+          <div style={{ textAlign: "center" }}>
+            <div style={{ fontFamily: NUM, fontSize: 176, lineHeight: 1.0, color: C.cream, textShadow: `0 7px 0 ${C.ink}` }}>کاروانسرا</div>
+            <div style={{ fontFamily: BLACK, fontSize: 54, color: C.yellow, marginTop: 14, textShadow: `0 4px 0 ${C.ink}` }}>قصه‌های ایران، کارتونی و کوتاه</div>
+          </div>
+          <svg width={230} height={230} viewBox="-220 -230 440 440"><Mark /></svg>
         </div>
       </div>
     </AbsoluteFill>
