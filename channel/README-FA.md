@@ -79,3 +79,31 @@ A round YouTube channel logo badge, bold and simple so it reads at tiny sizes. I
 A round YouTube channel logo badge, bold and simple so it reads at tiny sizes. Inside a deep-blue night circle with a thin gold ring: a cute cartoon old storyteller with a big round head, small black dot eyes, a long grey beard and a white turban, wearing a warm red robe, sitting by a small campfire and raising one hand mid-story, his face lit warmly by the fire, a sleeping cartoon camel curled behind him and a Persian caravanserai arch softly visible in the background. Hand-drawn cartoon storybook style with clean thick dark ink outlines, soft watercolor-like colours, warm firelight against cool night blue, a strong clear silhouette and high contrast. Centered composition with generous margin inside the circle. Plain flat background outside the circle. No lettering anywhere. Square 1:1 composition.
 ```
 > اگر ChatGPT متن یا حروف اضافه کرد، بگو: «Remove all text and letters, keep everything else the same.»
+
+---
+
+## شرح کانال (About) — دو نسخه، کپی کن
+### نسخه‌ی کامل
+```
+🐪 به کاروانسرا خوش اومدی!
+
+قدیم‌ها مسافرها شب‌ها توی کاروانسرا دور آتیش جمع می‌شدن و قصه می‌گفتن؛ قصه‌ی پادشاه‌ها و پهلوون‌ها، آدم‌های معمولی که کارهای بزرگ کردن، و افسانه‌هایی که سینه‌به‌سینه به ما رسیده.
+
+اینجا هم همین کار رو می‌کنیم، فقط با کارتون:
+📜 قصه‌های واقعی تاریخ ایران، کوتاه و به زبون ساده
+🏹 افسانه‌ها و اسطوره‌های ایرانی، از آرش کمانگیر تا سیمرغ
+✨ آدم‌هایی که کمتر اسمشون رو شنیدی، ولی مسیر تاریخ رو عوض کردن
+
+هر قصه منبع داره؛ منبع‌ها رو توی توضیحات هر ویدیو بخون.
+
+اگه قصه دوست داری، سابسکرایب کن و زنگوله رو بزن تا قصه‌ی بعدی رو از دست ندی. 🔔
+پیشنهاد قصه‌ی بعدی رو هم توی کامنت‌ها بنویس!
+```
+
+### نسخه‌ی کوتاه (برای جاهایی که جا کمه)
+```
+🐪 کاروانسرا: قصه‌های واقعی تاریخ و افسانه‌های ایران، کارتونی، کوتاه و به زبون ساده. هر قصه با منبع.
+```
+
+**کلمه‌های کلیدی کانال** (YouTube Studio ← Settings ← Channel ← Keywords):
+`تاریخ ایران, قصه تاریخی, افسانه های ایرانی, کارتون تاریخی, تاریخ به زبان ساده, شاهنامه, اسطوره, کاروانسرا`
