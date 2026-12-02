@@ -179,6 +179,86 @@ export const Video05: React.FC = () => {
   );
 };
 
+// ───────────────────────────── vertical Short (9:16): each 16:9 picture shown full height, the camera slides
+// across it from cx0 to cx1 (centre of view, as a fraction of the picture's width)
+const IMG_W = (1920 * 1672) / 941; // picture width when its height fills 1920
+const VSHOTS: Record<string, [number, number, number]> = {
+  // id: [cx0, cx1, zoom]
+  f01: [0.3, 0.35, 1.05], f02: [0.4, 0.52, 1.0], f03: [0.2, 0.46, 1.0], f04: [0.55, 0.8, 1.0],
+  f05: [0.27, 0.76, 1.0], f06: [0.42, 0.56, 1.06], f07: [0.38, 0.44, 1.04], f08: [0.22, 0.56, 1.0],
+};
+const VPicture: React.FC<{ id: string; k: number }> = ({ id, k }) => {
+  const [c0, c1, z] = VSHOTS[id];
+  const c = c0 + (c1 - c0) * ease(k);
+  const left = 540 - c * IMG_W;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", background: "#2a241c" }}>
+      <Img src={staticFile(`v05/${id}.png`)} style={{ position: "absolute", maxWidth: "none", maxHeight: "none", height: 1920, width: IMG_W, left: Math.min(0, Math.max(1080 - IMG_W, left)), top: 0, transform: `scale(${1 + (z - 1) * ease(k)})`, transformOrigin: "50% 45%" }} />
+    </AbsoluteFill>
+  );
+};
+const VCard: React.FC<{ t: number }> = ({ t }) => {
+  const k = Math.min(1, (t - CARD_A) / 0.18);
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={1920} viewBox="420 0 1080 1080" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", inset: 0 }}>
+        {PAPER.map((tr, i) => {
+          const v = Math.round(255 * tr.g);
+          return <path key={i} d={tr.d} fill={`rgb(${v},${v - 2},${v - 6})`} stroke={`rgb(${v},${v - 2},${v - 6})`} strokeWidth={1} />;
+        })}
+      </svg>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${1.25 - 0.25 * k})`, opacity: k }}>
+        <div style={{ direction: "rtl", textAlign: "center", fontFamily: BLACK, fontSize: 128, lineHeight: 1.25, color: "#FFFFFF", textShadow: "0 0 2px #1b1b1b, 5px 6px 0 #1b1b1b, -2px -2px 0 #1b1b1b, 2px -2px 0 #1b1b1b, -2px 2px 0 #1b1b1b, 2px 2px 0 #1b1b1b" }}>
+          مسگری که
+          <br />
+          <span style={{ color: "#F5C518" }}>پادشاه</span> شد
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+const VSubs: React.FC<{ t: number }> = ({ t }) => {
+  if (t >= CARD_A && t < S(2) - 0.08) return null;
+  const c = CHUNKS.find((x) => t >= x.a && t < x.b);
+  if (!c) return null;
+  const k = Math.min(1, (t - c.a) / 0.1);
+  return (
+    <div style={{ position: "absolute", left: 60, right: 60, top: 1240, display: "flex", justifyContent: "center", opacity: k, transform: `scale(${0.92 + 0.08 * k})` }}>
+      <div style={{ direction: "rtl", textAlign: "center", fontFamily: BLACK, fontSize: 76, lineHeight: 1.3, color: "#fff", textShadow: "0 0 2px #111, 4px 5px 0 #111, -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 2px 2px 0 #111" }}>
+        {c.ws.map((w, i) => (
+          <span key={i} style={{ color: KEY.some((kk) => w.w.includes(kk)) ? "#F5C518" : "#fff" }}>
+            {w.w.replace(/[،.؟:]$/, "")}
+            {i < c.ws.length - 1 ? " " : ""}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+export const Short05: React.FC = () => {
+  useFont();
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      {SHOTS.map(([id, a], i) => {
+        const b = i + 1 < SHOTS.length ? SHOTS[i + 1][1] : DUR;
+        const from = Math.round(a * FPS), len = Math.max(1, Math.round(b * FPS) - from);
+        return (
+          <Sequence key={id} from={from} durationInFrames={len} layout="none">
+            {id === "card" ? <VCard t={t} /> : <VPicture id={id} k={(t - a) / (b - a)} />}
+          </Sequence>
+        );
+      })}
+      <VSubs t={t} />
+      {t > DUR - 0.5 && <AbsoluteFill style={{ background: "#000", opacity: (t - (DUR - 0.5)) / 0.5 }} />}
+    </AbsoluteFill>
+  );
+};
+
 export const V05Compositions: React.FC = () => (
-  <Composition id="V05-Silent" component={Video05} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
+  <>
+    <Composition id="V05-Silent" component={Video05} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="V05-Short" component={Short05} durationInFrames={FRAMES} fps={FPS} width={1080} height={1920} />
+  </>
 );
