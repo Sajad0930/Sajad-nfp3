@@ -1,4 +1,6 @@
-# کانال سجاد
+# کانال سجاد · یوتیوب «کاروانسرا» (@karvansarastory)
+- شعار: قصه‌های ایران، کارتونی و کوتاه · لوگو، بنر، تامبنیل و راهنما: `channel/` (کد: `src/channel/Channel.tsx`)
+- اولین ویدیو: V05 «چرا یعقوب لیث شعر عربی رو نخواست؟» با تامبنیل «چرا باید گفت؟»
 ## صداها
 - **دیالوگ پسر و ربات:** پسر = Mahdi - Casual (`jO8chWDeAKu6AWkECR5R`)، ربات = Bellina - Warm Storyteller (`KPTDcBBdae2ZX9Geppxb`). eleven_v4، stability ۰.۳۵.
 
