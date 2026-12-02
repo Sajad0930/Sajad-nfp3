@@ -18,7 +18,9 @@ const L = { torso: 120, neck: 10, headR: 62, upper: 66, fore: 62, thigh: 86, shi
 const rad = (d: number) => (d * Math.PI) / 180;
 const dn = (p: [number, number], a: number, len: number): [number, number] => [p[0] + Math.sin(rad(a)) * len, p[1] + Math.cos(rad(a)) * len];
 
-export const Stick: React.FC<{ p: SPose; t?: number }> = ({ p, t = 0 }) => {
+export type Kind = "mascot" | "person" | "conductor" | "girl" | "stranger";
+export const Stick: React.FC<{ p: SPose; t?: number; kind?: Kind; hat?: string; opacity?: number }> = ({ p, t = 0, kind = "mascot", hat, opacity = 1 }) => {
+  const INKc = kind === "stranger" ? "#05060C" : INK;
   const up = (len: number): [number, number] => [Math.sin(rad(p.torso)) * len, -Math.cos(rad(p.torso)) * len];
   const sh = up(L.torso);
   const neck = up(L.torso + L.neck);
@@ -31,26 +33,56 @@ export const Stick: React.FC<{ p: SPose; t?: number }> = ({ p, t = 0 }) => {
   const flick = 1 + 0.04 * Math.sin(t * 13) * Math.sin(t * 7.1);
   const ex = 14 + p.look * 14;
   return (
-    <g transform={`translate(${p.x},${p.y}) scale(${p.dir * p.s},${p.s})`}>
+    <g opacity={opacity} transform={`translate(${p.x},${p.y}) scale(${p.dir * p.s},${p.s})`}>
+      {kind === "stranger" && <path d={`M${sh[0] - 34},${sh[1] - 6} L${sh[0] + 34},${sh[1] - 6} L52,150 L-52,150 Z`} fill="#090A12" />}
       {lh && p.glow > 0 && <circle cx={lh[0]} cy={lh[1] + 30} r={330 * flick} fill="url(#lanternGlow)" opacity={p.glow} />}
+      {/* rim light under the ink lines (readable on dark backgrounds) */}
+      {kind !== "stranger" && (
+        <g stroke="#DCE6FF" strokeOpacity={0.55} strokeWidth={17} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d={path(lB)} />
+          <path d={path(aB)} />
+          <line x1={0} y1={0} x2={neck[0]} y2={neck[1]} />
+          <path d={path(lF)} />
+          <path d={path(aF)} />
+        </g>
+      )}
       {/* body: thin ink lines */}
-      <path d={path(lB)} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={path(aB)} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1={0} y1={0} x2={neck[0]} y2={neck[1]} stroke={INK} strokeWidth={10} strokeLinecap="round" />
-      <path d={path(lF)} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={path(lB)} stroke={INKc} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={path(aB)} stroke={INKc} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1={0} y1={0} x2={neck[0]} y2={neck[1]} stroke={INKc} strokeWidth={10} strokeLinecap="round" />
+      <path d={path(lF)} stroke={INKc} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       {/* scarf: a small red knot at the neck, tail in the wind */}
-      <path d={`M${sh[0] - 14},${sh[1] + 6} L${sh[0] + 14},${sh[1] + 4}`} stroke="#C7302B" strokeWidth={12} strokeLinecap="round" />
-      <path d={`M${sh[0] - 8},${sh[1] + 8} q-18,${20 + Math.sin(t * 8) * 4} -34,${26}`} stroke="#C7302B" strokeWidth={10} fill="none" strokeLinecap="round" />
+      {(kind === "mascot" || kind === "girl") && (
+        <>
+          <path d={`M${sh[0] - 14},${sh[1] + 6} L${sh[0] + 14},${sh[1] + 4}`} stroke={kind === "girl" ? "#E8B04A" : "#C7302B"} strokeWidth={12} strokeLinecap="round" />
+          <path d={`M${sh[0] - 8},${sh[1] + 8} q-18,${20 + Math.sin(t * 8) * 4} -34,${26}`} stroke={kind === "girl" ? "#E8B04A" : "#C7302B"} strokeWidth={10} fill="none" strokeLinecap="round" />
+        </>
+      )}
       {/* head */}
       <g transform={`translate(${hc[0]},${hc[1]}) rotate(${p.head})`}>
-        <circle r={L.headR} fill="#FBFBF8" stroke={INK} strokeWidth={6} />
+        {kind === "girl" && <path d={`M${-L.headR + 6},-10 Q${-L.headR - 30},10 ${-L.headR - 18},60`} stroke="#3B2A20" strokeWidth={18} fill="none" strokeLinecap="round" />}
+        <circle r={L.headR} fill={kind === "stranger" ? "#0B0C14" : "#FBFBF8"} stroke={INKc} strokeWidth={6} />
         {lh && <circle r={L.headR - 3} fill="#FFB547" opacity={0.18 * p.glow} />}
+        {kind === "conductor" && (
+          <g>
+            <path d={`M${-L.headR + 2},-22 L${-L.headR + 8},${-L.headR - 6} L${L.headR - 8},${-L.headR - 6} L${L.headR - 2},-22 Z`} fill="#1E2A4A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <path d="M-10,-22 L74,-14 L66,-4 L-6,-12 Z" fill="#111827" stroke={INK} strokeWidth={4} />
+            <circle cx={0} cy={-46} r={7} fill="#E8B04A" />
+          </g>
+        )}
+        {kind === "person" && hat && (
+          <path d={`M${-L.headR + 4},-16 Q${-L.headR + 8},${-L.headR - 24} 0,${-L.headR - 26} Q${L.headR - 8},${-L.headR - 24} ${L.headR - 4},-16 Z`} fill={hat} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        )}
+        {kind === "girl" && <circle cx={-L.headR + 4} cy={-L.headR + 22} r={12} fill="#E8B04A" stroke={INK} strokeWidth={4} />}
+        {kind === "mascot" && (<>
         {/* beanie: red knit cap with a folded cuff and a pompom */}
         <path d={`M${-L.headR + 4},-18 Q${-L.headR + 8},${-L.headR - 30} 0,${-L.headR - 34} Q${L.headR - 8},${-L.headR - 30} ${L.headR - 4},-18 Z`} fill="#C7302B" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         <rect x={-L.headR + 2} y={-30} width={(L.headR - 2) * 2} height={22} rx={10} fill="#A8231F" stroke={INK} strokeWidth={6} />
         {[-40, -20, 0, 20, 40].map((x) => <line key={x} x1={x} y1={-27} x2={x} y2={-12} stroke="#7E1714" strokeWidth={3} />)}
         <circle cx={-6} cy={-L.headR - 38} r={15} fill="#EDE6DA" stroke={INK} strokeWidth={5} />
+        </>)}
         {/* face */}
+        {kind !== "stranger" && (<>
         <ellipse cx={ex - 18} cy={10} rx={6.5} ry={Math.max(1, 9 * p.eyes)} fill={INK} />
         <ellipse cx={ex + 18} cy={10} rx={6.5} ry={Math.max(1, 9 * p.eyes)} fill={INK} />
         {Math.abs(p.brow) > 0.05 && (
@@ -60,6 +92,8 @@ export const Stick: React.FC<{ p: SPose; t?: number }> = ({ p, t = 0 }) => {
           </>
         )}
         {p.mouth >= 1.5 ? <ellipse cx={ex} cy={36} rx={9} ry={11} fill={INK} /> : <path d={`M${ex - 12},34 Q${ex},${34 + p.mouth * 12} ${ex + 12},34`} stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />}
+        </>)}
+        {kind === "stranger" && <path d={`M${-L.headR - 6},-4 Q0,${-L.headR - 40} ${L.headR + 6},-4 L${L.headR + 24},4 L${-L.headR - 24},4 Z`} fill="#05060C" />}
       </g>
       {/* lantern */}
       {lh && (
@@ -72,7 +106,7 @@ export const Stick: React.FC<{ p: SPose; t?: number }> = ({ p, t = 0 }) => {
           <rect x={-18} y={50} width={36} height={8} rx={3} fill="#3B3A40" stroke={INK} strokeWidth={3} />
         </g>
       )}
-      <path d={path(aF)} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={path(aF)} stroke={INKc} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </g>
   );
 };
@@ -154,3 +188,10 @@ export const MascotCompositions: React.FC = () => (
     <Composition id="Mascot-Scene" component={MascotScene} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>
 );
+
+/** walk / run cycle for the stick figures (phase in cycles) */
+export const sStride = (ph: number, run = 0): Partial<SPose> => {
+  const a = Math.sin(ph * Math.PI * 2), c = Math.cos(ph * Math.PI * 2);
+  const amp = 22 + 20 * run;
+  return { lF: [a * amp, Math.max(0, -c) * (28 + 50 * run) + 4], lB: [-a * amp, Math.max(0, c) * (28 + 50 * run) + 4], aB: [a * amp * 0.8, 12 + 40 * run], torso: 4 + 12 * run };
+};
