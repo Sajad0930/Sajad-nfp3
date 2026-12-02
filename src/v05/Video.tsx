@@ -12,7 +12,7 @@ const BLACK = "V05Black";
 
 /** which file each shot has: "png" / "jpg" / "webp" / null (placeholder) */
 export const SHOT_SRC: Record<string, "png" | "jpg" | "webp" | null> = {
-  f01: null, f02: null, f03: null, f04: null, f05: null, f06: null, f07: null, f08: null,
+  f01: "png", f02: "png", f03: "png", f04: "png", f05: "png", f06: "png", f07: "png", f08: "png",
 };
 
 type W = { w: string; s: number; e: number; line: number };
@@ -23,15 +23,15 @@ const at = (line: number, txt: string) => WORDS.find((w) => w.line === line && w
 // [id, start, zoom from→to, pan x px (over the shot), focus x/y (0..1)]
 const CARD_A = VO.segs.find((s) => s.n === 1)!.end + 0.08;
 const SHOTS: [string, number, [number, number], number, [number, number]][] = [
-  ["f01", 0, [1.0, 1.12], -30, [0.4, 0.55]],
+  ["f01", 0, [1.0, 1.12], -30, [0.33, 0.45]],
   ["card", CARD_A, [1, 1], 0, [0.5, 0.5]],
   ["f02", S(2) - 0.08, [1.12, 1.0], 20, [0.5, 0.5]],
-  ["f03", S(3) - 0.08, [1.0, 1.1], 60, [0.3, 0.5]],
-  ["f04", at(3, "بخش") - 0.15, [1.05, 1.18], 0, [0.65, 0.6]],
-  ["f05", S(4) - 0.08, [1.0, 1.08], -40, [0.6, 0.5]],
-  ["f06", S(5) - 0.1, [1.08, 1.2], 0, [0.6, 0.4]],
-  ["f07", S(6) - 0.08, [1.0, 1.1], 20, [0.5, 0.5]],
-  ["f08", S(7) - 0.08, [1.15, 1.0], 0, [0.3, 0.5]],
+  ["f03", S(3) - 0.08, [1.0, 1.1], 40, [0.25, 0.4]],
+  ["f04", at(3, "بخش") - 0.15, [1.0, 1.16], 0, [0.75, 0.68]],
+  ["f05", S(4) - 0.08, [1.0, 1.08], -30, [0.5, 0.5]],
+  ["f06", S(5) - 0.1, [1.04, 1.16], 0, [0.55, 0.42]],
+  ["f07", S(6) - 0.08, [1.0, 1.1], 20, [0.5, 0.12]],
+  ["f08", S(7) - 0.08, [1.15, 1.0], 0, [0.4, 0.5]],
 ];
 const ease = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));
 
