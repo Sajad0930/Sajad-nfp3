@@ -107,10 +107,35 @@ export const Thumb05: React.FC = () => {
   );
 };
 
+/** the user's GPT thumbnail art + our Persian title (GPT can't letter Persian reliably) */
+const ThumbGPT: React.FC<{ img: string; layout: "a" | "b" }> = ({ img, layout }) => {
+  useFonts();
+  const a = layout === "a";
+  return (
+    <AbsoluteFill style={{ background: C.ink }}>
+      <Img src={staticFile(img)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "saturate(1.12) contrast(1.06)" }} />
+      <AbsoluteFill style={{ background: a ? "linear-gradient(90deg, rgba(10,8,30,0.72) 0%, rgba(10,8,30,0.35) 38%, rgba(10,8,30,0) 55%)" : "linear-gradient(180deg, rgba(10,8,30,0.7) 0%, rgba(10,8,30,0.2) 34%, rgba(10,8,30,0) 50%)" }} />
+      {a ? (
+        <div style={{ position: "absolute", left: 28, top: 36, width: 520, direction: "rtl", textAlign: "center", fontFamily: BLACK, lineHeight: 1.08, color: "#fff", textShadow: OUT }}>
+          <div style={{ fontSize: 128 }}>چرا باید</div>
+          <div style={{ fontSize: 176, color: C.yellow }}>گفت؟</div>
+        </div>
+      ) : (
+        <div style={{ position: "absolute", left: 24, top: 18, width: 760, direction: "rtl", textAlign: "center", fontFamily: BLACK, fontSize: 112, color: "#fff", textShadow: OUT, whiteSpace: "nowrap" }}>
+          چرا باید <span style={{ color: C.yellow }}>گفت؟</span>
+        </div>
+      )}
+      <div style={{ position: "absolute", left: a ? 64 : 40, top: a ? 596 : 600, padding: "6px 24px", background: C.red, borderRadius: 14, direction: "rtl", fontFamily: BLACK, fontSize: 46, color: C.cream, boxShadow: `0 5px 0 ${C.ink}` }}>یعقوب لیث</div>
+    </AbsoluteFill>
+  );
+};
+
 export const ChannelCompositions: React.FC = () => (
   <>
     <Composition id="Channel-Avatar" component={Avatar} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="Channel-Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
     <Composition id="V05-Thumb" component={Thumb05} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="V05-ThumbA" component={ThumbGPT} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ img: "v05/thumb-a.png", layout: "a" as const }} />
+    <Composition id="V05-ThumbB" component={ThumbGPT} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ img: "v05/thumb-b.png", layout: "b" as const }} />
   </>
 );
