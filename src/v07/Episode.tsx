@@ -715,3 +715,25 @@ export const Episode02Compositions: React.FC = () => (
     <Composition id="LL-Ep02-Look" component={Episode02} durationInFrames={LOOK07.length} fps={FPS} width={1920} height={1080} defaultProps={{ times: LOOK07 }} />
   </>
 );
+
+/** YouTube thumbnail 1280×720 in the reference channel's layout: huge stacked title left, the masked mascot right */
+export const Thumb02: React.FC = () => {
+  useFonts();
+  const stroke = "0 0 4px #1a0802, 8px 10px 0 #1a0802, -4px -4px 0 #1a0802, 4px -4px 0 #1a0802, -4px 4px 0 #1a0802, 4px 4px 0 #1a0802";
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Img src={staticFile("v07/bg/bg17.png")} style={{ position: "absolute", width: 1460, height: 822, left: -90, top: -60, objectFit: "cover", maxWidth: "none", filter: "saturate(1.3) contrast(1.15)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(30,8,0,0.75) 0%, rgba(30,8,0,0.35) 45%, rgba(30,8,0,0) 62%)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <MascotDefs />
+        <Stick p={pose({ x: 980, y: 520, s: 1.15, dir: -1, torso: -8, aF: [70, 40], aB: [50, 100], look: -0.9, head: 6, brow: -1, mouth: 2, eyes: 1, glow: 1.2 })} t={1} gear={{ goggles: true, torch: true, beam: 0.2 }} />
+      </svg>
+      <div style={{ position: "absolute", left: 40, top: 20, fontFamily: BIG, lineHeight: 0.86, textShadow: stroke }}>
+        <div style={{ fontSize: 270, color: "#FFFFFF" }}>NO SUN</div>
+        <div style={{ fontSize: 170, color: "#FFC531" }}>FOR 7</div>
+        <div style={{ fontSize: 170, color: "#FFC531" }}>DAYS</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+export const Thumb02Compositions: React.FC = () => <Composition id="LL-Ep02-Thumb" component={Thumb02} durationInFrames={1} fps={30} width={1280} height={720} />;
