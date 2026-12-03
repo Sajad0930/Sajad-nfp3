@@ -481,3 +481,26 @@ export const Thumb01: React.FC = () => {
   );
 };
 export const ThumbCompositions: React.FC = () => <Composition id="LL-Ep01-Thumb" component={Thumb01} durationInFrames={1} fps={30} width={1280} height={720} />;
+
+/** thumbnail v2, in the reference channel's layout: huge stacked condensed title top-left (white number, yellow line), character big on the right */
+export const Thumb01b: React.FC = () => {
+  useFonts();
+  const stroke = "0 0 4px #050816, 8px 10px 0 #050816, -4px -4px 0 #050816, 4px -4px 0 #050816, -4px 4px 0 #050816, 4px 4px 0 #050816";
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Img src={staticFile("v06/bg/bg01.png")} style={{ position: "absolute", width: 1500, height: 844, left: -120, top: -80, objectFit: "cover", maxWidth: "none", filter: "saturate(1.25) contrast(1.12) brightness(0.95)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(4,8,24,0.72) 0%, rgba(4,8,24,0.35) 42%, rgba(4,8,24,0) 60%)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <MascotDefs />
+        <Stick p={pose({ x: 1170, y: 600, s: 0.75, dir: -1, lantern: null, aF: [4, 4], aB: [-4, 4] })} kind="stranger" />
+        <Stick p={pose({ x: 930, y: 790, s: 1.35, dir: -1, torso: -8, aF: [80, 20], look: -0.9, head: 6, brow: -1, mouth: 2, eyes: 1, glow: 1.4 })} t={1} />
+      </svg>
+      <div style={{ position: "absolute", left: 36, top: 14, fontFamily: BIG, lineHeight: 0.86, textShadow: stroke }}>
+        <div style={{ fontSize: 300, color: "#FFFFFF" }}>-40°</div>
+        <div style={{ fontSize: 150, color: "#FFC531" }}>ONE TOO</div>
+        <div style={{ fontSize: 150, color: "#FFC531" }}>MANY</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+export const ThumbCompositions2: React.FC = () => <Composition id="LL-Ep01-Thumb2" component={Thumb01b} durationInFrames={1} fps={30} width={1280} height={720} />;
