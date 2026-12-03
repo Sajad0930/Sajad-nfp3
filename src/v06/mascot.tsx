@@ -18,8 +18,9 @@ const L = { torso: 120, neck: 10, headR: 62, upper: 66, fore: 62, thigh: 86, shi
 const rad = (d: number) => (d * Math.PI) / 180;
 const dn = (p: [number, number], a: number, len: number): [number, number] => [p[0] + Math.sin(rad(a)) * len, p[1] + Math.cos(rad(a)) * len];
 
-export type Kind = "mascot" | "person" | "conductor" | "girl" | "stranger";
-export const Stick: React.FC<{ p: SPose; t?: number; kind?: Kind; hat?: string; opacity?: number }> = ({ p, t = 0, kind = "mascot", hat, opacity = 1 }) => {
+export type Kind = "mascot" | "person" | "conductor" | "girl" | "stranger" | "omar" | "elder";
+export type Gear = { mask?: boolean; goggles?: boolean; torch?: boolean; beam?: number };
+export const Stick: React.FC<{ p: SPose; t?: number; kind?: Kind; hat?: string; opacity?: number; gear?: Gear }> = ({ p, t = 0, kind = "mascot", hat, opacity = 1, gear = {} }) => {
   const INKc = kind === "stranger" ? "#05060C" : INK;
   const up = (len: number): [number, number] => [Math.sin(rad(p.torso)) * len, -Math.cos(rad(p.torso)) * len];
   const sh = up(L.torso);
@@ -35,7 +36,10 @@ export const Stick: React.FC<{ p: SPose; t?: number; kind?: Kind; hat?: string; 
   return (
     <g opacity={opacity} transform={`translate(${p.x},${p.y}) scale(${p.dir * p.s},${p.s})`}>
       {kind === "stranger" && <path d={`M${sh[0] - 34},${sh[1] - 6} L${sh[0] + 34},${sh[1] - 6} L52,150 L-52,150 Z`} fill="#090A12" />}
-      {lh && p.glow > 0 && <circle cx={lh[0]} cy={lh[1] + 30} r={330 * flick} fill="url(#lanternGlow)" opacity={p.glow} />}
+      {lh && p.glow > 0 && !gear.torch && <circle cx={lh[0]} cy={lh[1] + 30} r={330 * flick} fill="url(#lanternGlow)" opacity={p.glow} />}
+      {lh && gear.torch && p.glow > 0 && (
+        <path d={`M${lh[0] + 22},${lh[1] - 6} L${lh[0] + 22 + 760},${lh[1] - 6 - 230 + (gear.beam ?? 0) * 300} L${lh[0] + 22 + 760},${lh[1] - 6 + 230 + (gear.beam ?? 0) * 300} Z`} fill="url(#torchBeam)" opacity={p.glow} />
+      )}
       {/* rim light under the ink lines (readable on dark backgrounds) */}
       {kind !== "stranger" && (
         <g stroke="#DCE6FF" strokeOpacity={0.55} strokeWidth={17} fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -74,6 +78,21 @@ export const Stick: React.FC<{ p: SPose; t?: number; kind?: Kind; hat?: string; 
           <path d={`M${-L.headR + 4},-16 Q${-L.headR + 8},${-L.headR - 24} 0,${-L.headR - 26} Q${L.headR - 8},${-L.headR - 24} ${L.headR - 4},-16 Z`} fill={hat} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         )}
         {kind === "girl" && <circle cx={-L.headR + 4} cy={-L.headR + 22} r={12} fill="#E8B04A" stroke={INK} strokeWidth={4} />}
+        {kind === "omar" && (
+          <g>
+            <path d={`M${-L.headR + 2},-20 Q0,${-L.headR - 22} ${L.headR - 2},-20 Z`} fill="#2F5D50" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <path d="M10,-22 L84,-16 L76,-6 L8,-12 Z" fill="#244a40" stroke={INK} strokeWidth={4} />
+            <path d={`M${ex - 26},24 Q${ex},62 ${ex + 26},24`} fill="#5b4636" stroke={INK} strokeWidth={4} />
+          </g>
+        )}
+        {kind === "elder" && (
+          <g>
+            <path d={`M${-L.headR + 2},-6 Q${-L.headR},${-L.headR - 10} 0,${-L.headR - 4} Q${L.headR},${-L.headR - 10} ${L.headR - 2},-6 Q${L.headR - 20},-30 0,-34 Q${-L.headR + 20},-30 ${-L.headR + 2},-6 Z`} fill="#D9D6CF" stroke={INK} strokeWidth={5} />
+            <circle cx={-L.headR + 10} cy={-L.headR + 8} r={16} fill="#D9D6CF" stroke={INK} strokeWidth={5} />
+            <circle cx={ex - 18} cy={10} r={13} fill="none" stroke={INK} strokeWidth={3} />
+            <circle cx={ex + 18} cy={10} r={13} fill="none" stroke={INK} strokeWidth={3} />
+          </g>
+        )}
         {kind === "mascot" && (<>
         {/* beanie: red knit cap with a folded cuff and a pompom */}
         <path d={`M${-L.headR + 4},-18 Q${-L.headR + 8},${-L.headR - 30} 0,${-L.headR - 34} Q${L.headR - 8},${-L.headR - 30} ${L.headR - 4},-18 Z`} fill="#C7302B" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
@@ -94,9 +113,32 @@ export const Stick: React.FC<{ p: SPose; t?: number; kind?: Kind; hat?: string; 
         {p.mouth >= 1.5 ? <ellipse cx={ex} cy={36} rx={9} ry={11} fill={INK} /> : <path d={`M${ex - 12},34 Q${ex},${34 + p.mouth * 12} ${ex + 12},34`} stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />}
         </>)}
         {kind === "stranger" && <path d={`M${-L.headR - 6},-4 Q0,${-L.headR - 40} ${L.headR + 6},-4 L${L.headR + 24},4 L${-L.headR - 24},4 Z`} fill="#05060C" />}
+        {gear.mask && (
+          <g>
+            <path d={`M${ex - 30},18 Q${ex - 34},54 ${ex},58 Q${ex + 34},54 ${ex + 30},18 Q${ex},10 ${ex - 30},18 Z`} fill="#F2F2EE" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            <line x1={ex - 30} y1={22} x2={-L.headR + 4} y2={12} stroke={INK} strokeWidth={3} />
+            <line x1={ex - 26} y1={44} x2={-L.headR + 10} y2={36} stroke={INK} strokeWidth={3} />
+            <circle cx={ex + 6} cy={40} r={6} fill="#C9C9C3" stroke={INK} strokeWidth={2} />
+          </g>
+        )}
+        {gear.goggles && (
+          <g>
+            <path d={`M${-L.headR + 2},2 L${ex - 34},4`} stroke="#3B3A40" strokeWidth={9} />
+            <rect x={ex - 36} y={-6} width={72} height={30} rx={14} fill="#7FC3E8" fillOpacity={0.55} stroke={INK} strokeWidth={5} />
+            <line x1={ex} y1={-6} x2={ex} y2={24} stroke={INK} strokeWidth={4} />
+            <path d={`M${ex - 26},0 L${ex - 16},0`} stroke="#ffffff" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+          </g>
+        )}
       </g>
+      {/* flashlight */}
+      {lh && gear.torch && (
+        <g transform={`translate(${lh[0]},${lh[1]})`}>
+          <rect x={-16} y={-14} width={34} height={18} rx={5} fill="#2B2B31" stroke={INK} strokeWidth={3} />
+          <rect x={16} y={-18} width={10} height={26} rx={3} fill="#FFF1B8" stroke={INK} strokeWidth={3} />
+        </g>
+      )}
       {/* lantern */}
-      {lh && (
+      {lh && !gear.torch && (
         <g transform={`translate(${lh[0]},${lh[1]})`}>
           <path d="M-10,0 Q0,-14 10,0" stroke={INK} strokeWidth={4} fill="none" />
           <rect x={-17} y={2} width={34} height={8} rx={3} fill="#3B3A40" stroke={INK} strokeWidth={3} />
@@ -113,6 +155,10 @@ export const Stick: React.FC<{ p: SPose; t?: number; kind?: Kind; hat?: string; 
 
 export const MascotDefs: React.FC = () => (
   <defs>
+    <linearGradient id="torchBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stopColor="#FFF1C4" stopOpacity="0.55" />
+      <stop offset="1" stopColor="#FFF1C4" stopOpacity="0" />
+    </linearGradient>
     <radialGradient id="lanternGlow">
       <stop offset="0" stopColor="#FFC768" stopOpacity="0.75" />
       <stop offset="0.4" stopColor="#FF9F3A" stopOpacity="0.25" />
