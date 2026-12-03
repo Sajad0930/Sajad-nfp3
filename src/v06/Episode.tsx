@@ -460,3 +460,24 @@ export const EpisodeCompositions: React.FC = () => (
     <Composition id="LL-Ep01-Look" component={Episode01} durationInFrames={LOOK06.length} fps={FPS} width={1920} height={1080} defaultProps={{ times: LOOK06 }} />
   </>
 );
+
+/** YouTube thumbnail 1280×720: the night train, the mascot scared in front, the stranger behind, «WHO'S #47?» */
+export const Thumb01: React.FC = () => {
+  useFonts();
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Img src={staticFile("v06/bg/bg01.png")} style={{ position: "absolute", width: 1600, height: 900, left: -260, top: -120, objectFit: "cover", maxWidth: "none", filter: "saturate(1.2) contrast(1.1) brightness(0.9)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(4,8,24,0.0) 35%, rgba(4,8,24,0.65) 100%)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <MascotDefs />
+        <Stick p={pose({ x: 1010, y: 560, s: 0.62, dir: -1, lantern: null, aF: [4, 4], aB: [-4, 4] })} kind="stranger" />
+        <Stick p={pose({ x: 300, y: 660, s: 1.2, dir: 1, torso: -6, aF: [70, 30], look: 0.9, head: -6, brow: -1, mouth: 2, eyes: 1, glow: 1.3 })} t={1} />
+      </svg>
+      <div style={{ position: "absolute", right: 40, top: 40, width: 640, textAlign: "center", fontFamily: BIG, lineHeight: 0.92, color: "#fff", textShadow: "0 0 3px #050816, 7px 9px 0 #050816, -3px -3px 0 #050816, 3px -3px 0 #050816, -3px 3px 0 #050816" }}>
+        <div style={{ fontSize: 150 }}>WHO'S</div>
+        <div style={{ fontSize: 250, color: "#FF3B30" }}>#47?</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+export const ThumbCompositions: React.FC = () => <Composition id="LL-Ep01-Thumb" component={Thumb01} durationInFrames={1} fps={30} width={1280} height={720} />;
