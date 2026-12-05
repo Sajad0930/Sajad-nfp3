@@ -20,6 +20,16 @@ import { FootageReelComps } from "./footage-starter/FootageReel";
 import { KitV3Compositions } from "./styles/kit-v3";
 import { V01Compositions } from "./v01/Video";
 import { V02Compositions } from "./v02/Video";
+import { V03Compositions } from "./v03/Video";
+import { V04Compositions } from "./v04/Video";
+import { V05Compositions } from "./v05/Video";
+import { ChannelCompositions } from "./channel/Channel";
+import { MascotCompositions } from "./v06/mascot";
+import { BrandCompositions } from "./v06/brand";
+import { EpisodeCompositions, ThumbCompositions, ThumbCompositions2 } from "./v06/Episode";
+import { Episode02Compositions, Thumb02Compositions } from "./v07/Episode";
+import { V08Compositions } from "./v08/Episode";
+import { V08ShortCompositions } from "./v08/Short";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -68,6 +78,19 @@ export const RemotionRoot: React.FC = () => {
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
       <V01Compositions />
       <V02Compositions />
+      <V03Compositions />
+      <V04Compositions />
+      <V05Compositions />
+      <ChannelCompositions />
+      <MascotCompositions />
+      <BrandCompositions />
+      <EpisodeCompositions />
+      <ThumbCompositions />
+      <ThumbCompositions2 />
+      <Episode02Compositions />
+      <Thumb02Compositions />
+      <V08Compositions />
+      <V08ShortCompositions />
 
     </>
   );

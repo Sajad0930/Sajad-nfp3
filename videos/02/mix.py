@@ -1,4 +1,4 @@
-# V02 mix: music + effects + the shadow's growls (each growl ~6 dB under the music at its cue), then loudnorm -14
+# V02 mix: music + effects + the shadow's growls (each growl ~3 dB under the music at its cue), then loudnorm -14
 import subprocess, re, json
 M = "public/v02/music-cut.wav"
 def mean(f, ss=None, t=None):
@@ -13,7 +13,7 @@ for g, st in growls:
     f = f"public/v02/sfx/{g}.wav"
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
     gm, mm = mean(f), mean(M, st, d)
-    target = mm - 6 + (3 if g in ("g08", "g09") else 0)  # «نمی‌تونی» and «برگرد» a little louder
+    target = mm - 3 + (2 if g in ("g08", "g09") else 0)  # 3 dB under the music; «نمی‌تونی» and «برگرد» a little louder
     gain = 10 ** ((target - gm) / 20)
     fx.append([f"sfx/{g}.wav", st, round(gain, 3), ""])
     print(g, f"music {mm:.1f} growl {gm:.1f} → gain {gain:.2f}")
