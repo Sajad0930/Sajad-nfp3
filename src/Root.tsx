@@ -28,6 +28,7 @@ import { MascotCompositions } from "./v06/mascot";
 import { BrandCompositions } from "./v06/brand";
 import { EpisodeCompositions, ThumbCompositions, ThumbCompositions2 } from "./v06/Episode";
 import { Episode02Compositions, Thumb02Compositions } from "./v07/Episode";
+import { V08Compositions } from "./v08/Episode";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -87,6 +88,7 @@ export const RemotionRoot: React.FC = () => {
       <ThumbCompositions2 />
       <Episode02Compositions />
       <Thumb02Compositions />
+      <V08Compositions />
 
     </>
   );
