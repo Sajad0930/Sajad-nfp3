@@ -53,13 +53,13 @@ const mouthAt = (p: SPose): [number, number] => {
 
 // ───────────────────────────── timeline facts shared with the HUD
 const HOURS: [number, number, number][] = [[105, 0, 1], [165, 1, 2], [210, 2, 6], [260, 6, 24], [300, 24, 48], [335, 48, 60], [425, 60, 72]];
-const hourAt = (t: number) => {
+export const hourAt = (t: number) => {
   let h = 0;
   for (const [a, f, to] of HOURS) if (t >= a) h = Math.round(lerp(f, to, ramp(t, a, a + 1.8)));
   return h;
 };
-type Snd = "ON" | "DEAD" | "ONE" | "BACK";
-const sndAt = (t: number): Snd => (t < 9 ? "ON" : t >= 169 && t < 175.5 ? "ONE" : t >= 346.2 && t < 353 ? "ONE" : t >= 429 ? "BACK" : "DEAD");
+export type Snd = "ON" | "DEAD" | "ONE" | "BACK";
+export const sndAt = (t: number): Snd => (t < 9 ? "ON" : t >= 169 && t < 175.5 ? "ONE" : t >= 346.2 && t < 353 ? "ONE" : t >= 429 ? "BACK" : "DEAD");
 const hudOn = (t: number) => !(t >= 175.5 && t < 176.4) && !(t >= 190 && t < 210) && t < 461;
 /** heartbeat times during the breath-hold (the mix uses the same loop) */
 export const BEATS: number[] = (() => {
@@ -104,8 +104,12 @@ const Vignette: React.FC<{ k?: number; col?: string }> = ({ k = 0.65, col = "0,0
   <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(${col},0) 45%, rgba(${col},${k}) 100%)` }} />
 );
 const Black: React.FC<{ k: number }> = ({ k }) => (k > 0 ? <AbsoluteFill style={{ background: "#000", opacity: clamp(k) }} /> : null);
+/** false inside the vertical Short, which draws its own text */
+const TextOn = React.createContext(true);
+const TextGate: React.FC<{ children: React.ReactNode }> = ({ children }) => (React.useContext(TextOn) ? <>{children}</> : null);
 /** bottom caption */
 const Say: React.FC<{ t: number; a: number; b: number; size?: number; color?: string; children: React.ReactNode }> = ({ t, a, b, size = 92, color = "#F4F7FF", children }) => {
+  if (!React.useContext(TextOn)) return null;
   if (t < a || t > b) return null;
   const k = ramp(t, a, a + 0.35) * (1 - ramp(t, b - 0.4, b));
   return (
@@ -116,6 +120,7 @@ const Say: React.FC<{ t: number; a: number; b: number; size?: number; color?: st
 };
 /** big centred title */
 const Mid: React.FC<{ t: number; a: number; b: number; size?: number; color?: string; top?: number; children: React.ReactNode }> = ({ t, a, b, size = 210, color = "#F4F7FF", top = 380, children }) => {
+  if (!React.useContext(TextOn)) return null;
   if (t < a || t > b) return null;
   const k = ramp(t, a, a + 0.25) * (1 - ramp(t, b - 0.35, b));
   return (
@@ -126,6 +131,7 @@ const Mid: React.FC<{ t: number; a: number; b: number; size?: number; color?: st
 };
 /** the time-skip title: «HOUR 24» over a dimmed shot */
 const HourCard: React.FC<{ t: number; a: number; h: number }> = ({ t, a, h }) => {
+  if (!React.useContext(TextOn)) return null;
   if (t < a || t > a + 3.6) return null;
   const k = ramp(t, a, a + 0.2) * (1 - ramp(t, a + 3.1, a + 3.6));
   return (
@@ -145,7 +151,7 @@ const HourCard: React.FC<{ t: number; a: number; h: number }> = ({ t, a, h }) =>
 
 /** top-left HUD: hour counter + sound meter */
 const Hud: React.FC<{ t: number }> = ({ t }) => {
-  if (!hudOn(t)) return null;
+  if (!hudOn(t) || !React.useContext(TextOn)) return null;
   const s = sndAt(t), h = hourAt(t);
   const col = s === "ON" ? "#8FD8FF" : s === "DEAD" ? "#FF5A4A" : s === "ONE" ? "#FFC531" : "#6FB6FF";
   const label = s === "ON" ? "SOUND: ON" : s === "DEAD" ? "SOUND: -100 dB" : s === "ONE" ? "ONE SOUND" : "SOUND: BACK";
@@ -671,16 +677,29 @@ scene(375, (t) => {
   const shudder = (a: number) => (t > a && t < a + 0.5 ? 3 : 0);
   const m = mouthAt(p);
   const puff = t > 419 && t < 423 ? t - 419 : -1;
-  const S0 = 1626, S1 = 1866, SY = 1041;
+  // the real light strip under the door in bg10 runs from A to B (frame px)
+  const A: [number, number] = [1621, 856], B: [number, number] = [1861, 910];
+  const pt = (u: number, dx = 0, dy = 0) => `${A[0] + (B[0] - A[0]) * u + dx},${A[1] + (B[1] - A[1]) * u + dy}`;
+  const su = slide / 240;
   const pulse = beatPulse(t);
   return (
     <>
       <BG id="bg10" t={t} a={375} b={425} z={[1.0, 1.1]} fx={0.75} fy={0.85} shake={shudder(398) + shudder(405)}>
         {/* the light strip under the door, broken by two feet */}
-        <rect x={S0} y={SY - 4} width={S1 - S0} height={11} fill="#CFE0FF" opacity={0.85} />
-        <path d={`M${S0},${SY + 6} L${S1},${SY + 6} L${S1 - 40},1090 L${S0 - 160},1090 Z`} fill="#9FB8F0" opacity={0.12} />
-        {legs > 0 && [0, 1].map((i) => <rect key={i} x={S0 + 70 + i * 90 + slide} y={SY - 6} width={46} height={15} fill="#020308" opacity={legs} />)}
-        {legs > 0 && [0, 1].map((i) => <path key={i} d={`M${S0 + 70 + i * 90 + slide},${SY + 8} L${S0 + 116 + i * 90 + slide},${SY + 8} L${S0 + 60 + i * 90 + slide},1090 L${S0 - 20 + i * 90 + slide},1090 Z`} fill="#020308" opacity={0.6 * legs} />)}
+        <defs><clipPath id="doorc"><rect x={1590} y={700} width={330} height={400} /></clipPath></defs>
+        <polygon points={`${pt(0, 0, -4)} ${pt(1, 0, -4)} ${pt(1, 0, 5)} ${pt(0, 0, 5)}`} fill="#DCE8FF" opacity={0.75} />
+        <polygon points={`${pt(0, 0, 6)} ${pt(1, 0, 6)} ${pt(1, -90, 220)} ${pt(0, -240, 220)}`} fill="#9FB8F0" opacity={0.1} />
+        <g clipPath="url(#doorc)" opacity={legs}>
+          {[0, 1].map((i) => {
+            const u = 0.22 + i * 0.36 + su;
+            return (
+              <g key={i}>
+                <polygon points={`${pt(u, 0, -7)} ${pt(u + 0.17, 0, -7)} ${pt(u + 0.17, 0, 8)} ${pt(u, 0, 8)}`} fill="#020308" />
+                <polygon points={`${pt(u, 0, 8)} ${pt(u + 0.17, 0, 8)} ${pt(u + 0.17, -70, 230)} ${pt(u, -150, 230)}`} fill="#020308" opacity={0.6} />
+              </g>
+            );
+          })}
+        </g>
         {/* dust falling when the door is pushed */}
         {[398, 405].map((a) => t > a && t < a + 2.5 && Array.from({ length: 14 }, (_, i) => (
           <circle key={`${a}${i}`} cx={1640 + rnd(i + a) * 220} cy={120 + (t - a) * (160 + rnd(i * 3) * 160)} r={2 + rnd(i * 5) * 2} fill="#9FB0D0" opacity={0.6 * (1 - (t - a) / 2.5)} />
@@ -691,12 +710,12 @@ scene(375, (t) => {
         {puff >= 0 && <circle cx={m[0] + 30 + puff * 50} cy={m[1] - puff * 22} r={30 + puff * 40} fill="url(#puff)" opacity={1 - puff / 4} />}
       </BG>
       <Vignette k={0.7 + 0.25 * pulse} col="10,0,0" />
-      {counting && (
+      {counting && <TextGate>{(
         <div style={{ position: "absolute", right: 70, top: 40, textAlign: "right", fontFamily: HUD, opacity: ramp(t, 379, 379.4) * (1 - ramp(t, 416, 418)) }}>
           <div style={{ fontSize: 34, color: "#FF8A7A", letterSpacing: 8 }}>HOLDING BREATH</div>
           <div style={{ fontFamily: BIG, fontSize: 150, lineHeight: 1, color: t < 413 ? "#FF5A4A" : "#F4F7FF", textShadow: OUT }}>0:{String(secs).padStart(2, "0")}</div>
         </div>
-      )}
+      )}</TextGate>}
       <Say t={t} a={376} b={381.6} size={120} color="#FF5A4A">Don't. Breathe.</Say>
       <Say t={t} a={384} b={389.4}>A shadow under the door.</Say>
       <Say t={t} a={390.5} b={397}>It's right outside.</Say>
@@ -750,7 +769,7 @@ scene(445, (t) => {
       </BG>
       {dark && (
         <BG id="bg10" t={t} a={445} b={461} z={[1.0, 1.1]} fx={0.5} fy={0.6}>
-          <Creature x={330} y={1030} h={980} t={t} op={0.5 * ramp(t, OFF + 1.2, OFF + 3.5)} rim={0.4} tilt={14} />
+          <Creature x={330} y={1030} h={980} t={t} op={0.65 * ramp(t, OFF + 1.2, OFF + 3.5)} rim={0.5} tilt={14} />
           <Stick p={p} t={t} opacity={0.85} />
           <Mitts p={p} k={0.85 * ramp(t, OFF + 0.8, OFF + 1.4)} />
         </BG>
@@ -775,6 +794,14 @@ scene(461, (t) => (
     <Black k={ramp(t, 478.6, 480)} />
   </AbsoluteFill>
 ));
+
+/** the picture of the episode at time t, without captions / HUD (for the vertical Short) */
+export const EpisodePicture: React.FC<{ t: number }> = ({ t }) => {
+  let cur = sc[0];
+  for (const s of sc) if (t >= s.a) cur = s;
+  return <TextOn.Provider value={false}>{cur.render(t)}</TextOn.Provider>;
+};
+export { useFonts as useFonts08 };
 
 export const Episode08: React.FC<{ times?: number[] }> = ({ times }) => {
   useFonts();

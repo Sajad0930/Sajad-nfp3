@@ -53,3 +53,26 @@ This is a fictional story.
 ```
 Hour 60. The flashlight just fell. How many seconds could YOU hold your breath? 🫁
 ```
+
+---
+
+# Short · upload kit
+
+**File:** `videos/08/ll-ep03-short.mp4` (1080×1920, 61 s)
+
+**Title**
+```
+72 Hours of Absolute Silence #shorts
+```
+
+**Description**
+```
+At 3:17 AM every sound in the city died. Then the flashlight slipped… 🫁
+Full story on the channel: 72 Hours of Absolute Silence.
+
+#shorts #horrorstory #survival
+```
+
+**Tags:** `72 hours, absolute silence, horror short, scary story, survival, stickman animation, lantern log`
+
+**Related video:** link the full Ep.3 in the Short's "Related video" field so viewers can jump to it.
