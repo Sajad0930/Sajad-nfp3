@@ -3,7 +3,7 @@
 **Title:** 72 Hours of Absolute Silence
 **A/B title:** Sound Died at 3:17 AM. Something Is Listening.
 **Thumbnail:** thumbnail #2 (text top-left, the mascot covering his mouth, the tall creature at the end of the street, `-100dB`), with the red beanie and scarf added.
-**Length:** ~8:00 · **Narration:** none. On-screen text cards only, so no ElevenLabs voice credits are needed.
+**Length:** 8:00 · **Narration:** the channel narrator reads every caption (videos/08/vo.py), over a cold piano score.
 **The promise of the thumbnail, kept in the video:** 72 hours (an hour counter on screen the whole time) · absolute silence (`-100 dB` on the meter) · a dark, snowy, empty city · a tall faceless creature at the end of the street that gets closer every time.
 
 ---

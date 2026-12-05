@@ -321,6 +321,30 @@ for a0 in (266.0, 277.0, 288.0):  # chalk on concrete
     sc = band(cn2, 1800, 7000) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.3 * tt(cn2)))) ** 2
     add(fade(norm(sc), 0.05, 0.2), a0, -27, pan=-0.4)
 
+# ───────────────────────────── narration (videos/08/vo.py), with the bed ducked under it
+VO = np.zeros(N, np.float32)
+for m in json.load(open("out/v08/vo/vo.json")):
+    v = load(m["f"])[0]
+    v = v * (db(-15) / (np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)) + 1e-9))
+    i = int(m["t"] * SR)
+    VO[i:i + len(v)] += v[: N - i]
+# envelope: where the voice is, push the bed down ~9 dB (fast attack, slow release)
+blkn = SR // 50
+e = np.abs(VO[: N // blkn * blkn]).reshape(-1, blkn).max(1) > 0.01
+e = e.astype(np.float32)
+sm = np.zeros_like(e)
+for k in range(len(e)):
+    prev = sm[k - 1] if k else 0
+    sm[k] = max(e[k], prev * 0.9)  # ~0.3 s release at 50 blocks/s
+sm = np.minimum(1, np.convolve(sm, np.ones(3) / 3, "same") * 1.5)
+duck = db(-9 * np.repeat(sm, blkn)).astype(np.float32)
+duck = np.concatenate([duck, np.ones(N - len(duck), np.float32)])
+BED = np.stack([L, R], 1).copy()  # music + effects without the voice (the Short re-cuts this)
+L *= duck
+R *= duck
+L += VO
+R += VO
+
 # ───────────────────────────── master
 mix = np.stack([L, R], 1)
 pk = np.max(np.abs(mix))
@@ -337,3 +361,5 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"volume={gain:
 j = subprocess.run(["ffmpeg", "-nostats", "-i", "out/v08/mix-final.wav", "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 info = json.loads(j[j.rindex("{"): j.rindex("}") + 1])
 print("final: I", info["input_i"], "TP", info["input_tp"], "gain", round(gain, 1))
+BED *= db(-1.5) / pk
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.79:attack=3:release=60:level=false", "-c:a", "pcm_s16le", "out/v08/bed-final.wav"], input=BED.astype(np.float32).tobytes(), check=True)
