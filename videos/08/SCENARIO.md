@@ -1,38 +1,60 @@
-# Lantern Log · Ep.3 · «Sound Died at 3:17 AM»
+# Lantern Log · Ep.3 · «72 Hours of Absolute Silence»
 
-**Title:** Sound Died at 3:17 AM. Don't Make a Sound.
-**Thumbnail text:** `SOUND DIED` (big, white) + `3:17 AM` (red) + the mascot frozen with a finger on his lips
-**Length:** ~8:00 · **Narration:** none (on-screen text cards only, so no ElevenLabs credits needed)
-**Sound:** silence is the main tool. Effects come from the free kit library (`public/sfx-lib`) and `public/v07/sfx`.
+**Title:** 72 Hours of Absolute Silence
+**A/B title:** Sound Died at 3:17 AM. Something Is Listening.
+**Thumbnail:** thumbnail #2 (text top-left, the mascot covering his mouth, the tall creature at the end of the street, `-100dB`), with the red beanie and scarf added.
+**Length:** ~8:00 · **Narration:** none. On-screen text cards only, so no ElevenLabs voice credits are needed.
+**The promise of the thumbnail, kept in the video:** 72 hours (an hour counter on screen the whole time) · absolute silence (`-100 dB` on the meter) · a dark, snowy, empty city · a tall faceless creature at the end of the street that gets closer every time.
 
-## Sound states (shown in the top-left meter on every shot)
-- `SOUND: ON` · city noise, wind
-- `SOUND: OFF` · complete silence (a single low hum under it)
-- `ONE SOUND LEFT` · only one sound exists (a rule has been broken)
+---
 
-## Beats
+## The rule of this world
+Sound is gone. **The creature hunts the only thing left: sound.** Make a sound, and it comes.
 
-| Time | BG | Sound | On-screen text | What happens |
-|---|---|---|---|---|
-| 0:00 | bg01 | ON | 3:17 A.M. · Every sound in the city just stopped. | City, wind, traffic. The mascot looks up. |
-| 0:14 | bg01 | OFF | Not faded. Not quieted. Gone. | The meter drops to zero. Wind cut in the same frame. |
-| 0:30 | bg02 | OFF | I clapped my hands. → Nothing. · I screamed. → Nothing. | He claps (no sound, hands meet). Mouth opens. Nothing. |
-| 1:10 | bg02 | OFF | I smashed a glass. It shattered in perfect silence. | A glass flies, breaks into shards in total silence. |
-| 1:40 | bg03 | ONE SOUND LEFT | Rule 1: Any loud sound is a signal. | The one sound left is a car engine. |
-| 2:00 | bg04 | OFF | The car starts. 1 · 2 · 3 | Three-second countdown on screen. Then a silent flash. |
-| 2:30 | bg05 | OFF | I found a bunker under a parking garage. | He walks in on tiptoe. Pillars, dim light. |
-| 3:20 | bg06 | OFF | Breathe through cloth. Walk like a ghost. No panic. | Training cards: breathing, steps, a shadow on the wall. |
-| 4:40 | bg07 | ONE SOUND LEFT | The third night, something laughed. | A laugh with no sound, only subtitles on screen. |
-| 5:20 | bg07 | ONE SOUND LEFT | Closer. It came from inside my head. | The vent shakes. Dust falls. |
-| 6:10 | bg08 | ONE SOUND LEFT | I dropped the flashlight. | One clatter: the only real sound. The ground splits. |
-| 6:40 | bg08 | ONE SOUND LEFT | Now every breath is a signal. | Cracks spread. He freezes. |
-| 7:10 | bg10 | OFF | Somewhere across the street, another light turns on. | Silence. A second mascot appears across the street with a lantern. |
-| 7:40 | bg10 | OFF | Night 2 · The Other Lantern | End card. |
+## On-screen HUD (top-left, every shot)
+- **Hour counter:** `HOUR 0` … `HOUR 72`
+- **Sound meter:** `SOUND: -100 dB` (red, empty bar) · `ONE SOUND` (yellow, a single spike) · `SOUND: BACK` (blue, full bar, only at the end)
+
+## Beats (one new event every 30–45 seconds)
+
+| Time | Hour | BG | Meter | On-screen text | What we see / hear |
+|---|---|---|---|---|---|
+| 0:00 | 0 | bg01 | normal → -100 dB | **3:17 A.M.** · *Every sound in the city just died.* | Wind, a far siren, snow. On «died», everything cuts to total silence. Only a low hum. |
+| 0:15 | 0 | bg01 | -100 dB | *Not quieter. Gone.* | Zoom into the dark city. Snow keeps falling, silently. |
+| 0:30 | 0 | bg02 | -100 dB | *You clap.* → *Nothing.* | The mascot claps. Hands meet. Silence. The meter does not move. |
+| 0:55 | 0 | bg02 | -100 dB | *You scream.* → *Nothing.* | Mouth wide open, veins on the neck. Silence. |
+| 1:20 | 0 | bg02 | -100 dB | *You knock a glass off the table.* | The glass shatters in slow motion. Not a sound. |
+| 1:45 | 1 | bg03 | -100 dB | *Then you see it.* | The street from the thumbnail. At the far end, in the fog: **a tall, thin, faceless shape.** It does not move. |
+| 2:15 | 1 | bg03 | -100 dB | *It isn't looking at you.* → *It's listening.* | Slow push toward the shape. It tilts its head. |
+| 2:45 | 2 | bg04 | ONE SOUND | *Someone starts a car.* | A car's headlights flick on. The meter spikes yellow. A 3-second countdown on screen: `1 · 2 · 3`. |
+| 3:05 | 2 | bg04 | -100 dB | *Three seconds.* | The creature is suddenly **standing next to the car**. Cut to black for half a second. The car is empty, its door open, the engine off. |
+| 3:20 | 2 | card | — | **THE ONLY RULE** · *Don't make a sound.* | White card, big red text. |
+| 3:40 | 6 | bg05 | -100 dB | *You need somewhere thick. Somewhere deep.* | The mascot on tiptoe down a snowy parking-garage ramp. Every step placed slowly on snow, never on glass. |
+| 4:10 | 6 | bg06 | -100 dB | *A bunker. Concrete. One door.* | He closes the heavy door very, very slowly. |
+| 4:30 | 24 | bg06 | -100 dB | **HOUR 24** · *Breathe through cloth.* · *Move like a ghost.* · *Write. Never speak.* | Three survival cards, one by one. He writes on the wall with chalk. |
+| 5:10 | 48 | bg07 | -100 dB | **HOUR 48** · *It's closer.* | Through the small window in the bunker door: the creature, now **across the street**, standing in the snow. Snow settles on its shoulders. It never moves. |
+| 5:45 | 60 | bg08 | ONE SOUND | **HOUR 60** · *Your hands are shaking.* → *The flashlight slips.* | The flashlight hits the frozen floor. One clatter, the only real sound in the film. The meter spikes. Hairline cracks in the ice. |
+| 6:05 | 60 | bg07 | -100 dB | *Don't breathe.* | Through the door window: the creature **turns its head toward the bunker**. Then it starts walking. |
+| 6:25 | 60 | bg10 | -100 dB | *Don't. Breathe.* | Dark bunker. A tall shadow under the door. A seconds counter on screen: `0:01 … 0:47`. The mascot holds his breath, both hands over his mouth (the thumbnail pose). |
+| 7:00 | 60 | bg10 | -100 dB | *It leaves.* | The shadow slides away. He breathes out, silently. |
+| 7:15 | 72 | bg09 | SOUND: BACK | **HOUR 72** · *The sound comes back.* | Grey dawn over the snowy street. Wind returns. Dripping water. Birds. The meter fills blue. Relief. |
+| 7:35 | 72 | bg10 | SOUND: BACK | *The first thing you hear…* → *is breathing.* → **Not yours.** | Back inside the bunker. The lantern goes out. Breathing, close, in the dark. Cut to black. |
+| 7:50 | — | black | — | **LANTERN LOG** · *Night 4 · It Learned to Listen* | End card. |
 
 ## Why it works
-- **No narration:** the tension comes from what we hear and what we don't.
-- **One rule, not three:** the car explosion is shown once, so the rule is clear and does not repeat.
-- **The ending is a picture:** a second mascot with the same red beanie, lighting his own lantern. No question needed.
+- **Every promise of the thumbnail is in the video:** 72 hours (counter), absolute silence (-100 dB), the dark snowy city, the creature at the end of the street, the hands-over-mouth pose.
+- **The creature is shown step by step:** far away → beside the car → across the street → at the door. The danger grows every time without ever showing a fight.
+- **Silence is the tool:** the only sounds are the opening city, the car's headlights moment, the flashlight clatter, and the return of sound at the end. Each one lands because everything else is silent.
+- **The ending is a feeling, not a question:** «breathing, not yours» makes people comment and want part 2.
 
-## Persian summary
-ساعت ۳:۱۷ صبح، صدای شهر یهو قطع می‌شه. آدمک دست می‌زنه و شیشه می‌شکنه، ولی هیچ صدایی نیست. یه قانون: هر صدای بلند یه نشونه‌ست. ماشین بعد از سه ثانیه منفجر می‌شه. توی بونکر یاد می‌گیره بی‌صدا نفس بکشه. شب سوم یه خنده از داخل سرش میاد. کف‌زدن و افتادن چراغ‌قوه، تنها صداهای باقی‌مونده‌ن و زمین ترک می‌خوره. آخر یه آدمک دیگه با کلاه قرمز اون طرف خیابون، چراغ خودش رو روشن می‌کنه.
+---
+
+## خلاصه‌ی فارسی
+- **ساعت ۰ (۳:۱۷ صبح):** صدای شهر یهو می‌میره. دست زدن، داد زدن، شکستن لیوان: هیچ صدایی نیست.
+- **ساعت ۱:** ته خیابون برفی (همون صحنه‌ی تامبنیل) یه موجود بلند و بی‌صورت ایستاده. نگاه نمی‌کنه؛ **گوش می‌ده**.
+- **ساعت ۲:** یکی ماشین روشن می‌کنه. سه ثانیه بعد، موجود کنار ماشینه. ماشین خالی می‌مونه. **تنها قانون: صدا نده.**
+- **ساعت ۶ تا ۲۴:** آدمک پاورچین می‌ره توی پارکینگ و یه پناهگاه بتنی پیدا می‌کنه. یاد می‌گیره از پشت پارچه نفس بکشه، مثل روح راه بره، و فقط بنویسه.
+- **ساعت ۴۸:** از پنجره‌ی کوچیک در، موجود اون طرف خیابونه. برف روی شونه‌هاش می‌شینه و تکون نمی‌خوره.
+- **ساعت ۶۰:** دستاش می‌لرزه و چراغ‌قوه می‌افته. تنها صدای واقعی ویدیو. موجود سرش رو برمی‌گردونه و میاد. سایه‌ش زیر در. ۴۷ ثانیه نفسش رو حبس می‌کنه، دو دستی روی دهن (ژست تامبنیل). موجود می‌ره.
+- **ساعت ۷۲:** صدا برمی‌گرده: باد، چکه‌ی آب، پرنده. آرامش. ولی برمی‌گرده توی پناهگاه، فانوس خاموش می‌شه، و اولین صدایی که می‌شنوه **صدای نفس کشیدنه. نه مال خودش.**
+- **کارت پایانی:** Night 4 · It Learned to Listen
