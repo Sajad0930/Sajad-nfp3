@@ -146,13 +146,13 @@ for s in range(0, N, blk):
     air[s:s + n] += b
 air /= np.max(np.abs(air))
 drone = (d * 0.8 + air * 0.35) * drone_g
-add((drone * 1.0, drone * 0.92), 0, 5)
+add((drone * 1.0, drone * 0.92), 0, 14)
 # a high dissonant «string» layer for the worst moments
 STR = [(105, -90), (118, -90), (135, -50), (152, -44), (164, -90), (300, -90), (318, -54), (334, -90), (355, -90), (360, -48), (372.6, -38), (373.2, -90), (376, -90), (390, -50), (414, -42), (416, -90), (455, -90), (457, -46), (460.6, -40), (460.65, -90)]
 sg = db(np.interp(t_all, [p[0] for p in STR], [p[1] for p in STR])).astype(np.float32)
 vib = 1 + 0.004 * np.sin(2 * np.pi * 5.1 * t_all)
 strings = (np.sin(2 * np.pi * 880 * vib * t_all) + 0.8 * np.sin(2 * np.pi * 932.3 * t_all + 1) + 0.5 * np.sin(2 * np.pi * 1318.5 * vib * t_all + 2)).astype(np.float32) / 2.3
-add((strings * sg, strings * sg * 0.9), 0, 3)
+add((strings * sg, strings * sg * 0.9), 0, 10)
 
 # ───────────────────────────── hits on the reveals
 for t0, g in ((107.0, -8), (145.0, -12), (193.4, -10), (357.5, -8), (372.6, -4), (458.3, -6), (462.2, -10)):
@@ -284,6 +284,43 @@ br = norm(br)
 cut_n = int((460.6 - (OFF + 0.6)) * SR)
 add(fade(br[:cut_n], 0.05, 0.01), OFF + 0.6, -12, pan=-0.45)
 
+# ───────────────────────────── the score: a slow, cold piano-like motif over the silence (so a phone speaker hears music)
+def note(f, dur=3.2):
+    n = int(dur * SR)
+    t = tt(n)
+    x = sum(np.sin(2 * np.pi * f * k * t * (1 + 0.0007 * k)) * w * np.exp(-t * (1.1 + 0.9 * k)) for k, w in ((1, 1.0), (2, 0.45), (3, 0.22), (4, 0.1)))
+    x += 0.5 * np.sin(2 * np.pi * f * 0.5 * t) * np.exp(-t * 0.9)
+    return norm(fade(x.astype(np.float32), 0.004, 0.6))
+D3, E3, F3, G3, A3, Bb3, C4, D4 = 146.8, 164.8, 174.6, 196.0, 220.0, 233.1, 261.6, 293.7
+MOTIF = [D4, A3, F3, A3, E3, A3, C4, Bb3, D4, A3, F3, A3, G3, F3, E3, None]
+for a0, a1, step, g in ((11, 104, 2.4, -16), (210, 258, 2.4, -17), (262, 334, 2.6, -16), (446, 454, 2.0, -18)):
+    k = 0
+    t0 = a0
+    while t0 < a1 - 1:
+        f = MOTIF[k % len(MOTIF)]
+        if f:
+            add(note(f), t0, g + (2 if k % 4 == 0 else 0), pan=0.25 if k % 2 else -0.25)
+            if k % 4 == 0:
+                add(note(f / 2, 4.0), t0, g - 4)
+        k += 1
+        t0 += step
+# a low pulse under the long stares (street, porthole)
+for a0, a1, step, g in ((107, 164, 1.6, -14), (304, 334, 1.5, -15), (362, 372, 1.0, -10)):
+    for t0 in np.arange(a0, a1, step):
+        add(thump(42, 0.5), float(t0), g)
+
+# ───────────────────────────── soft foley (it's quiet for the creature, not for us)
+for i, a0 in enumerate(np.arange(212.4, 235.0, 0.9)):  # tiptoe on snow
+    add(load(f"public/kenney/impact/footstep_snow_00{i % 5}.ogg"), float(a0), -26 - (i % 3), pan=-0.2)
+dn = int(6.5 * SR)  # the heavy door sliding shut
+door = band(dn, 30, 220) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt(dn))) * env(dn, 1.0, 1.0)
+add(fade(norm(door), 0.3, 0.5), 245.8, -18, pan=0.4)
+add(thump(60, 0.6), 252.2, -10, pan=0.4)
+for a0 in (266.0, 277.0, 288.0):  # chalk on concrete
+    cn2 = int(3.2 * SR)
+    sc = band(cn2, 1800, 7000) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.3 * tt(cn2)))) ** 2
+    add(fade(norm(sc), 0.05, 0.2), a0, -27, pan=-0.4)
+
 # ───────────────────────────── master
 mix = np.stack([L, R], 1)
 pk = np.max(np.abs(mix))
@@ -294,9 +331,9 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-
 j = subprocess.run(["ffmpeg", "-nostats", "-i", raw, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 info = json.loads(j[j.rindex("{"): j.rindex("}") + 1])
 print("raw: I", info["input_i"], "TP", info["input_tp"], "LRA", info["input_lra"])
-# lift the whole film toward -18 LUFS, keep the peaks under -1 dB with a limiter (the silence stays silent)
-gain = max(0.0, -18.0 - float(info["input_i"]))
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:attack=3:release=60:level=false", "-ar", "48000", "-c:a", "pcm_s16le", "out/v08/mix-final.wav"], check=True)
+# lift the whole film toward -16 LUFS, keep the peaks under -1 dB with a limiter (the silence stays silent)
+gain = max(0.0, -16.0 - float(info["input_i"]))
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.79:attack=3:release=60:level=false", "-ar", "48000", "-c:a", "pcm_s16le", "out/v08/mix-final.wav"], check=True)
 j = subprocess.run(["ffmpeg", "-nostats", "-i", "out/v08/mix-final.wav", "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 info = json.loads(j[j.rindex("{"): j.rindex("}") + 1])
 print("final: I", info["input_i"], "TP", info["input_tp"], "gain", round(gain, 1))
