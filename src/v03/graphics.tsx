@@ -180,3 +180,143 @@ export const TitleCard: React.FC<{ t: number; t0: number; hold: number; sub?: st
     </div>
   );
 };
+
+/** G02 · lines 19–21: the wall in cross-section, a height counter climbing to ~1000 m, two set-backs = three tiers, top lost in cloud */
+export const G02: React.FC<{ t: number; t0: number; tH: number; tStep: number; tThree: number; tCloud: number }> = ({ t, t0, tH, tStep, tThree, tCloud }) => {
+  const G = 965, T = 120, X = 1060; // ground, top, outer (right) face of the wall
+  const H = G - T;
+  const tiers = [
+    { w: 300, a: 0, b: 0.3 },
+    { w: 215, a: 0.3, b: 0.6 },
+    { w: 140, a: 0.6, b: 1 },
+  ];
+  const uIn = ease.out(ramp(t, t0, t0 + 0.8));
+  const grow = ease.inOut(ramp(t, t0 + 0.2, tH + 0.6)); // the counter climbs while the narrator says the height
+  const meters = Math.round(1000 * grow);
+  const yMark = G - H * grow;
+  const push = mix(1.0, 1.05, ease.inOut(ramp(t, t0, t0 + 16)));
+  const cloudU = ease.inOut(ramp(t, tCloud, tCloud + 2.2));
+  const houseH = H / 30;
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${push})`, transformOrigin: "50% 70%" }}>
+      <Paper t={t} />
+      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}>
+        <InkDefs />
+        <line x1={80} x2={1840} y1={G} y2={G} stroke={P.ink} strokeWidth={5} filter="url(#ink)" opacity={uIn} />
+        {/* the three tiers, stepping back on the town side (left) */}
+        <g filter="url(#ink)" opacity={uIn}>
+          {tiers.map((tr, i) => {
+            const y1 = G - H * tr.a, y0 = G - H * tr.b;
+            return <rect key={i} x={X - tr.w} y={y0} width={tr.w} height={y1 - y0} fill={P.stone} stroke={P.ink} strokeWidth={4.5} />;
+          })}
+          {Array.from({ length: 30 }, (_, k) => {
+            const y = G - (k + 1) * (H / 31);
+            const f = (G - y) / H;
+            const w = f < 0.3 ? 300 : f < 0.6 ? 215 : 140;
+            return <line key={k} x1={X - w + 5} x2={X - 5} y1={y} y2={y} stroke={P.stoneDark} strokeWidth={2} opacity={0.55} />;
+          })}
+          {/* the square holes */}
+          {Array.from({ length: 14 }, (_, k) => {
+            const y = G - 40 - k * (H / 14.5);
+            return <rect key={k} x={X - 22} y={y} width={12} height={12} fill={P.ink} opacity={0.7} />;
+          })}
+        </g>
+        {/* a house at the foot, for scale: the wall is ~30 houses tall */}
+        <g filter="url(#ink)" opacity={ramp(t, t0 + 0.6, t0 + 1.2)}>
+          <rect x={X - 300 - 70} y={G - houseH} width={46} height={houseH} fill="#CDBB9B" stroke={P.ink} strokeWidth={3} />
+          <path d={`M${X - 375},${G - houseH} L${X - 347},${G - houseH - 16} L${X - 319},${G - houseH} Z`} fill="#4A4640" stroke={P.ink} strokeWidth={3} />
+        </g>
+        {/* height ruler on the outside face */}
+        <g opacity={uIn}>
+          <line x1={X + 90} x2={X + 90} y1={G} y2={T} stroke={P.inkSoft} strokeWidth={3} />
+          {Array.from({ length: 11 }, (_, k) => (
+            <line key={k} x1={X + 78} x2={X + 102} y1={G - (H * k) / 10} y2={G - (H * k) / 10} stroke={P.inkSoft} strokeWidth={3} opacity={G - (H * k) / 10 >= yMark - 1 ? 1 : 0.25} />
+          ))}
+          <line x1={X + 90} x2={X + 90} y1={G} y2={yMark} stroke={P.rust} strokeWidth={6} />
+          <path d={`M ${X + 70} ${yMark} L ${X + 110} ${yMark}`} stroke={P.rust} strokeWidth={6} />
+        </g>
+        {/* the two set-backs */}
+        {[0.3, 0.6].map((f, i) => {
+          const y = G - H * f, xl = X - tiers[i].w, xr = X - tiers[i + 1].w;
+          const u = ease.out(ramp(t, tStep + i * 0.45, tStep + i * 0.45 + 0.6));
+          return u > 0 ? (
+            <g key={i} opacity={u}>
+              <circle cx={(xl + xr) / 2} cy={y - 4} r={10 + 30 * (1 - u)} fill="none" stroke={P.ochre} strokeWidth={5} />
+              <line x1={xl - 30} x2={xr} y1={y} y2={y} stroke={P.ochre} strokeWidth={6} strokeLinecap="round" />
+            </g>
+          ) : null;
+        })}
+        {/* cloud ceiling swallowing the top tier */}
+        {cloudU > 0
+          ? [0, 1, 2, 3, 4].map((k) => (
+              <g key={k} opacity={cloudU}>
+                <Cloud x={X - 420 + k * 210 + (1 - cloudU) * (k % 2 ? 180 : -180)} y={T + 30 + (k % 2) * 60} s={1.35} t={t} seed={k + 3} />
+              </g>
+            ))
+          : null}
+      </svg>
+      {/* the counter rides the marker */}
+      <div style={{ position: "absolute", left: X + 130, top: Math.max(yMark, T + 40), transform: "translateY(-50%)", opacity: uIn * (1 - 0.75 * cloudU), display: "flex", alignItems: "baseline", gap: 14, direction: "rtl" }}>
+        <span style={{ fontFamily: F.num, fontSize: 92, color: P.rust }}>{meters}</span>
+        <span style={{ fontFamily: F.faB, fontSize: 42, color: P.ink }}>متر</span>
+      </div>
+      <Label t={t} t0={t0 + 1.0} x={X - 395} y={G - 18} s="یه خونه" size={32} color={P.inkSoft} anchor="r" />
+      {[0, 1].map((i) => (
+        <Label key={i} t={t} t0={tStep + i * 0.45 + 0.2} x={X - tiers[i].w - 50} y={G - H * [0.3, 0.6][i]} s="عقب‌نشینی" size={34} color={P.ochre} anchor="r" />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <Label key={i} t={t} t0={tThree + i * 0.3} x={X - tiers[i].w - 30} y={G - H * (tiers[i].a + tiers[i].b) / 2 + (i === 2 ? 60 : 0)} s={`طبقه‌ی ${["اول", "دوم", "سوم"][i]}`} size={40} color={P.ink} anchor="r" />
+      ))}
+    </div>
+  );
+};
+
+/** G03 · line 36: the 36 lamps along the main street light one by one; the boy's count */
+export const G03: React.FC<{ t: number; t0: number; tA: number; tB: number }> = ({ t, t0, tA, tB }) => {
+  const N = 36, G = 760;
+  const uIn = ease.out(ramp(t, t0, t0 + 0.8));
+  const lit = clamp((t - tA) / (tB - tA)) * N;
+  const n = Math.min(N, Math.floor(lit));
+  const dusk = 0.25 + 0.35 * ramp(t, t0, tB);
+  const push = mix(1.0, 1.05, ease.inOut(ramp(t, t0, t0 + 12)));
+  // the street recedes: lamps get smaller toward the right (vanishing point)
+  const pos = (i: number) => {
+    const f = i / (N - 1);
+    const s = mix(1, 0.32, Math.pow(f, 0.8));
+    return { x: mix(140, 1640, 1 - Math.pow(1 - f, 1.25)), s };
+  };
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${push})`, transformOrigin: "40% 60%" }}>
+      <Paper t={t} />
+      <div style={{ position: "absolute", inset: 0, background: `rgba(26,32,52,${dusk})` }} />
+      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}>
+        <InkDefs />
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stopColor={P.lamp} stopOpacity="0.85" /><stop offset="1" stopColor={P.lamp} stopOpacity="0" /></radialGradient>
+        </defs>
+        <path d={`M 60 ${G + 40} L 1860 ${G - 120}`} stroke={P.ink} strokeWidth={5} filter="url(#ink)" opacity={uIn} />
+        {Array.from({ length: N }, (_, i) => {
+          const { x, s } = pos(i);
+          const base = G + 40 - (x - 60) * (160 / 1800);
+          const hgt = 300 * s, top = base - hgt;
+          const on = i < n ? 1 : i === n ? clamp(lit - n) : 0;
+          const pop = i < n ? 1 : ease.outBack(clamp((lit - n) * 1.4));
+          return (
+            <g key={i} opacity={uIn}>
+              {on > 0 ? <circle cx={x} cy={top - 8 * s} r={110 * s * (0.6 + 0.4 * pop)} fill="url(#glow)" opacity={on} /> : null}
+              <g filter="url(#ink)">
+                <line x1={x} x2={x} y1={base} y2={top} stroke={P.ink} strokeWidth={Math.max(2, 7 * s)} />
+                <rect x={x - 14 * s} y={top - 30 * s} width={28 * s} height={30 * s} fill={on > 0 ? P.lamp : "#3a3530"} stroke={P.ink} strokeWidth={Math.max(1.5, 3.5 * s)} />
+                <path d={`M${x - 18 * s},${top - 30 * s} L${x},${top - 46 * s} L${x + 18 * s},${top - 30 * s} Z`} fill={P.ink} />
+              </g>
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ position: "absolute", left: 960, top: 190, transform: "translate(-50%,-50%)", opacity: uIn, display: "flex", alignItems: "baseline", gap: 18, direction: "ltr", padding: "10px 40px", background: "rgba(239,230,214,0.9)", border: `4px solid ${P.ink}`, borderRadius: 16 }}>
+        <span style={{ fontFamily: F.num, fontSize: 110, color: P.rust, minWidth: 130, textAlign: "right" }}>{n}</span>
+        <span style={{ fontFamily: F.num, fontSize: 56, color: P.inkSoft }}>/ 36</span>
+      </div>
+    </div>
+  );
+};

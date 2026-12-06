@@ -10,7 +10,7 @@ import { TopChip, Mixed, RulesList } from "../styles/painted-story/lib/doc-cards
 import VO from "./vo.json";
 import HAVE from "./imgs.json";
 import SHOTS_EP1 from "../../videos/03/shots-ep1.json";
-import { G01, TitleCard } from "./graphics";
+import { G01, G02, G03, TitleCard } from "./graphics";
 
 const C = makeClock(VO as VoJson);
 const { L, E, Wd } = C;
@@ -22,6 +22,8 @@ const at = (a: number | [number, string]) => (typeof a === "number" ? L(a) : Wd(
 // code graphics: id → draw(t, t0, t1)
 const DRAW: Record<string, Shot["draw"]> = {
   G01: (t, t0) => <G01 t={t} t0={t0} tRoof={Wd(13, "سقف")} tWind={Wd(14, "باد")} tSick={L(15)} />,
+  G02: (t, t0) => <G02 t={t} t0={t0} tH={Wd(19, "ارتفاع")} tStep={Wd(20, "عقب")} tThree={Wd(20, "سه")} tCloud={L(21)} />,
+  G03: (t, t0) => <G03 t={t} t0={t0} tA={Wd(36, "یکی")} tB={E(36) - 0.4} />,
 };
 
 const SHOTS: Shot[] = (SHOTS_EP1 as Row[])
@@ -37,13 +39,16 @@ const SHOTS: Shot[] = (SHOTS_EP1 as Row[])
   );
 SHOTS.sort((a, b) => a.at - b.at);
 // line 15 (the healthy market, s008) is still being drawn: until it exists the diagram stays and shows «0»
-if (!(HAVE as string[]).includes("s008")) SHOTS.splice(SHOTS.findIndex((s) => s.img === "s008"), 1);
+const HAS_MARKET = (HAVE as string[]).includes("s008");
+if (!HAS_MARKET) SHOTS.splice(SHOTS.findIndex((s) => s.img === "s008"), 1);
 
 // the film's palette: warm lamp ochre as the one accent on the dark doc frame
 export const WALL_THEME: Theme = { ...NIGHT_DOC, accent: "#E3A14A", warm: "#F3E2C6", night: "rgba(14,18,30,0.5)", panel: "rgba(18,14,10,0.62)" };
 
 const EP1_END = E(183) + 2.0;
 const INTRO_END = E(18) + 3.4;
+// preview 2: the market … the lamplighter (lines 15–36)
+const PV2_START = L(15) - 1.0, PV2_END = E(36) + 1.5;
 
 const overlay = (t: number) => (
   <>
@@ -55,6 +60,7 @@ const overlay = (t: number) => (
     </div>
     <TopChip t={t} t0={Wd(11, "هفته")} hold={2.6}><Mixed s="1 نفس · 7 روز" size={34} /></TopChip>
     <TopChip t={t} t0={Wd(17, "سه")} hold={3}><Mixed s="3 روز · 100 سال" size={34} /></TopChip>
+    {HAS_MARKET && <TopChip t={t} t0={Wd(15, "یک")} hold={3}><Mixed s="100 سال · 0 مریض" size={34} /></TopChip>}
     <TitleCard t={t} t0={E(18) + 0.15} hold={3.0} sub="قسمتِ اول" />
   </>
 );
@@ -81,6 +87,7 @@ export const V03Compositions: React.FC = () => (
   <>
     <Composition id="V03-P1" component={Film} durationInFrames={Math.ceil(EP1_END * FPS)} fps={FPS} width={1920} height={1080} defaultProps={{ audio: false } as StoryProps} />
     <Composition id="V03-Intro" component={Film} durationInFrames={partFrames(FPS, INTRO_END)} fps={FPS} width={1920} height={1080} defaultProps={{ audio: false, end: INTRO_END } as StoryProps} />
+    <Composition id="V03-Pv2" component={Film} durationInFrames={partFrames(FPS, PV2_END, PV2_START)} fps={FPS} width={1920} height={1080} defaultProps={{ audio: false, start: PV2_START, end: PV2_END } as StoryProps} />
     <Composition id="V03-Look" component={Film} durationInFrames={LOOK_INTRO.length} fps={FPS} width={1920} height={1080} defaultProps={{ times: LOOK_INTRO } as StoryProps} {...look} />
   </>
 );
