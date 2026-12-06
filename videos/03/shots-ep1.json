@@ -56,7 +56,7 @@
  },
  {
   "id": "s005",
-  "a": 8,
+  "a": 9,
   "cam": "in",
   "p": "An old faded painting of a war long ago: a distant city burning on the horizon under a rust-brown sky, black smoke columns, dead trees in the foreground. Painted like an old storybook plate with cracked varnish.",
   "char": "",
@@ -69,16 +69,33 @@
  },
  {
   "id": "s006",
-  "a": 9,
+  "a": 10,
   "cam": "left",
+  "p": "",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": 0.6,
+  "fxs": [
+   "rain"
+  ],
+  "cut": null,
+  "punch": [
+   11,
+   "نفس"
+  ],
+  "dup": true
+ },
+ {
+  "id": "s006",
+  "a": 8,
+  "cam": "in",
   "p": "The land outside the wall as people imagine it: a scorched dead wasteland of cracked earth and burnt tree stumps at night, the ground glowing a sickly faint yellow-green, poisonous dark rain falling in slanted streaks.",
   "char": "",
   "opt": false,
   "kind": "still",
   "fx": null,
-  "fxs": [
-   "rain"
-  ],
+  "fxs": null,
   "cut": null,
   "punch": null
  },
@@ -255,7 +272,7 @@
  },
  {
   "id": "s019",
-  "a": 29,
+  "a": 30,
   "cam": "down",
   "p": "Rain streaming down the stone face of THE WALL in thin waterfalls into a narrow stone channel that runs along its foot.",
   "char": "",
@@ -270,7 +287,10 @@
  },
  {
   "id": "s020",
-  "a": 30,
+  "a": [
+   30,
+   "آب‌انبارهای"
+  ],
   "cam": "in",
   "p": "Cutaway illustration: underground stone cisterns beneath the main square of THE CITY, water flowing in through an arched tunnel; the square with its bell tower shown above ground.",
   "char": "",
@@ -309,7 +329,7 @@
  },
  {
   "id": "s023",
-  "a": 33,
+  "a": 34,
   "cam": "left",
   "p": "The southern fields inside THE WALL: a field of small yellow flowers, TOWNSFOLK picking them into baskets.",
   "char": "",
@@ -323,7 +343,7 @@
  {
   "id": "i001",
   "a": [
-   33,
+   34,
    "می‌فشارن"
   ],
   "cam": "in",
@@ -338,7 +358,7 @@
  },
  {
   "id": "s024",
-  "a": 34,
+  "a": 35,
   "cam": "in",
   "p": "The MOTHER at dusk raises her long brass lamp pole to light a street lamp; the main character walks just behind her, counting on his fingers, the lit lamps glowing warm behind them.",
   "char": "A",
@@ -351,12 +371,12 @@
  },
  {
   "id": "G03",
-  "a": 35,
+  "a": 36,
   "code": "counter: lamps counted 1…36 (Chakra Petch) as she lights them"
  },
  {
   "id": "s025",
-  "a": 36,
+  "a": 37,
   "cam": "right",
   "p": "Dark winter afternoon: a GUARD at a small table hands a little glass bottle of lamp oil to a family; others wait in line in the cold.",
   "char": "",
@@ -369,7 +389,7 @@
  },
  {
   "id": "s026",
-  "a": 37,
+  "a": 38,
   "cam": "in",
   "p": "GUARDS carry a family's oil lamp out of a doorway; the family stands on the step watching, hollow-eyed.",
   "char": "",
@@ -382,7 +402,7 @@
  },
  {
   "id": "s027",
-  "a": 39,
+  "a": 40,
   "cam": "out",
   "p": "THE CITY in deep winter night: no sun for months, the town almost black under a dark sky, only a few windows faintly lit.",
   "char": "",
@@ -397,7 +417,7 @@
  },
  {
   "id": "s028",
-  "a": 40,
+  "a": 41,
   "cam": "in",
   "p": "A dark kitchen lit only by the small orange fire of an iron stove; a family huddled close to its glow.",
   "char": "",
@@ -412,7 +432,7 @@
  },
  {
   "id": "s029",
-  "a": 41,
+  "a": 42,
   "cam": "right",
   "p": "Near darkness: a stick-figure woman fumbling across a dark table for a spoon, a washing tub beside her, only faint stove light on her hands.",
   "char": "",
@@ -427,7 +447,7 @@
  },
  {
   "id": "s030",
-  "a": 42,
+  "a": 43,
   "cam": "in",
   "p": "A gaunt stick-figure man sits alone in a pitch-dark room, hollow staring eyes, unravelled; unsettling but not gory.",
   "char": "",
@@ -442,7 +462,7 @@
  },
  {
   "id": "s031",
-  "a": 44,
+  "a": 45,
   "cam": "left",
   "p": "GUARDS in steel-blue coats patrol a cobbled street of THE CITY by day.",
   "char": "",
@@ -455,7 +475,7 @@
  },
  {
   "id": "s032",
-  "a": 45,
+  "a": 46,
   "cam": "in",
   "p": "Portrait at night: the COMMANDER, stern, standing in a dark street; the small brass lantern on his helmet glows and lights his face.",
   "char": "",
@@ -470,12 +490,12 @@
  },
  {
   "id": "G04",
-  "a": 46,
+  "a": 47,
   "code": "diagram: the white line at 30 m on the wall cross-section; guards allowed below, ✕ above"
  },
  {
   "id": "s033",
-  "a": 47,
+  "a": 48,
   "cam": "up",
   "p": "The foot of THE WALL: a GUARD has climbed the square holes up to a painted white line and reaches up toward a frightened stick-figure man just above it, pulling him down.",
   "char": "",
@@ -488,7 +508,7 @@
  },
  {
   "id": "s034",
-  "a": 49,
+  "a": 50,
   "cam": "up",
   "p": "Looking up THE WALL: six faded rags hang from iron spikes at different heights high above, tiny against the stone; the highest one is blue.",
   "char": "",
@@ -501,7 +521,7 @@
  },
  {
   "id": "s035",
-  "a": 51,
+  "a": 52,
   "cam": "in",
   "p": "Close-up high on THE WALL: a faded blue rag, the colour of a guard's coat, tied to a rusty iron spike, flapping in the wind against the stone; clouds below.",
   "char": "",
@@ -514,7 +534,7 @@
  },
  {
   "id": "s036",
-  "a": 53,
+  "a": 54,
   "cam": "right",
   "p": "TOWNSFOLK and the main character walk past the base of THE WALL with heads bowed, staring at the ground.",
   "char": "A",
@@ -527,7 +547,7 @@
  },
  {
   "id": "s037",
-  "a": 55,
+  "a": 56,
   "cam": "in",
   "p": "Night: thick white fog lies over the water channel at the foot of THE WALL; the street empty, a single street lamp far away.",
   "char": "",
@@ -542,7 +562,7 @@
  },
  {
   "id": "s038",
-  "a": 56,
+  "a": 57,
   "cam": "in",
   "p": "Night: a frightened stick-figure TOWNSPERSON stops near the fog at the wall's foot, listening, one hand cupped to the ear.",
   "char": "",
@@ -557,7 +577,7 @@
  },
  {
   "id": "s039",
-  "a": 57,
+  "a": 58,
   "cam": "in",
   "p": "The main square at night: the last street lamp just lit; the big bronze BELL swings in the stone bell tower, rung with a rope by a GUARD.",
   "char": "",
@@ -572,7 +592,7 @@
  },
  {
   "id": "s040",
-  "a": 59,
+  "a": 60,
   "cam": "right",
   "p": "Night: families hurry home along the lamp-lit street; GUARDS begin their patrol, the COMMANDER's helmet lantern glowing among them.",
   "char": "",
@@ -587,7 +607,7 @@
  },
  {
   "id": "s041",
-  "a": 60,
+  "a": 61,
   "cam": "out",
   "p": "Night, view from the square over the dark rooftops toward THE WALL rising like a black cliff all around; calm, still.",
   "char": "",
@@ -602,7 +622,7 @@
  },
  {
   "id": "s042",
-  "a": 61,
+  "a": 62,
   "cam": "in",
   "p": "Night: stick-figure children in the square count on their fingers, looking toward THE WALL, lamp light on their faces.",
   "char": "",
@@ -617,7 +637,7 @@
  },
  {
   "id": "G05",
-  "a": 62,
+  "a": 63,
   "code": "counter: 0→5 s between bell and echo"
  },
  {
@@ -647,6 +667,38 @@
   ],
   "cut": "dip",
   "punch": null
+ },
+ {
+  "id": "s041",
+  "a": 68,
+  "cam": "in",
+  "p": "",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null,
+  "dup": true
+ },
+ {
+  "id": "s039",
+  "a": 67,
+  "cam": "out",
+  "p": "",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null,
+  "dup": true
  },
  {
   "id": "s045",
@@ -934,7 +986,7 @@
  },
  {
   "id": "i003",
-  "a": 121,
+  "a": 122,
   "cam": "in",
   "p": "Extreme close-up: frost crystals inside a square hole in THE WALL pushing a plug stone out; it is falling.",
   "char": "",
@@ -947,17 +999,17 @@
  },
  {
   "id": "G12",
-  "a": 124,
+  "a": 125,
   "code": "math cards: 1000 m ÷ 100 m/h · 4 L = 4 kg"
  },
  {
   "id": "G13",
-  "a": 126,
+  "a": 127,
   "code": "plan on the cross-section: night climb → ledge 1 (300 m) before dawn → hide all day"
  },
  {
   "id": "s063",
-  "a": 131,
+  "a": 132,
   "cam": "in",
   "p": "A moonless night: the main character and the FRIEND sit in silence at the foot of THE WALL inside thick fog, waiting in total darkness; only faint shapes visible.",
   "char": "A",
@@ -972,7 +1024,7 @@
  },
  {
   "id": "s064",
-  "a": 135,
+  "a": 136,
   "cam": "in",
   "p": "Close-up at night: a gloved hand feels along wet cold dark stone and finds a square hole.",
   "char": "",
@@ -1017,7 +1069,7 @@
  },
  {
   "id": "s067",
-  "a": 139,
+  "a": 140,
   "cam": "down",
   "p": "Night, looking down past the main character's boots: the FRIEND climbs back down and disappears into the fog.",
   "char": "A",
@@ -1047,7 +1099,7 @@
  },
  {
   "id": "s069",
-  "a": 142,
+  "a": 143,
   "cam": "right",
   "p": "Night: the main character inches sideways along a thin crack in the stone, fingertips and boot tips only, the next row of holes far away.",
   "char": "A",
@@ -1077,7 +1129,7 @@
  },
  {
   "id": "i004",
-  "a": 148,
+  "a": 149,
   "cam": "in",
   "p": "Close-up: torn gloves and bleeding fingertips gripping the edge of a square hole.",
   "char": "",
@@ -1090,12 +1142,12 @@
  },
  {
   "id": "G14",
-  "a": 151,
+  "a": 152,
   "code": "diagram: straight arms (bones) ✓ vs bent arms (muscle) ✕; legs push"
  },
  {
   "id": "s071",
-  "a": 153,
+  "a": 154,
   "cam": "up",
   "p": "Dawn, looking up past the main character: the blue rag flaps on its spike, the first ledge of THE WALL just above.",
   "char": "A",
@@ -1108,7 +1160,7 @@
  },
  {
   "id": "s072",
-  "a": 155,
+  "a": 156,
   "cam": "down",
   "p": "Dawn, looking straight down past the main character's boots: the fog below thins; a tiny warm light appears deep inside it.",
   "char": "A",
@@ -1134,7 +1186,7 @@
  },
  {
   "id": "s074",
-  "a": 159,
+  "a": 160,
   "cam": "in",
   "p": "Close-up: the main character's exhausted face, trembling, looking down, torn between going up and down.",
   "char": "A",
@@ -1147,7 +1199,7 @@
  },
  {
   "id": "s075",
-  "a": 162,
+  "a": 163,
   "cam": "down",
   "p": "The main character slowly climbing down THE WALL in the grey dawn, defeated.",
   "char": "A",
@@ -1160,7 +1212,7 @@
  },
  {
   "id": "s076",
-  "a": 163,
+  "a": 164,
   "cam": "in",
   "p": "At the foot of THE WALL: the COMMANDER faces the main character, his face sad and hard, pointing up toward the blue rag.",
   "char": "A",
@@ -1173,7 +1225,7 @@
  },
  {
   "id": "s077",
-  "a": 165,
+  "a": 166,
   "cam": "right",
   "p": "Behind the GUARDS stands the BAKER with arms crossed; the FRIEND half-hidden behind him, eyes down.",
   "char": "",
@@ -1185,8 +1237,22 @@
   "punch": null
  },
  {
+  "id": "x02",
+  "a": 171,
+  "cam": "in",
+  "p": "",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null,
+  "dup": true
+ },
+ {
   "id": "s078",
-  "a": 170,
+  "a": 172,
   "cam": "in",
   "p": "Day: GUARDS carry the oil lamp out of the main character's house.",
   "char": "A",
@@ -1199,7 +1265,7 @@
  },
  {
   "id": "s079",
-  "a": 172,
+  "a": 173,
   "cam": "in",
   "p": "Dusk in the main street: in front of a crowd of TOWNSFOLK, the MOTHER reaches up with her brass pole and snuffs out the lamp at her own house window.",
   "char": "A",
@@ -1212,7 +1278,7 @@
  },
  {
   "id": "s080",
-  "a": 173,
+  "a": 174,
   "cam": "in",
   "p": "Night, their dark kitchen: the MOTHER sits at the table holding the cold dead lamp in both hands, silent; the main character stands in the doorway.",
   "char": "A",
@@ -1227,7 +1293,7 @@
  },
  {
   "id": "s081",
-  "a": 175,
+  "a": 176,
   "cam": "left",
   "p": "Dusk: the MOTHER walks alone down the main street lighting the lamps, no one beside her.",
   "char": "",
@@ -1240,7 +1306,7 @@
  },
  {
   "id": "s082",
-  "a": 177,
+  "a": 178,
   "cam": "in",
   "p": "The CLASSROOM: the main character sits alone at an empty back desk, all the other children in front, nobody looking at him.",
   "char": "A",
@@ -1253,7 +1319,7 @@
  },
  {
   "id": "s083",
-  "a": 178,
+  "a": 179,
   "cam": "in",
   "p": "The BAKERY counter: the BAKER hands bread to every other customer while the main character waits last.",
   "char": "A",
@@ -1266,7 +1332,7 @@
  },
  {
   "id": "s084",
-  "a": 179,
+  "a": 180,
   "cam": "right",
   "p": "Street: a group of children cross to the other side to avoid the main character.",
   "char": "A",
@@ -1279,7 +1345,7 @@
  },
  {
   "id": "s085",
-  "a": 180,
+  "a": 181,
   "cam": "in",
   "p": "The FRIEND looks away, avoiding the main character's eyes.",
   "char": "A",
@@ -1292,7 +1358,7 @@
  },
  {
   "id": "s086",
-  "a": 181,
+  "a": 182,
   "cam": "out",
   "p": "Night: the whole main street glows with lit lamps and windows — except one house, completely dark.",
   "char": "",
