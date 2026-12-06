@@ -43,15 +43,15 @@
   "A": "THE MAIN CHARACTER (identical in every image, exactly as on the attached character sheet): a skinny teenage boy, stick-figure body with very thin long black limbs; a big round white head with a black ink outline, big white eyes with small black pupils, thick slanted dark eyebrows, a small mouth line, no nose; big spiky messy dark-brown hair; a worn dark-brown jacket with a hood over a charcoal hoodie, dark gloves, thin black legs, oversized heavy brown lace-up boots; often a worn brown canvas backpack."
  },
  "designs": {
-  "MOTHER": "THE MOTHER (same in every image): a thin stick-figure woman with a big round white head, tired kind eyes and soft eyebrows, dark-brown hair in a low bun under a faded rust-red headscarf, a long dark-olive dress with a patched brown apron; when outside she carries a long brass lamp-lighting pole with a small hook and flame cup at the tip.",
+  "MOTHER": "THE MOTHER (same in every image, as on the cast sheet): a thin stick-figure woman with a round pale head, big worried eyes with black pupils, dark-brown hair under a faded rust-red headscarf knotted at the back, a long dark-olive dress with a patched brown apron; outside she carries a tall wooden lamp-lighting pole with a curled hook at the top and a small hanging brass cup.",
   "COMMANDER": "THE COMMANDER (same in every image): a tall stick-figure man with a big round white head, heavy stern eyebrows, grey stubble, a long steel-blue guard coat with brass buttons and a dark round helmet with a small brass oil lantern mounted on its front, glowing warm.",
   "GUARD": "GUARDS: stick-figure men with big round white heads, steel-blue guard coats with brass buttons, dark round helmets (no lantern), wooden batons.",
   "TEACHER": "THE TEACHER: an elderly stick-figure man with a big round white head, round wire glasses, bald with white side tufts, a long grey-brown coat, a thin pointing stick.",
   "FRIEND": "THE FRIEND, the baker's son (same in every image): a stick-figure boy with a big round white head, short curly ginger hair, freckle dots, a flour-dusted cream apron over a mustard sweater, brown trousers.",
   "BAKER": "THE BAKER, the friend's father: a big-bellied stick-figure man with a big round white head, a bushy ginger moustache, a white baker's cap and a floury apron.",
-  "TOWNS": "TOWNSFOLK: thin stick-figure people with big round white heads in muted worn clothes (browns, greys, faded reds), headscarves and flat caps.",
+  "TOWNS": "TOWNSFOLK: thin stick-figure people like on the cast sheet, in muted worn clothes (browns, greys, dull olive), grey or brown headscarves and flat caps (never a red headscarf — only the mother wears red).",
   "THE CITY": "THE CITY (same in every image): a small old town of narrow three-storey stone and timber houses with steep dark slate roofs and many chimneys, cobbled streets, one long straight main street lined with black iron oil street lamps on tall posts, a main square with a squat stone bell tower holding a big bronze bell and a stone hand pump; everything enclosed by THE WALL.",
-  "THE WALL": "THE WALL (same in every image): a colossal circular grey stone wall about a kilometre tall around the whole town, built from big blocks in three stepped tiers (it steps back twice, leaving two narrow ledges), its top tier vanishing into low clouds; rows of small square scaffold holes, some open and dark, many still plugged with stones; a narrow stone water channel at its foot; a painted white line around it at about four storeys up.",
+  "THE WALL": "THE WALL (same in every image): a colossal circular grey stone wall about a kilometre tall — some thirty times taller than the houses, so the town looks tiny at the bottom of a giant stone well; no gates, doors or walkway anywhere in it around the whole town, built from big blocks in three stepped tiers (it steps back twice, leaving two narrow ledges), its top tier vanishing into low clouds; rows of small square scaffold holes, some open and dark, many still plugged with stones; a narrow stone water channel at its foot; a painted white line around it at about four storeys up.",
   "CLASSROOM": "THE CLASSROOM: a small old schoolroom with wooden two-seat desks, a dark chalkboard, a tall window looking onto the wall, warm dusty light.",
   "BAKERY": "THE BAKERY: a small warm shop with wooden shelves of round loaves, a wooden counter, a flour sack, an arched brick oven glowing."
  },
@@ -75,8 +75,8 @@
   {
    "id": "C03",
    "kind": "sheet",
-   "for": "مرجع ۳ · شهر و دیوار",
-   "p": "A wide establishing illustration of THE CITY and THE WALL from a high three-quarter aerial view in soft morning light: the whole round town inside the colossal stepped wall, the main street with its lamp posts, the square with the bell tower, smoke rising straight from chimneys, the wall's top lost in clouds. No people."
+   "for": "مرجع ۳ · شهر و دیوار (دوباره، با مقیاس درست)",
+   "p": "Use the attached town picture for the houses, the bell tower, the square and the lamp street — but redraw the scale: a high aerial view of THE CITY sitting tiny at the bottom of THE WALL. The wall rises far above the camera in three stepped tiers with two narrow ledges, its top lost in a ring of cloud; the town fills only the lower middle of the frame, chimney smoke rising straight up. A painted white line runs around the wall just above the rooftops. No people."
   },
   {
    "id": "s001",
