@@ -1,0 +1,1308 @@
+[
+ {
+  "id": "s001",
+  "a": 1,
+  "cam": "up",
+  "p": "Low-angle dusk shot: the main character stands small and alone in an empty cobbled street of THE CITY, head tilted back, staring up at THE WALL that fills the whole frame and disappears into low clouds.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s002",
+  "a": 2,
+  "cam": "out",
+  "p": "Aerial bird's-eye view at grey morning: THE CITY seen from high above, completely enclosed by the colossal circular THE WALL; thin mist, the top rim of the wall wrapped in low clouds. No people visible.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s003",
+  "a": 3,
+  "cam": "right",
+  "p": "Street level in THE CITY by day: a few TOWNSFOLK walk along the cobbles with their heads bowed, eyes on the ground; behind them the base of THE WALL rises out of frame. Nobody looks at it.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": [
+   3,
+   "بیرون"
+  ]
+ },
+ {
+  "id": "s004",
+  "a": 4,
+  "cam": "in",
+  "p": "A small old CLASSROOM: wooden desks with stick-figure children seen from behind, the TEACHER pointing his stick at a dark chalkboard that shows three simple white chalk pictograms only (a wall with a climbing figure crossed out, a question mark crossed out, an eye crossed out). The main character sits at a desk in the middle row.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": 0.6,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s005",
+  "a": 8,
+  "cam": "in",
+  "p": "An old faded painting of a war long ago: a distant city burning on the horizon under a rust-brown sky, black smoke columns, dead trees in the foreground. Painted like an old storybook plate with cracked varnish.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s006",
+  "a": 9,
+  "cam": "left",
+  "p": "The land outside the wall as people imagine it: a scorched dead wasteland of cracked earth and burnt tree stumps at night, the ground glowing a sickly faint yellow-green, poisonous dark rain falling in slanted streaks.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "rain"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s007",
+  "a": 12,
+  "cam": "in",
+  "p": "The main character stands in the street with one hand on his chin, frowning, thinking hard, looking up at an open sky above the rooftops.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G01",
+  "a": 13,
+  "code": "diagram: wall cross-section, open sky; wind arrows arc over the rim down into the town (on «باد»); red ✕ «0 مریض» on line 15"
+ },
+ {
+  "id": "s008",
+  "a": 15,
+  "cam": "right",
+  "p": "A lively healthy market square in THE CITY on a sunny day: TOWNSFOLK buying vegetables at wooden stalls, stick-figure children running and playing, a woman laughing; THE WALL looms behind the rooftops.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s009",
+  "a": 16,
+  "cam": "in",
+  "p": "Close-up of the main character's face: eyes narrowed with suspicion and determination, thick angry eyebrows, looking up and off-frame.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": [
+   16,
+   "می‌لنگه"
+  ]
+ },
+ {
+  "id": "s010",
+  "a": 17,
+  "cam": "up",
+  "p": "Dramatic view: the main character, tiny, climbing very high on the sheer face of THE WALL at dawn, clinging to small square holes, clouds drifting around him, the town far below and blurred.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s011",
+  "a": 18,
+  "cam": "in",
+  "p": "Silhouette from behind: the main character stands on the very top edge of THE WALL at dusk, hair and jacket whipped by a strong wind, looking out over a vast dim plain we cannot see clearly; mysterious, ominous.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": "soft",
+  "punch": null
+ },
+ {
+  "id": "G02",
+  "a": 19,
+  "code": "diagram: THE WALL cross-section — height counter 0→1000 m, three tiers (ledges 300 / 600 m), top in clouds"
+ },
+ {
+  "id": "s012",
+  "a": 21,
+  "cam": "up",
+  "p": "Looking straight up the face of THE WALL from its foot: the stone surface rising in two stepped tiers and vanishing into a thick ceiling of cloud.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s013",
+  "a": 22,
+  "cam": "left",
+  "p": "The rim of THE WALL high in the sky: a howling wind rips clouds and grit over the top edge; nobody there. Cold blue-grey light.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "shake"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s014",
+  "a": 23,
+  "cam": "in",
+  "p": "A quiet row of narrow houses in THE CITY at dusk; smoke from every chimney rises perfectly straight up into still air.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s015",
+  "a": 24,
+  "cam": "down",
+  "p": "Winter in THE CITY: the whole town lies in deep blue shadow with snow on the roofs; only the very top of THE WALL far above is touched by thin sunlight.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s016",
+  "a": 25,
+  "cam": "right",
+  "p": "Summer inside THE WALL: bright sun; TOWNSFOLK work small vegetable plots and fields between the houses and the wall, hoes and baskets.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s017",
+  "a": 26,
+  "cam": "in",
+  "p": "Autumn harvest: the MOTHER and the main character carry sacks and a basket of carrots, beets and potatoes down narrow stone steps into the cellar hatch of their house.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s018",
+  "a": 27,
+  "cam": "left",
+  "p": "A cold stone cellar: wooden shelves and bins full of carrots, beets and potatoes, a frosty stone floor, pale light falling in from the open hatch above, visible cold breath in the air.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s019",
+  "a": 29,
+  "cam": "down",
+  "p": "Rain streaming down the stone face of THE WALL in thin waterfalls into a narrow stone channel that runs along its foot.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "rain"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s020",
+  "a": 30,
+  "cam": "in",
+  "p": "Cutaway illustration: underground stone cisterns beneath the main square of THE CITY, water flowing in through an arched tunnel; the square with its bell tower shown above ground.",
+  "char": "",
+  "opt": true,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s021",
+  "a": 31,
+  "cam": "right",
+  "p": "Early morning: a line of TOWNSFOLK with wooden buckets queue at a stone hand pump in the main square, steam of breath, grey light.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s022",
+  "a": 32,
+  "cam": "in",
+  "p": "The long main street of THE CITY at blue dusk: a straight row of black iron oil street lamps on tall posts, all still unlit, receding into the distance.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s023",
+  "a": 33,
+  "cam": "left",
+  "p": "The southern fields inside THE WALL: a field of small yellow flowers, TOWNSFOLK picking them into baskets.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "i001",
+  "a": [
+   33,
+   "می‌فشارن"
+  ],
+  "cam": "in",
+  "p": "Close-up: an old wooden screw press squeezing yellow flowers; golden oil runs into a glass jar.",
+  "char": "",
+  "opt": true,
+  "kind": "insert",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s024",
+  "a": 34,
+  "cam": "in",
+  "p": "The MOTHER at dusk raises her long brass lamp pole to light a street lamp; the main character walks just behind her, counting on his fingers, the lit lamps glowing warm behind them.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G03",
+  "a": 35,
+  "code": "counter: lamps counted 1…36 (Chakra Petch) as she lights them"
+ },
+ {
+  "id": "s025",
+  "a": 36,
+  "cam": "right",
+  "p": "Dark winter afternoon: a GUARD at a small table hands a little glass bottle of lamp oil to a family; others wait in line in the cold.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s026",
+  "a": 37,
+  "cam": "in",
+  "p": "GUARDS carry a family's oil lamp out of a doorway; the family stands on the step watching, hollow-eyed.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s027",
+  "a": 39,
+  "cam": "out",
+  "p": "THE CITY in deep winter night: no sun for months, the town almost black under a dark sky, only a few windows faintly lit.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": "dip",
+  "punch": null
+ },
+ {
+  "id": "s028",
+  "a": 40,
+  "cam": "in",
+  "p": "A dark kitchen lit only by the small orange fire of an iron stove; a family huddled close to its glow.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s029",
+  "a": 41,
+  "cam": "right",
+  "p": "Near darkness: a stick-figure woman fumbling across a dark table for a spoon, a washing tub beside her, only faint stove light on her hands.",
+  "char": "",
+  "opt": true,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s030",
+  "a": 42,
+  "cam": "in",
+  "p": "A gaunt stick-figure man sits alone in a pitch-dark room, hollow staring eyes, unravelled; unsettling but not gory.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s031",
+  "a": 44,
+  "cam": "left",
+  "p": "GUARDS in steel-blue coats patrol a cobbled street of THE CITY by day.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s032",
+  "a": 45,
+  "cam": "in",
+  "p": "Portrait at night: the COMMANDER, stern, standing in a dark street; the small brass lantern on his helmet glows and lights his face.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G04",
+  "a": 46,
+  "code": "diagram: the white line at 30 m on the wall cross-section; guards allowed below, ✕ above"
+ },
+ {
+  "id": "s033",
+  "a": 47,
+  "cam": "up",
+  "p": "The foot of THE WALL: a GUARD has climbed the square holes up to a painted white line and reaches up toward a frightened stick-figure man just above it, pulling him down.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s034",
+  "a": 49,
+  "cam": "up",
+  "p": "Looking up THE WALL: six faded rags hang from iron spikes at different heights high above, tiny against the stone; the highest one is blue.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s035",
+  "a": 51,
+  "cam": "in",
+  "p": "Close-up high on THE WALL: a faded blue rag, the colour of a guard's coat, tied to a rusty iron spike, flapping in the wind against the stone; clouds below.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s036",
+  "a": 53,
+  "cam": "right",
+  "p": "TOWNSFOLK and the main character walk past the base of THE WALL with heads bowed, staring at the ground.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s037",
+  "a": 55,
+  "cam": "in",
+  "p": "Night: thick white fog lies over the water channel at the foot of THE WALL; the street empty, a single street lamp far away.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s038",
+  "a": 56,
+  "cam": "in",
+  "p": "Night: a frightened stick-figure TOWNSPERSON stops near the fog at the wall's foot, listening, one hand cupped to the ear.",
+  "char": "",
+  "opt": true,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s039",
+  "a": 57,
+  "cam": "in",
+  "p": "The main square at night: the last street lamp just lit; the big bronze BELL swings in the stone bell tower, rung with a rope by a GUARD.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s040",
+  "a": 59,
+  "cam": "right",
+  "p": "Night: families hurry home along the lamp-lit street; GUARDS begin their patrol, the COMMANDER's helmet lantern glowing among them.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s041",
+  "a": 60,
+  "cam": "out",
+  "p": "Night, view from the square over the dark rooftops toward THE WALL rising like a black cliff all around; calm, still.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s042",
+  "a": 61,
+  "cam": "in",
+  "p": "Night: stick-figure children in the square count on their fingers, looking toward THE WALL, lamp light on their faces.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G05",
+  "a": 62,
+  "code": "counter: 0→5 s between bell and echo"
+ },
+ {
+  "id": "s043",
+  "a": 64,
+  "cam": "out",
+  "p": "Dawn over THE CITY seen from a rooftop: smoke rising straight, THE WALL all around, everything still — nothing has changed for a hundred years.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s044",
+  "a": 65,
+  "cam": "in",
+  "p": "Cold autumn night: the main character stands alone in the middle of the empty main square, breath steaming, the bell tower behind him, lamps glowing.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": "dip",
+  "punch": null
+ },
+ {
+  "id": "s045",
+  "a": 69,
+  "cam": "in",
+  "p": "Night close-up: the main character turns his head sharply toward THE WALL, eyes wide, listening.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G06",
+  "a": 70,
+  "code": "bell strikes: 7 low pulses, dots count 1…7 (north); then «3 → 3 / 7?» echo diagram on lines 72-74"
+ },
+ {
+  "id": "s046",
+  "a": 76,
+  "cam": "right",
+  "p": "Day, the CLASSROOM: the main character stands up at his desk asking a question; all the other children turn around in shock.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s047",
+  "a": 78,
+  "cam": "in",
+  "p": "Day, the CLASSROOM: the TEACHER smiles kindly, one hand open, explaining calmly.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s048",
+  "a": 80,
+  "cam": "in",
+  "p": "Day, the CLASSROOM: the TEACHER's smile has gone; he stares coldly over his glasses.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s049",
+  "a": 81,
+  "cam": "in",
+  "p": "Close-up: the TEACHER's hand writes a name in a heavy black ledger with a pen (only illegible scribbles).",
+  "char": "",
+  "opt": false,
+  "kind": "insert",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s050",
+  "a": 82,
+  "cam": "left",
+  "p": "Late afternoon: the main character walks home alone, glancing up at THE WALL, jaw set.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s051",
+  "a": 83,
+  "cam": "in",
+  "p": "Dusk: the main character sits on the steps of the bell tower in the square, making tally marks in a small notebook (only scribbles).",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G07",
+  "a": 84,
+  "code": "timeline: 3 strikes · echo 5 s · ~60 s · 7 strikes; compass needle → north"
+ },
+ {
+  "id": "s052",
+  "a": 89,
+  "cam": "right",
+  "p": "Windy rainy night: the main character in the square with his hood up, rain blowing sideways, hearing nothing.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "rain",
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G08",
+  "a": 90,
+  "code": "diagram: cold air low / warm air high, the sound path bends over the wall"
+ },
+ {
+  "id": "G09",
+  "a": 92,
+  "code": "diagram: 1 km ≈ 3 s; 60 s there-and-back → 10 km north"
+ },
+ {
+  "id": "s053",
+  "a": 96,
+  "cam": "in",
+  "p": "Their small kitchen in the evening: the MOTHER at the table silently wipes the glass chimney of an oil lamp with a cloth; the main character talks eagerly beside her.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s054",
+  "a": 97,
+  "cam": "in",
+  "p": "Day: the COMMANDER stands at the front door of their house talking to the MOTHER; the main character watches from behind her.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s055",
+  "a": 100,
+  "cam": "in",
+  "p": "Their kitchen: the MOTHER turns to the main character, serious and sad, speaking quietly.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s056",
+  "a": 103,
+  "cam": "in",
+  "p": "Night: the main character reads a huge old leather book at the kitchen table by an oil lamp.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G10",
+  "a": 104,
+  "code": "chart: half-life — 100 → 50 → 25 → 12.5 → ~10 % at 100 years; rain washes the dust"
+ },
+ {
+  "id": "i002",
+  "a": 108,
+  "cam": "in",
+  "p": "Close-up of an old book page with three faded pencil sketches of a sick stick-figure person: hair falling out, bleeding gums, vomiting into a bucket.",
+  "char": "",
+  "opt": false,
+  "kind": "insert",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s057",
+  "a": 109,
+  "cam": "right",
+  "p": "The healthy market square again on a sunny day, TOWNSFOLK laughing and trading — not one of them sick.",
+  "char": "",
+  "opt": true,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s058",
+  "a": 111,
+  "cam": "in",
+  "p": "Night: the main character at a small window looks out at the dark north side of THE WALL, determined.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G11",
+  "a": 112,
+  "code": "top-down: the south wall's shadow creeps across the town toward the north wall (days left)"
+ },
+ {
+  "id": "s059",
+  "a": 115,
+  "cam": "in",
+  "p": "A warm BAKERY doorway: the FRIEND in his floury apron stands in the door, loaves on wooden shelves behind him.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s060",
+  "a": 116,
+  "cam": "left",
+  "p": "Behind the BAKERY at dusk: the main character and the FRIEND whisper together, the FRIEND holding a loaf of bread.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s061",
+  "a": 117,
+  "cam": "in",
+  "p": "Night, kitchen table: the main character draws a plan of THE WALL on paper with arrows and calculations (only abstract scribbles), oil lamp beside him.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s062",
+  "a": 119,
+  "cam": "right",
+  "p": "Close-up of the stone face of THE WALL: neat rows of square scaffold holes, about a metre apart; some still plugged with stones, others open and dark.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "i003",
+  "a": 121,
+  "cam": "in",
+  "p": "Extreme close-up: frost crystals inside a square hole in THE WALL pushing a plug stone out; it is falling.",
+  "char": "",
+  "opt": true,
+  "kind": "insert",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G12",
+  "a": 124,
+  "code": "math cards: 1000 m ÷ 100 m/h · 4 L = 4 kg"
+ },
+ {
+  "id": "G13",
+  "a": 126,
+  "code": "plan on the cross-section: night climb → ledge 1 (300 m) before dawn → hide all day"
+ },
+ {
+  "id": "s063",
+  "a": 131,
+  "cam": "in",
+  "p": "A moonless night: the main character and the FRIEND sit in silence at the foot of THE WALL inside thick fog, waiting in total darkness; only faint shapes visible.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": "dip",
+  "punch": null
+ },
+ {
+  "id": "s064",
+  "a": 135,
+  "cam": "in",
+  "p": "Close-up at night: a gloved hand feels along wet cold dark stone and finds a square hole.",
+  "char": "",
+  "opt": false,
+  "kind": "insert",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s065",
+  "a": 137,
+  "cam": "up",
+  "p": "Night: the main character and the FRIEND climb the square holes up the dark wall, fog below them.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s066",
+  "a": 138,
+  "cam": "in",
+  "p": "Night: the FRIEND clings to the wall at a painted white line, looking down into the fog, terrified.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s067",
+  "a": 139,
+  "cam": "down",
+  "p": "Night, looking down past the main character's boots: the FRIEND climbs back down and disappears into the fog.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s068",
+  "a": 141,
+  "cam": "in",
+  "p": "Night: the main character climbs alone, higher, a speck on the enormous dark wall.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s069",
+  "a": 142,
+  "cam": "right",
+  "p": "Night: the main character inches sideways along a thin crack in the stone, fingertips and boot tips only, the next row of holes far away.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s070",
+  "a": 146,
+  "cam": "in",
+  "p": "High on THE WALL before dawn: a fierce wind whips the main character's hair and jacket; he presses his cheek to the stone.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "shake"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "i004",
+  "a": 148,
+  "cam": "in",
+  "p": "Close-up: torn gloves and bleeding fingertips gripping the edge of a square hole.",
+  "char": "",
+  "opt": false,
+  "kind": "insert",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "G14",
+  "a": 151,
+  "code": "diagram: straight arms (bones) ✓ vs bent arms (muscle) ✕; legs push"
+ },
+ {
+  "id": "s071",
+  "a": 153,
+  "cam": "up",
+  "p": "Dawn, looking up past the main character: the blue rag flaps on its spike, the first ledge of THE WALL just above.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s072",
+  "a": 155,
+  "cam": "down",
+  "p": "Dawn, looking straight down past the main character's boots: the fog below thins; a tiny warm light appears deep inside it.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s073",
+  "a": 158,
+  "cam": "up",
+  "p": "The foot of THE WALL at dawn: the COMMANDER shouts up, his helmet lantern glowing, GUARDS behind him.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s074",
+  "a": 159,
+  "cam": "in",
+  "p": "Close-up: the main character's exhausted face, trembling, looking down, torn between going up and down.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s075",
+  "a": 162,
+  "cam": "down",
+  "p": "The main character slowly climbing down THE WALL in the grey dawn, defeated.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s076",
+  "a": 163,
+  "cam": "in",
+  "p": "At the foot of THE WALL: the COMMANDER faces the main character, his face sad and hard, pointing up toward the blue rag.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s077",
+  "a": 165,
+  "cam": "right",
+  "p": "Behind the GUARDS stands the BAKER with arms crossed; the FRIEND half-hidden behind him, eyes down.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s078",
+  "a": 170,
+  "cam": "in",
+  "p": "Day: GUARDS carry the oil lamp out of the main character's house.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s079",
+  "a": 172,
+  "cam": "in",
+  "p": "Dusk in the main street: in front of a crowd of TOWNSFOLK, the MOTHER reaches up with her brass pole and snuffs out the lamp at her own house window.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s080",
+  "a": 173,
+  "cam": "in",
+  "p": "Night, their dark kitchen: the MOTHER sits at the table holding the cold dead lamp in both hands, silent; the main character stands in the doorway.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s081",
+  "a": 175,
+  "cam": "left",
+  "p": "Dusk: the MOTHER walks alone down the main street lighting the lamps, no one beside her.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s082",
+  "a": 177,
+  "cam": "in",
+  "p": "The CLASSROOM: the main character sits alone at an empty back desk, all the other children in front, nobody looking at him.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s083",
+  "a": 178,
+  "cam": "in",
+  "p": "The BAKERY counter: the BAKER hands bread to every other customer while the main character waits last.",
+  "char": "A",
+  "opt": true,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s084",
+  "a": 179,
+  "cam": "right",
+  "p": "Street: a group of children cross to the other side to avoid the main character.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s085",
+  "a": 180,
+  "cam": "in",
+  "p": "The FRIEND looks away, avoiding the main character's eyes.",
+  "char": "A",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null
+ },
+ {
+  "id": "s086",
+  "a": 181,
+  "cam": "out",
+  "p": "Night: the whole main street glows with lit lamps and windows — except one house, completely dark.",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": [
+   "night"
+  ],
+  "cut": null,
+  "punch": null
+ }
+]
