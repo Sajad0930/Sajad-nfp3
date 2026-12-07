@@ -1370,5 +1370,47 @@
   ],
   "cut": null,
   "punch": null
+ },
+ {
+  "id": "x09",
+  "a": 28,
+  "cam": "in",
+  "p": "",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null,
+  "dup": true
+ },
+ {
+  "id": "x11",
+  "a": 39,
+  "cam": "in",
+  "p": "",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null,
+  "dup": true
+ },
+ {
+  "id": "x12",
+  "a": 44,
+  "cam": "right",
+  "p": "",
+  "char": "",
+  "opt": false,
+  "kind": "still",
+  "fx": null,
+  "fxs": null,
+  "cut": null,
+  "punch": null,
+  "dup": true
  }
 ]
