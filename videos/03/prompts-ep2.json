@@ -1,0 +1,674 @@
+{
+ "title": "پشتِ دیوار · قسمت ۲ · 16:9",
+ "format": "16:9",
+ "style": "Style: hand-drawn dark storybook cartoon illustration exactly like the attached reference images: rough expressive black ink outlines with scratchy dry-brush and stipple texture, muted earthy palette (sepia brown, charcoal, slate grey, dusty ochre, faded rust, steel blue) with warm lamp light, soft painterly shading and paper grain, gloomy but whimsical gothic indie-animation look, cinematic composition. Every person is a thin stick-figure cartoon character with a big round head and thin dark limbs.",
+ "palette": [
+  [
+   "#EFE6D6",
+   "paper",
+   "sky by day, highlights"
+  ],
+  [
+   "#3B2E25",
+   "sepia-brown",
+   "jackets, wood, ink"
+  ],
+  [
+   "#6E737A",
+   "slate grey",
+   "THE WALL, stone"
+  ],
+  [
+   "#B88A3E",
+   "dusty ochre",
+   "lamp light, bread, flowers"
+  ],
+  [
+   "#8E3B2C",
+   "faded rust",
+   "mother's scarf, warm accents"
+  ],
+  [
+   "#4A6378",
+   "steel blue",
+   "guards, the blue rag, night"
+  ],
+  [
+   "#1F2633",
+   "night blue",
+   "night (never pure black)"
+  ]
+ ],
+ "character": {
+  "A": "THE MAIN CHARACTER (identical in every image, exactly as in the attached reference): a skinny teenage boy, stick-figure body with very thin dark limbs; a big round pale freckled face with a black ink outline, black dot eyes, thick slanted dark eyebrows, a small mouth line, no nose; big wild spiky reddish-brown hair; a long worn brown coat with torn ragged edges and patches over a grey hood, dark grey gloves, oversized heavy brown lace-up boots; a worn khaki canvas backpack."
+ },
+ "designs": {
+  "MOTHER": "THE MOTHER (same in every image, as in the attached reference): a thin stick-figure woman with a round pale freckled face, gentle sad eyes, brown hair in a low bun under a faded rust-red dotted headscarf knotted at the neck, a long dark-olive dress with a patched cream apron; outside she carries a tall wooden lamp-lighting pole with a small brass hook at the top. She is the ONLY person in the film who wears red.",
+  "COMMANDER": "THE COMMANDER (same in every image): a stick-figure man with a big round face, heavy stern eyebrows, dark stubble, brown hair, a long dark steel-blue double-breasted guard coat with brass buttons and gold epaulettes, a leather shoulder strap, and a dark round helmet with a small brass oil lantern mounted on top, glowing warm.",
+  "GUARD": "GUARDS: stick-figure men with big round faces, dark steel-blue double-breasted coats with brass buttons, dark round helmets (no lantern), wooden batons.",
+  "TEACHER": "THE TEACHER: an elderly stick-figure man with a big round head, round wire glasses, bald with white side tufts, a long grey-brown coat, a thin pointing stick.",
+  "FRIEND": "THE FRIEND, the baker's son (same in every image): a stick-figure boy with a big round freckled face, curly ginger hair, a mustard sweater with rolled sleeves and a flour-stained cream apron, brown trousers.",
+  "BAKER": "THE BAKER, the friend's father: a big-bellied stick-figure man with a round face, a bushy ginger moustache, a white baker's cap and a floury apron.",
+  "TOWNS": "TOWNSFOLK: thin stick-figure people like on the cast sheet, in muted worn clothes (browns, greys, dull olive), grey or brown headscarves and flat caps (never a red headscarf — only the mother wears red).",
+  "THE CITY": "THE CITY (same in every image): a small old town of narrow three-storey stone and timber houses with steep dark slate roofs and many chimneys, cobbled streets, one long straight main street lined with black iron oil street lamps on tall posts, a main square with a squat stone bell tower holding a big bronze bell and a stone hand pump; everything enclosed by THE WALL. The bell tower is plain stone with no cross on top.",
+  "THE WALL": "THE WALL (same in every image): a colossal circular wall about a kilometre tall, built from huge grey stone blocks with rust-orange stains; NO battlements, NO crenellations, NO gates, NO doors, NO walkway, NO flags — a plain smooth stone top; it steps back twice (three tiers, two narrow ledges); rows of small square scaffold holes, some dark and open, some plugged with round stones; a painted white band around it about thirty metres up; a narrow water channel at its foot.",
+  "CLASSROOM": "THE CLASSROOM: a small old schoolroom with wooden two-seat desks, a dark chalkboard, a tall window looking onto the wall, warm dusty light.",
+  "BAKERY": "THE BAKERY: a small warm shop with wooden shelves of round loaves, a wooden counter, a flour sack, an arched brick oven glowing.",
+  "UPPER TIER": "THE UPPER TIER of THE WALL (the last 300 metres): built differently — perfectly smooth, precisely cut pale-grey blocks with hairline seams, no holes at all, cold and slick, low clouds clinging to its face.",
+  "CLIMB KIT": "HIS CLIMBING KIT (from the second climb on): a hand-knitted mustard-ochre wool beanie and a thick grey-green wool sweater under his torn brown coat, a coil of lumpy home-braided rope made of grey and brown wool blanket strips over his shoulder, small sharp black iron lamp hooks hanging from his belt, the khaki backpack bulging with three round metal canteens.",
+  "LITTLE GIRL": "THE LITTLE GIRL: a tiny stick-figure girl of about four with a round face, two short brown pigtails and a pale yellow nightgown.",
+  "OTHER WALLS": "THE OTHER WALLS: on a wide empty brown-green plain, more colossal circular stone walls exactly like THE WALL, each one enclosing a hidden town, spaced far apart across the land to the horizon; no roads or paths between them.",
+  "NORTH CITY": "THE NORTH CITY: a twin of our town ten kilometres to the north, inside its own giant wall: the same squat bell tower and one long straight main street lined with street lamps — every lamp dark, no window lit, no smoke from any chimney."
+ },
+ "rules": [
+  {
+   "if": "night|dark|dusk|fog",
+   "add": "Keep it readable on a phone: deep blue-grey night rather than pure black, warm lamp pools, the characters still clearly visible."
+  },
+  {
+   "if": "children|man|woman|people|TOWNSPERSON|family|crowd",
+   "add": "Every other person is the same stick-figure style with a big round head and thin dark limbs (never realistic)."
+  },
+  {
+   "if": "TOWNSFOLK|crowd|woman|women|children|GUARD",
+   "add": "Only the mother wears red; all other women wear grey, brown or blue headscarves."
+  },
+  {
+   "if": "THE WALL|UPPER TIER|OTHER WALLS",
+   "add": "The wall has no battlements or crenellations, no gates and no flags — a plain smooth stone top."
+  },
+  {
+   "if": "bell tower|BELL",
+   "add": "The bell tower is plain stone, no cross on top."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s087",
+   "kind": "still",
+   "p": "Night, their house: GUARDS with their batons turn the kitchen upside down searching, drawers open, sacks tipped over; the MOTHER and the main character stand pressed against the wall watching.",
+   "for": "جمله‌ی 184",
+   "char": "A"
+  },
+  {
+   "id": "s088",
+   "kind": "still",
+   "p": "The cold stone cellar of their house: a GUARD pulls a coiled rope out from behind sacks of potatoes, holding it up triumphantly.",
+   "for": "جمله‌ی 185"
+  },
+  {
+   "id": "s089",
+   "kind": "still",
+   "p": "Day, the CLASSROOM: the main character stands at his desk reciting his answer with his eyes on the floor, shoulders hunched; the TEACHER nods, satisfied.",
+   "for": "جمله‌ی 186",
+   "char": "A"
+  },
+  {
+   "id": "s090",
+   "kind": "still",
+   "p": "Night, the cellar with NO lamp: the main character kneels on the frosty stone floor, alone, cutting old grey and brown wool blankets into long strips; the only light is a pale grey glow falling through the cracks of the hatch above.",
+   "for": "جمله‌ی 188",
+   "char": "A"
+  },
+  {
+   "id": "s091",
+   "kind": "still",
+   "p": "Close-up in dim cellar light: two thin hands in torn gloves braiding long strips of old wool blanket into a thick lumpy rope.",
+   "for": "جمله‌ی 189"
+  },
+  {
+   "id": "s092",
+   "kind": "still",
+   "p": "The cellar: the braided blanket rope is tied around a thick wooden ceiling beam; the main character hangs from it with his whole weight, testing it, teeth clenched.",
+   "for": "جمله‌ی 190",
+   "char": "A"
+  },
+  {
+   "id": "s093",
+   "kind": "still",
+   "p": "The dark cellar: the main character hangs by his hands from the wooden ceiling beam, arms trembling, sweat on his face, feet off the floor, counting under his breath.",
+   "for": "جمله‌ی 191",
+   "char": "A"
+  },
+  {
+   "id": "s094",
+   "kind": "still",
+   "p": "The cellar floor: the main character sews three round dented metal canteens into his khaki backpack with a big needle and thick thread.",
+   "for": "جمله‌ی 193",
+   "char": "A"
+  },
+  {
+   "id": "s095",
+   "kind": "still",
+   "p": "Close-up: gloved fingertips straining on the edge of a wooden beam, the heavy canteen backpack hanging below, knuckles white.",
+   "for": "جمله‌ی 196"
+  },
+  {
+   "id": "s096",
+   "kind": "still",
+   "p": "Dawn, extreme close-up of THE WALL at street level: thin white frost feathers growing inside the lowest square holes.",
+   "for": "جمله‌ی 201"
+  },
+  {
+   "id": "s097",
+   "kind": "still",
+   "p": "Noon light on the same square holes: the frost melting into little drips running down the stone.",
+   "for": "جمله‌ی 202"
+  },
+  {
+   "id": "s098",
+   "kind": "still",
+   "p": "Grey winter morning: the lowest square holes of THE WALL are packed with thick ice that does not melt; the first snowflakes drift down over the water channel.",
+   "for": "جمله‌ی 203"
+  },
+  {
+   "id": "s099",
+   "kind": "still",
+   "p": "Night, seen from outside: the main character's face at the dark kitchen window, breath fogging the cold glass, listening, waiting; the street outside empty and still.",
+   "for": "جمله‌ی 206",
+   "char": "A"
+  },
+  {
+   "id": "s100",
+   "kind": "still",
+   "p": "Inside the dark kitchen at night, NO lamp: the main character stands at the window, barefoot on the cold floor, hugging himself, frost creeping on the window pane, faint blue night light.",
+   "for": "جمله‌ی 208",
+   "char": "A"
+  },
+  {
+   "id": "s101",
+   "kind": "still",
+   "p": "The dark kitchen: behind the main character, the MOTHER stands silently in the doorway, a dark silhouette with her headscarf, watching him; she has been waiting too.",
+   "for": "جمله‌ی 210",
+   "char": "A"
+  },
+  {
+   "id": "s102",
+   "kind": "still",
+   "p": "A faded memory painted like an old photograph: long ago, a tiny girl in a little rust-red headscarf sits at a dark window on a cold still night, one hand cupped to her ear, listening, smiling.",
+   "for": "جمله‌ی 212"
+  },
+  {
+   "id": "s103",
+   "kind": "still",
+   "p": "Close-up of the MOTHER in the dark kitchen: tears on her cheeks, her lips pressed shut, a finger raised to her lips — the secret she was never allowed to tell.",
+   "for": "جمله‌ی 214"
+  },
+  {
+   "id": "s104",
+   "kind": "still",
+   "p": "Night, high view over THE CITY: the first snow falling over the dark slate roofs and the bell tower, THE WALL a black cliff all around.",
+   "for": "جمله‌ی 216"
+  },
+  {
+   "id": "s105",
+   "kind": "still",
+   "p": "The dark kitchen table at night: the MOTHER holds both of the main character's hands across the table, her face suddenly determined and fierce.",
+   "for": "جمله‌ی 217",
+   "char": "A"
+  },
+  {
+   "id": "s106",
+   "kind": "still",
+   "p": "A cramped dusty lamp storeroom: shelves of spare glass chimneys and iron brackets; the MOTHER lifts a heavy bundle of black iron lamp hooks from a shelf.",
+   "for": "جمله‌ی 219"
+  },
+  {
+   "id": "s107",
+   "kind": "still",
+   "p": "Top-down close-up: twelve sharp black iron lamp hooks laid out in a neat row on an old cloth on a wooden table.",
+   "for": "جمله‌ی 220"
+  },
+  {
+   "id": "s108",
+   "kind": "still",
+   "p": "Extreme close-up: the sharp tip of a black iron lamp hook pressed into a thin crack between two grey stones.",
+   "for": "جمله‌ی 221"
+  },
+  {
+   "id": "s109",
+   "kind": "still",
+   "p": "The kitchen: the MOTHER presses a folded square of dark waxy oiled cloth into the main character's hands.",
+   "for": "جمله‌ی 223",
+   "char": "A"
+  },
+  {
+   "id": "s110",
+   "kind": "still",
+   "p": "The kitchen at night: the MOTHER fries golden flatbreads in an iron pan on the small stove, using lamp oil poured from a little brass can; the only light is the stove fire.",
+   "for": "جمله‌ی 224"
+  },
+  {
+   "id": "s111",
+   "kind": "still",
+   "p": "The kitchen: the MOTHER tenderly pulls a hand-knitted mustard-ochre wool beanie onto the main character's head; he wears a new thick grey-green wool sweater; a quiet loving moment.",
+   "for": "جمله‌ی 228",
+   "char": "A"
+  },
+  {
+   "id": "s112",
+   "kind": "still",
+   "p": "Night, the far north end of the main street: a row of street lamps left dark; the MOTHER stands below them with her lamp pole lowered, not lighting them, while the lamps behind her glow.",
+   "for": "جمله‌ی 229"
+  },
+  {
+   "id": "s113",
+   "kind": "still",
+   "p": "Close-up: the MOTHER's hand resting on a cold unlit iron lamp post, her eyes closed — the first rule she has ever broken.",
+   "for": "جمله‌ی 231"
+  },
+  {
+   "id": "s114",
+   "kind": "still",
+   "p": "Late at night: the main character in his CLIMB KIT stands at the foot of the north side of THE WALL, a dark empty street behind him, reaching for the first square hole.",
+   "for": "جمله‌ی 232",
+   "char": "A"
+  },
+  {
+   "id": "s115",
+   "kind": "still",
+   "p": "Night: the main character in his CLIMB KIT climbs the square holes of THE WALL, lips moving as he counts; the white band far above him.",
+   "for": "جمله‌ی 234",
+   "char": "A"
+  },
+  {
+   "id": "s116",
+   "kind": "still",
+   "p": "First light: the sky turning pale pink; the main character in his CLIMB KIT clings to THE WALL just one row of holes below the painted white band.",
+   "for": "جمله‌ی 235",
+   "char": "A"
+  },
+  {
+   "id": "s117",
+   "kind": "still",
+   "p": "Dawn, across the street from THE WALL: the LITTLE GIRL stands at a window in her house, nose on the glass, staring up at a tiny figure on the wall.",
+   "for": "جمله‌ی 236"
+  },
+  {
+   "id": "s118",
+   "kind": "still",
+   "p": "Close-up: the LITTLE GIRL at the window screaming, both hands at her cheeks, mouth wide open.",
+   "for": "جمله‌ی 238"
+  },
+  {
+   "id": "s119",
+   "kind": "still",
+   "p": "Dawn: GUARDS sprint across the cobbles toward the foot of THE WALL, the COMMANDER's helmet lantern glowing among them.",
+   "for": "جمله‌ی 242"
+  },
+  {
+   "id": "s120",
+   "kind": "still",
+   "p": "Looking up THE WALL: a GUARD climbs the square holes fast, reaching up toward the boots of a boy a little above him.",
+   "for": "جمله‌ی 243"
+  },
+  {
+   "id": "s121",
+   "kind": "still",
+   "p": "Close action shot: the main character in his CLIMB KIT hauls himself over the painted white band; a GUARD's gloved hand grabs at air just below his boot.",
+   "for": "جمله‌ی 244",
+   "char": "A"
+  },
+  {
+   "id": "s122",
+   "kind": "still",
+   "p": "A GUARD frozen on THE WALL right at the painted white band, one hand raised, staring up, unable to go further.",
+   "for": "جمله‌ی 245"
+  },
+  {
+   "id": "s123",
+   "kind": "still",
+   "p": "Midday: the whole town crowded at the foot of THE WALL — TOWNSFOLK, children, GUARDS — and for the first time in a hundred years every face is turned up, looking at the wall.",
+   "for": "جمله‌ی 247"
+  },
+  {
+   "id": "s124",
+   "kind": "still",
+   "p": "In the crowd at the foot of THE WALL: the MOTHER stands still with her lamp pole in her hand, looking up, silent, her red headscarf the only red in the crowd.",
+   "for": "جمله‌ی 249"
+  },
+  {
+   "id": "s125",
+   "kind": "still",
+   "p": "High-angle view looking straight down from the wall: in the crowd far below, the FRIEND looks straight up into the camera, eyes steady, no longer hiding.",
+   "for": "جمله‌ی 251"
+  },
+  {
+   "id": "s126",
+   "kind": "still",
+   "p": "Bright morning: the main character in his CLIMB KIT rests on the first narrow ledge of THE WALL (300 m up), legs dangling, the town small below; then he stands to climb on.",
+   "for": "جمله‌ی 252",
+   "char": "A"
+  },
+  {
+   "id": "s127",
+   "kind": "still",
+   "p": "The second tier of THE WALL: the main character in his CLIMB KIT climbs, the town below shrinking into a small round toy-like circle of roofs.",
+   "for": "جمله‌ی 253",
+   "char": "A"
+  },
+  {
+   "id": "s128",
+   "kind": "still",
+   "p": "Point of view from high on THE WALL: a gloved thumb held up in front of the eye covers the whole main square of the tiny town far below.",
+   "for": "جمله‌ی 254"
+  },
+  {
+   "id": "s129",
+   "kind": "still",
+   "p": "Dusk on the second ledge of THE WALL, 600 metres up: the main character in his CLIMB KIT sits exhausted on the narrow ledge, clouds drifting just above him.",
+   "for": "جمله‌ی 255",
+   "char": "A"
+  },
+  {
+   "id": "s130",
+   "kind": "still",
+   "p": "Close-up: an empty dented metal canteen held upside down, one last drop falling from its mouth.",
+   "for": "جمله‌ی 256"
+  },
+  {
+   "id": "s131",
+   "kind": "still",
+   "p": "Dusk, looking straight down from the second ledge of THE WALL: far below, deep in the round well of the walls, the main street of the town lights up as a thin thread of tiny sparks.",
+   "for": "جمله‌ی 257"
+  },
+  {
+   "id": "s132",
+   "kind": "still",
+   "p": "Night on the second ledge: the main character in his CLIMB KIT sleeps sitting up, tied to the stone by a rope and an iron hook, frost on his beanie, stars above.",
+   "for": "جمله‌ی 262",
+   "char": "A"
+  },
+  {
+   "id": "s133",
+   "kind": "still",
+   "p": "Morning on the third tier: the main character in his CLIMB KIT reaches the faded blue rag tied to an iron spike, wind tugging at it.",
+   "for": "جمله‌ی 263",
+   "char": "A"
+  },
+  {
+   "id": "s134",
+   "kind": "still",
+   "p": "Close-up on THE WALL next to the faded blue rag: an old empty dented canteen and a bent rusty iron spike jammed crooked in a crack — someone's last belongings, long ago.",
+   "for": "جمله‌ی 264"
+  },
+  {
+   "id": "s135",
+   "kind": "still",
+   "p": "The main character in his CLIMB KIT clings just above the blue rag and looks up: there are no more square holes — only the smooth UPPER TIER rising into the clouds.",
+   "for": "جمله‌ی 266",
+   "char": "A"
+  },
+  {
+   "id": "s136",
+   "kind": "still",
+   "p": "Extreme close-up of THE WALL's UPPER TIER: perfectly smooth cut blocks, hairline seams, cold mist sliding over the surface.",
+   "for": "جمله‌ی 268"
+  },
+  {
+   "id": "s137",
+   "kind": "still",
+   "p": "On the UPPER TIER: the main character in his CLIMB KIT hammers a black iron hook into a thin seam with a fist-sized stone, sparks of grit flying.",
+   "for": "جمله‌ی 272",
+   "char": "A"
+  },
+  {
+   "id": "s138",
+   "kind": "still",
+   "p": "Close-up: hands tying the lumpy braided wool rope onto an iron hook driven into a stone seam.",
+   "for": "جمله‌ی 273"
+  },
+  {
+   "id": "s139",
+   "kind": "still",
+   "p": "The main character in his CLIMB KIT stands in a rope loop hanging from one hook and hammers the next hook in higher above his head, the UPPER TIER smooth around him.",
+   "for": "جمله‌ی 274",
+   "char": "A"
+  },
+  {
+   "id": "s140",
+   "kind": "still",
+   "p": "Close-up: a gloved hand twists a lower iron hook out of its seam to carry it up again.",
+   "for": "جمله‌ی 275"
+  },
+  {
+   "id": "s141",
+   "kind": "still",
+   "p": "Noon: the main character in his CLIMB KIT climbs into the cloud; thick grey mist swallows him from above, only his outline visible.",
+   "for": "جمله‌ی 283",
+   "char": "A"
+  },
+  {
+   "id": "s142",
+   "kind": "still",
+   "p": "Extreme close-up: wet slick stone covered with beads of water, a gloved hand slipping.",
+   "for": "جمله‌ی 284"
+  },
+  {
+   "id": "s143",
+   "kind": "still",
+   "p": "Inside the cloud: the main character in his CLIMB KIT shivers violently on the rope, soaked, frost on his eyebrows and wet beanie, arms hugged tight.",
+   "for": "جمله‌ی 289",
+   "char": "A"
+  },
+  {
+   "id": "s144",
+   "kind": "still",
+   "p": "In the cloud: the square of dark oiled cloth hangs from an iron hook on the wall, beads of cloud water gathering on it and dripping from its lowest corner.",
+   "for": "جمله‌ی 292"
+  },
+  {
+   "id": "s145",
+   "kind": "still",
+   "p": "Close-up: drops of water falling from the corner of the oiled cloth into the open mouth of a dented metal canteen.",
+   "for": "جمله‌ی 294"
+  },
+  {
+   "id": "s146",
+   "kind": "still",
+   "p": "Dusk inside the cloud: the main character in his CLIMB KIT lifts his head, listening; faint rings of sound rising from far below through the grey.",
+   "for": "جمله‌ی 296",
+   "char": "A"
+  },
+  {
+   "id": "s147",
+   "kind": "still",
+   "p": "Night on the UPPER TIER: no ledge anywhere; the main character in his CLIMB KIT sits in a rope sling tied to two hooks, eating the last small piece of flatbread, cloud all around.",
+   "for": "جمله‌ی 300",
+   "char": "A"
+  },
+  {
+   "id": "s148",
+   "kind": "still",
+   "p": "Night in the cloud beside THE WALL: a pale ghostly see-through figure of the MOTHER floats in the mist calling out, her red headscarf faint — a dream, not real.",
+   "for": "جمله‌ی 303"
+  },
+  {
+   "id": "s149",
+   "kind": "still",
+   "p": "The same spot in the cloud is empty; the main character in his CLIMB KIT stares into the mist wide-eyed, afraid.",
+   "for": "جمله‌ی 304",
+   "char": "A"
+  },
+  {
+   "id": "s150",
+   "kind": "still",
+   "p": "Dawn, extreme close-up: an iron hook tearing out of a stone seam in a burst of grit and sparks.",
+   "for": "جمله‌ی 307"
+  },
+  {
+   "id": "s151",
+   "kind": "still",
+   "p": "The main character in his CLIMB KIT falling backwards from the wall, the braided rope snapping taut above him, mist all around.",
+   "for": "جمله‌ی 308",
+   "char": "A"
+  },
+  {
+   "id": "s152",
+   "kind": "still",
+   "p": "The main character in his CLIMB KIT slammed against THE WALL, hanging from the rope, eyes squeezed shut, hat askew.",
+   "for": "جمله‌ی 309",
+   "char": "A"
+  },
+  {
+   "id": "s153",
+   "kind": "still",
+   "p": "The torn khaki backpack with its three canteens and one iron hook tumbling away down into the clouds.",
+   "for": "جمله‌ی 310"
+  },
+  {
+   "id": "s154",
+   "kind": "still",
+   "p": "Close-up: the main character presses his split left palm shut (a dark line, not gory) and wraps it tight with a strip torn from his shirt.",
+   "for": "جمله‌ی 313",
+   "char": "A"
+  },
+  {
+   "id": "s155",
+   "kind": "still",
+   "p": "The main character in his CLIMB KIT, battered, looks up through thinning mist, jaw set; above, the cloud is getting brighter.",
+   "for": "جمله‌ی 316",
+   "char": "A"
+  },
+  {
+   "id": "s156",
+   "kind": "still",
+   "p": "The main character in his CLIMB KIT climbs the UPPER TIER with one good hand and one bandaged hand, the rope trailing below him.",
+   "for": "جمله‌ی 318",
+   "char": "A"
+  },
+  {
+   "id": "s157",
+   "kind": "still",
+   "p": "The main character in his CLIMB KIT wrings the soaked oiled cloth over his open mouth, drinking the drops.",
+   "for": "جمله‌ی 319",
+   "char": "A"
+  },
+  {
+   "id": "s158",
+   "kind": "still",
+   "p": "Late afternoon: the clouds tear apart below a figure on the UPPER TIER; golden light floods across the smooth stone.",
+   "for": "جمله‌ی 320"
+  },
+  {
+   "id": "s159",
+   "kind": "still",
+   "p": "Looking straight up the last stretch of the UPPER TIER: a stone edge, and above it only open sky.",
+   "for": "جمله‌ی 321"
+  },
+  {
+   "id": "s160",
+   "kind": "still",
+   "p": "Sunset: the main character in his CLIMB KIT hauls himself over the very top edge of THE WALL on his belly, the sky blazing orange.",
+   "for": "جمله‌ی 323",
+   "char": "A"
+  },
+  {
+   "id": "s161",
+   "kind": "still",
+   "p": "Sunset: the main character in his CLIMB KIT stands alone on the flat smooth top of THE WALL — a wide plain stone road curving away in both directions, no battlements — the clouds below him.",
+   "for": "جمله‌ی 324",
+   "char": "A"
+  },
+  {
+   "id": "s162",
+   "kind": "still",
+   "p": "On top of THE WALL: a ferocious wind slams into the main character in his CLIMB KIT and pushes him back a few steps, coat whipping, arm raised against it.",
+   "for": "جمله‌ی 326",
+   "char": "A"
+  },
+  {
+   "id": "s163",
+   "kind": "still",
+   "p": "View from the top of THE WALL outward: an ordinary wide brown-green land with grass, a river and hills under the sunset — no burned earth, nothing glowing, no poison.",
+   "for": "جمله‌ی 328"
+  },
+  {
+   "id": "s164",
+   "kind": "still",
+   "p": "The revelation: across the wide plain, more colossal round walls stand like giant stone drums — OTHER WALLS, each hiding its own town.",
+   "for": "جمله‌ی 332"
+  },
+  {
+   "id": "s165",
+   "kind": "still",
+   "p": "Wide panorama from the top of THE WALL: OTHER WALLS in every direction as far as the horizon, small with distance, and no road between any of them.",
+   "for": "جمله‌ی 334"
+  },
+  {
+   "id": "s166",
+   "kind": "still",
+   "p": "Dusk over the plain: among the OTHER WALLS, almost all dark, only four show a faint warm glow rising from inside.",
+   "for": "جمله‌ی 339"
+  },
+  {
+   "id": "s167",
+   "kind": "still",
+   "p": "Close view across the plain at dusk: one of the faintly glowing OTHER WALLS — its glow fading out to darkness.",
+   "for": "جمله‌ی 341"
+  },
+  {
+   "id": "s168",
+   "kind": "still",
+   "p": "The NORTH CITY seen from far above at dusk, 10 km north: inside its giant wall, a bell tower and one long straight street of dark lamps; nothing lit, no smoke.",
+   "for": "جمله‌ی 342"
+  },
+  {
+   "id": "s169",
+   "kind": "still",
+   "p": "A faded ghostly memory painted like an old photograph, inside the NORTH CITY long ago: a woman with a lamp pole lighting street lamps, a small child walking behind her counting on its fingers (the woman wears grey, not red).",
+   "for": "جمله‌ی 344"
+  },
+  {
+   "id": "s170",
+   "kind": "still",
+   "p": "Seen from very high above: the plain dotted with the great round walls like stone cells, each town shut in alone; an ominous dusk sky.",
+   "for": "جمله‌ی 346"
+  },
+  {
+   "id": "s171",
+   "kind": "still",
+   "p": "One dark wall among the OTHER WALLS at night, utterly black inside, nobody coming toward it across the empty plain.",
+   "for": "جمله‌ی 348"
+  },
+  {
+   "id": "s172",
+   "kind": "still",
+   "p": "Night, looking straight down from the top of THE WALL through a gap in the clouds: far below, the lamps of our town's main street lighting up one by one.",
+   "for": "جمله‌ی 349"
+  },
+  {
+   "id": "s173",
+   "kind": "still",
+   "p": "Night, the bell tower in the main square: the MOTHER herself hauls on the bell rope with both hands, the big bronze bell swinging, her red headscarf, the square lamps glowing.",
+   "for": "جمله‌ی 352"
+  },
+  {
+   "id": "s174",
+   "kind": "still",
+   "p": "Night on top of THE WALL: the main character sits hugging his knees in the howling wind, eyes closed, counting the seconds, stars overhead.",
+   "for": "جمله‌ی 357",
+   "char": "A"
+  },
+  {
+   "id": "s175",
+   "kind": "still",
+   "p": "Night from the top of THE WALL looking east: far away on the horizon, inside one distant wall, a single tiny warm light; faint rings of sound crossing the dark plain.",
+   "for": "جمله‌ی 360"
+  },
+  {
+   "id": "s176",
+   "kind": "still",
+   "p": "Close-up at night: the main character's face on top of THE WALL, tears on his cheeks and a small fierce smile, starlight on his face.",
+   "for": "جمله‌ی 363",
+   "char": "A"
+  },
+  {
+   "id": "s177",
+   "kind": "still",
+   "p": "Final shot, night: the main character a tiny figure standing at the edge of the top of THE WALL, looking down the endless stone face into the clouds; stars above, the long way home below.",
+   "for": "جمله‌ی 365",
+   "char": "A"
+  }
+ ]
+}
