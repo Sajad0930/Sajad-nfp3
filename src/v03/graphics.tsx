@@ -320,3 +320,396 @@ export const G03: React.FC<{ t: number; t0: number; tA: number; tB: number }> = 
     </div>
   );
 };
+
+// ───────────────────────── shared bits for G04–G14 ─────────────────────────
+
+/** paper board with a slow push-in; children are drawn into one 1920×1080 svg, `html` sits above it */
+const Board: React.FC<{ t: number; t0: number; origin?: string; children?: React.ReactNode; html?: React.ReactNode }> = ({ t, t0, origin = "50% 55%", children, html }) => (
+  <div style={{ position: "absolute", inset: 0, transform: `scale(${mix(1.0, 1.05, ease.inOut(ramp(t, t0, t0 + 14)))})`, transformOrigin: origin }}>
+    <Paper t={t} />
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}>
+      <InkDefs />
+      {children}
+    </svg>
+    {html}
+  </div>
+);
+
+/** a little ink stick figure (round head) */
+const Stick: React.FC<{ x: number; y: number; s?: number; color?: string; arms?: "up" | "down" | "climb"; helmet?: boolean }> = ({ x, y, s = 1, color = P.ink, arms = "down", helmet }) => {
+  const a = arms === "up" ? "M-14,-38 L-26,-70 M14,-38 L26,-70" : arms === "climb" ? "M-12,-38 L-22,-66 M12,-38 L24,-20" : "M-14,-38 L-24,-10 M14,-38 L24,-10";
+  return (
+    <g transform={`translate(${x},${y}) scale(${s})`} filter="url(#ink)" stroke={color} strokeWidth={5} strokeLinecap="round" fill="none">
+      <circle cx={0} cy={-62} r={16} fill={P.paper} />
+      {helmet ? <path d="M-17,-64 A17,17 0 0 1 17,-64 Z" fill={P.blue} /> : null}
+      <path d="M0,-46 L0,-6 M0,-6 L-12,28 M0,-6 L12,28" />
+      <path d={a} />
+    </g>
+  );
+};
+
+/** ✓ / ✕ mark that pops in */
+const Mark: React.FC<{ t: number; t0: number; x: number; y: number; ok: boolean; s?: number }> = ({ t, t0, x, y, ok, s = 1 }) => {
+  if (t < t0) return null;
+  const u = ease.outBack(clamp((t - t0) / 0.45));
+  return (
+    <g transform={`translate(${x},${y}) scale(${s * u})`} filter="url(#ink)">
+      <circle r={34} fill={ok ? "#6E8B5A" : P.rust} stroke={P.ink} strokeWidth={4} />
+      <path d={ok ? "M-15,2 L-4,13 L16,-12" : "M-12,-12 L12,12 M12,-12 L-12,12"} stroke={P.paper} strokeWidth={7} strokeLinecap="round" fill="none" />
+    </g>
+  );
+};
+
+/** an ink card with text (rtl), pops in */
+const Card: React.FC<{ t: number; t0: number; x: number; y: number; children: React.ReactNode; w?: number }> = ({ t, t0, x, y, children, w }) => {
+  const u = ease.out(ramp(t, t0, t0 + 0.5));
+  if (u <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, transform: `translate(-50%,-50%) scale(${mix(1.12, 1, u)})`, opacity: u, filter: `blur(${(1 - u) * 5}px)`, display: "flex", alignItems: "center", justifyContent: "center", gap: 18, direction: "rtl", padding: "14px 34px", background: "rgba(239,230,214,0.94)", border: `4px solid ${P.ink}`, borderRadius: 14, fontFamily: F.faB, fontSize: 46, color: P.ink, whiteSpace: "nowrap" }}>
+      {children}
+    </div>
+  );
+};
+const Num: React.FC<{ v: string | number; c?: string; s?: number }> = ({ v, c = P.rust, s = 62 }) => <span style={{ fontFamily: F.num, fontSize: s, color: c, direction: "ltr", display: "inline-block" }}>{v}</span>;
+
+/** sound rings travelling from (x,y) in a direction (1 = right, -1 = left), drawn between t0 and t0+dur */
+const Rings: React.FC<{ t: number; t0: number; x: number; y: number; dir: 1 | -1; dur?: number; n?: number; color?: string; dist?: number }> = ({ t, t0, x, y, dir, dur = 1.6, n = 3, color = P.ochre, dist = 600 }) => (
+  <g>
+    {Array.from({ length: n }, (_, k) => {
+      const u = (t - t0 - k * 0.22) / dur;
+      if (u < 0 || u > 1) return null;
+      const r = 40 + u * dist;
+      return <path key={k} d={`M ${x + dir * r * 0.55} ${y - r * 0.55} A ${r * 0.78} ${r * 0.78} 0 0 ${dir === 1 ? 1 : 0} ${x + dir * r * 0.55} ${y + r * 0.55}`} stroke={color} strokeWidth={7 - 4 * u} fill="none" opacity={1 - u} strokeLinecap="round" />;
+    })}
+  </g>
+);
+
+/** a bell icon */
+const Bell: React.FC<{ x: number; y: number; s?: number; swing?: number; color?: string }> = ({ x, y, s = 1, swing = 0, color = P.ochre }) => (
+  <g transform={`translate(${x},${y}) scale(${s}) rotate(${swing})`} filter="url(#ink)">
+    <path d="M-46,30 C-44,-10 -30,-46 0,-48 C30,-46 44,-10 46,30 Z" fill={color} stroke={P.ink} strokeWidth={5} />
+    <rect x={-54} y={28} width={108} height={12} rx={5} fill={color} stroke={P.ink} strokeWidth={5} />
+    <circle cx={0} cy={50} r={9} fill={P.ink} />
+  </g>
+);
+
+// ───────────────────────── G04–G14 ─────────────────────────
+
+/** G04 · line 47: a white line at 30 m; guards may climb to it, nobody above it */
+export const G04: React.FC<{ t: number; t0: number; tOk: number; tNo: number }> = ({ t, t0, tOk, tNo }) => {
+  const G = 960, X = 1180, H = 820; // the wall's lower 60 m, 1 m ≈ 13.7 px
+  const yLine = G - 30 * (H / 60);
+  const u = ease.out(ramp(t, t0, t0 + 0.8));
+  const lineU = ramp(t, t0 + 0.4, t0 + 1.4);
+  const climb = ease.inOut(ramp(t, tOk, tOk + 2.2));
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 1.0} x={X - 470} y={yLine - 2} s="خطِ سفید" size={46} color={P.ink} anchor="r" />
+      <div style={{ position: "absolute", left: X + 210, top: yLine, transform: "translateY(-50%)", opacity: lineU, display: "flex", alignItems: "baseline", gap: 10, direction: "rtl" }}>
+        <Num v="30" s={84} /><span style={{ fontFamily: F.faB, fontSize: 40, color: P.ink }}>متر</span>
+      </div>
+      <Label t={t} t0={tNo + 0.3} x={X - 470} y={yLine - 250} s="هیچ‌کس، حتی نگهبان‌ها" size={40} color={P.rust} anchor="r" />
+    </>}>
+      <line x1={80} x2={1840} y1={G} y2={G} stroke={P.ink} strokeWidth={5} filter="url(#ink)" opacity={u} />
+      <g filter="url(#ink)" opacity={u}>
+        <rect x={X - 420} y={40} width={420} height={G - 40} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+        {Array.from({ length: 13 }, (_, k) => <line key={k} x1={X - 415} x2={X - 5} y1={G - (k + 1) * 68} y2={G - (k + 1) * 68} stroke={P.stoneDark} strokeWidth={2} opacity={0.6} />)}
+        {Array.from({ length: 13 }, (_, k) => <rect key={"h" + k} x={X - 60} y={G - 50 - k * 68} width={20} height={20} fill={P.ink} opacity={0.75} />)}
+      </g>
+      {/* forbidden zone above the line */}
+      {t > tNo ? <rect x={X - 420} y={40} width={420} height={yLine - 40} fill={P.rust} opacity={0.22 * ramp(t, tNo, tNo + 0.6)} /> : null}
+      <rect x={X - 425} y={yLine - 9} width={430 * lineU} height={18} fill="#F7F2E8" stroke={P.ink} strokeWidth={3} />
+      {/* height ruler */}
+      <g opacity={u}>
+        <line x1={X + 70} x2={X + 70} y1={G} y2={yLine} stroke={P.rust} strokeWidth={6} />
+        <path d={`M ${X + 50} ${yLine} L ${X + 90} ${yLine} M ${X + 50} ${G} L ${X + 90} ${G}`} stroke={P.rust} strokeWidth={6} />
+      </g>
+      {/* a guard climbs up to the line, no further */}
+      {t > tOk ? <Stick x={X - 50} y={G - 40 - climb * (G - yLine - 70)} s={1.3} arms="climb" helmet /> : null}
+      <Mark t={t} t0={tOk + 1.6} x={X - 230} y={(G + yLine) / 2} ok />
+      <Mark t={t} t0={tNo} x={X - 230} y={yLine - 170} ok={false} />
+    </Board>
+  );
+};
+
+/** G05 · line 63: bell → wall → echo, about 5 seconds */
+export const G05: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
+  const span = 2.4; // the 5 s are shown compressed into the line's length
+  const sec = clamp((t - t0 - 0.3) / span) * 5;
+  const back = t0 + 0.3 + span * 0.55;
+  return (
+    <Board t={t} t0={t0} html={<>
+      <div style={{ position: "absolute", left: 960, top: 230, transform: "translate(-50%,-50%)", display: "flex", alignItems: "baseline", gap: 16, direction: "rtl", opacity: ramp(t, t0, t0 + 0.4) }}>
+        <Num v={sec.toFixed(1)} s={140} /><span style={{ fontFamily: F.faB, fontSize: 56, color: P.ink }}>ثانیه</span>
+      </div>
+      <Label t={t} t0={t0 + 0.2} x={420} y={900} s="ناقوس" size={42} />
+      <Label t={t} t0={t0 + 0.2} x={1560} y={900} s="دیوار" size={42} />
+    </>}>
+      <line x1={80} x2={1840} y1={820} y2={820} stroke={P.ink} strokeWidth={5} filter="url(#ink)" />
+      <Bell x={420} y={620} s={1.6} swing={Math.sin((t - t0) * 6) * 8 * Math.max(0, 1 - (t - t0) / 3)} />
+      <g filter="url(#ink)"><rect x={1500} y={300} width={140} height={520} fill={P.stone} stroke={P.ink} strokeWidth={5} /></g>
+      <Rings t={t} t0={t0 + 0.3} x={480} y={620} dir={1} dur={span * 0.55} dist={1000} />
+      <Rings t={t} t0={back} x={1490} y={620} dir={-1} dur={span * 0.55} dist={1000} color={P.blue} />
+    </Board>
+  );
+};
+
+/** G06 · lines 70–75: seven deeper strikes, then «3 → 3 · 7 ?» */
+export const G06: React.FC<{ t: number; t0: number; tSeven: number; tSchool: number; tThree: number; tTonight: number }> = ({ t, t0, tSeven, tSchool, tThree, tTonight }) => {
+  const per = 0.42;
+  const n = clamp((t - tSeven) / per, 0, 7);
+  const diag = ramp(t, tSchool, tSchool + 0.6);
+  const dotsY = mix(470, 250, ease.inOut(diag)), dotsS = mix(1, 0.7, ease.inOut(diag));
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.3} x={960} y={dotsY - 150 * dotsS} s="صدای بم · از دوردست" size={44} color={P.inkSoft} />
+      {diag > 0 ? <>
+        <Card t={t} t0={tThree} x={960} y={620}>
+          <span>می‌فرستی</span><Num v="3" /><span style={{ fontFamily: F.num, fontSize: 56, color: P.ink }}>←</span><Num v="3" c={P.blue} /><span>برمی‌گرده</span>
+        </Card>
+        <Card t={t} t0={tTonight} x={960} y={820}>
+          <span>امشب جواب اومد</span><Num v="7" /><Num v="?" c={P.ink} />
+        </Card>
+      </> : null}
+    </>}>
+      <g transform={`translate(960,${dotsY}) scale(${dotsS})`}>
+        {Array.from({ length: 7 }, (_, k) => {
+          const on = clamp(n - k);
+          const x = (k - 3) * 170;
+          const pulse = on > 0 && on < 1 ? 1 + 0.6 * (1 - on) : 1;
+          return (
+            <g key={k} filter="url(#ink)">
+              <circle cx={x} cy={0} r={52 * pulse} fill={on > 0 ? P.rust : "none"} stroke={P.ink} strokeWidth={5} opacity={on > 0 ? 1 : 0.35} />
+              {on > 0 ? <text x={x} y={20} textAnchor="middle" fontFamily={F.num} fontSize={56} fill={P.paper}>{k + 1}</text> : null}
+            </g>
+          );
+        })}
+      </g>
+    </Board>
+  );
+};
+
+/** G07 · lines 84–88: the evening's timeline (3 strikes · echo · ~1 min · 7 strikes) and the compass → north */
+export const G07: React.FC<{ t: number; t0: number; tEcho: number; tMin: number; tSeven: number; tNorth: number }> = ({ t, t0, tEcho, tMin, tSeven, tNorth }) => {
+  const Y = 470, X0 = 260, X1 = 1660;
+  const sx = (s: number) => X0 + ((X1 - X0) * s) / 66; // seconds → px
+  const lineU = ramp(t, t0, tMin + 0.8);
+  const comp = ease.out(ramp(t, tNorth, tNorth + 0.6));
+  const needle = mix(-130, 0, ease.outBack(clamp((t - tNorth - 0.2) / 1.1)));
+  const strike = (s: number, c: string, k: number, at: number) => (t > at + k * 0.18 ? <rect key={`${s}-${k}`} x={sx(s) + k * 22 - 8} y={Y - 60} width={14} height={60} rx={4} fill={c} stroke={P.ink} strokeWidth={3} /> : null);
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.2} x={sx(0) + 20} y={Y + 70} s="ناقوسِ شهر" size={36} />
+      <Label t={t} t0={tEcho} x={sx(5) + 30} y={Y - 110} s="پژواک · 5 ثانیه" size={34} color={P.blue} />
+      <Label t={t} t0={tMin} x={(sx(6) + sx(60)) / 2} y={Y + 70} s="حدودِ یک دقیقه" size={40} color={P.inkSoft} />
+      <Label t={t} t0={tSeven} x={sx(61) + 60} y={Y - 110} s="7 ضربه" size={40} color={P.rust} />
+      {comp > 0 ? <div style={{ position: "absolute", left: 960, top: 790, transform: "translate(-50%,-50%)", opacity: comp, fontFamily: F.faB, fontSize: 40, color: P.ink }}><span style={{ position: "relative", top: -150 }}>شمال</span></div> : null}
+    </>}>
+      <g filter="url(#ink)">
+        <line x1={X0} x2={X0 + (X1 - X0) * lineU} y1={Y} y2={Y} stroke={P.ink} strokeWidth={5} />
+        {[0, 1, 2].map((k) => strike(0, P.ochre, k, t0))}
+        {[0, 1, 2].map((k) => strike(5, P.blue, k, tEcho))}
+        {[0, 1, 2, 3, 4, 5, 6].map((k) => strike(60, P.rust, k, tSeven))}
+        {t > tMin ? <path d={`M ${sx(8)} ${Y + 20} Q ${(sx(8) + sx(58)) / 2} ${Y + 50} ${sx(58)} ${Y + 20}`} stroke={P.inkSoft} strokeWidth={3} strokeDasharray="10 12" fill="none" opacity={ramp(t, tMin, tMin + 0.6)} /> : null}
+      </g>
+      {comp > 0 ? (
+        <g transform={`translate(960,820) scale(${comp})`} filter="url(#ink)">
+          <circle r={110} fill={P.paper} stroke={P.ink} strokeWidth={6} />
+          {[0, 90, 180, 270].map((a) => <line key={a} x1={0} y1={-92} x2={0} y2={-74} stroke={P.ink} strokeWidth={5} transform={`rotate(${a})`} />)}
+          <g transform={`rotate(${needle})`}>
+            <path d="M0,-88 L16,0 L0,10 L-16,0 Z" fill={P.rust} stroke={P.ink} strokeWidth={4} />
+            <path d="M0,88 L16,0 L-16,0 Z" fill={P.stone} stroke={P.ink} strokeWidth={4} />
+          </g>
+        </g>
+      ) : null}
+    </Board>
+  );
+};
+
+/** G08 · lines 90–91: cold air below, warm above — the far bell's sound bends down over the wall */
+export const G08: React.FC<{ t: number; t0: number; tBend: number }> = ({ t, t0, tBend }) => {
+  const G = 900, WX = 760;
+  const layer = ease.out(ramp(t, t0 + 0.6, t0 + 1.6));
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.9} x={1700} y={250} s="هوای گرم‌تر" size={40} color={P.ochre} anchor="r" />
+      <Label t={t} t0={t0 + 1.3} x={1250} y={790} s="هوای سرد" size={40} color={P.blue} />
+      <Label t={t} t0={tBend + 1.8} x={330} y={960} s="تو" size={40} />
+      <Label t={t} t0={t0 + 0.3} x={1560} y={960} s="ناقوسِ دور" size={40} />
+    </>}>
+      <rect x={0} y={0} width={1920} height={430} fill={P.ochre} opacity={0.16 * layer} />
+      <rect x={0} y={430} width={1920} height={G - 430} fill={P.blue} opacity={0.18 * layer} />
+      <line x1={60} x2={1860} y1={G} y2={G} stroke={P.ink} strokeWidth={5} filter="url(#ink)" />
+      <g filter="url(#ink)"><rect x={WX - 60} y={320} width={120} height={G - 320} fill={P.stone} stroke={P.ink} strokeWidth={5} /></g>
+      <Bell x={1560} y={G - 70} s={0.9} />
+      <Stick x={330} y={G - 28} s={1.2} />
+      {/* straight line (would hit the wall) vs the bent path */}
+      <Draw d={`M 1500 ${G - 90} L ${WX + 70} ${G - 230}`} t={t} t0={tBend} dur={0.7} stroke={P.inkSoft} w={4} len={900} />
+      <Mark t={t} t0={tBend + 0.7} x={WX + 120} y={G - 300} ok={false} s={0.8} />
+      <Draw d={`M 1500 ${G - 100} C 1300 200, 900 120, ${WX} 230 S 420 520, 360 ${G - 120}`} t={t} t0={tBend + 1.0} dur={1.6} stroke={P.rust} w={7} marker len={2200} />
+    </Board>
+  );
+};
+
+/** G09 · lines 92–95: 1 km ≈ 3 s; there and back in a minute → 10 km */
+export const G09: React.FC<{ t: number; t0: number; tBack: number; tMin: number; tSomeone: number }> = ({ t, t0, tBack, tMin, tSomeone }) => {
+  const Y = 560, A = 240, B = 1680;
+  const km = clamp((t - t0 - 0.4) / 1.4);
+  const there = ease.inOut(ramp(t, tBack, tBack + 1.3)), back = ease.inOut(ramp(t, tBack + 1.3, tBack + 2.6));
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Card t={t} t0={t0 + 0.2} x={960} y={190}><Num v="1" /><span>کیلومتر</span><span style={{ fontFamily: F.num, fontSize: 56 }}>≈</span><Num v="3" /><span>ثانیه</span></Card>
+      <Card t={t} t0={tMin} x={960} y={830}><Num v="60" /><span>ثانیه رفت‌وبرگشت</span><span style={{ fontFamily: F.num, fontSize: 56 }}>←</span><Num v="10" /><span>کیلومتر</span></Card>
+      <Label t={t} t0={t0 + 0.6} x={A} y={Y + 90} s="شهرِ تو" size={38} />
+      <Label t={t} t0={tSomeone} x={B} y={Y + 90} s="یه نفر، منتظر" size={38} color={P.rust} />
+    </>}>
+      <line x1={A} x2={A + (B - A) * km} y1={Y} y2={Y} stroke={P.ink} strokeWidth={5} filter="url(#ink)" />
+      {Array.from({ length: 11 }, (_, k) => (A + ((B - A) * k) / 10 <= A + (B - A) * km + 1 ? <line key={k} x1={A + ((B - A) * k) / 10} x2={A + ((B - A) * k) / 10} y1={Y - 18} y2={Y + 18} stroke={P.ink} strokeWidth={4} /> : null))}
+      <Bell x={A} y={Y - 90} s={0.8} />
+      {t > tSomeone - 0.2 ? <Bell x={B} y={Y - 90} s={0.8} color={P.rust} /> : null}
+      {there > 0 && there < 1 ? <circle cx={mix(A, B, there)} cy={Y - 40} r={16} fill={P.ochre} stroke={P.ink} strokeWidth={3} /> : null}
+      {back > 0 && back < 1 ? <circle cx={mix(B, A, back)} cy={Y + 40} r={16} fill={P.rust} stroke={P.ink} strokeWidth={3} /> : null}
+      {t > tBack ? <Draw d={`M ${A + 30} ${Y - 40} L ${B - 40} ${Y - 40}`} t={t} t0={tBack} dur={1.3} stroke={P.ochre} w={4} marker len={1500} /> : null}
+      {t > tBack + 1.3 ? <Draw d={`M ${B - 30} ${Y + 40} L ${A + 40} ${Y + 40}`} t={t} t0={tBack + 1.3} dur={1.3} stroke={P.rust} w={4} marker len={1500} /> : null}
+    </Board>
+  );
+};
+
+/** G10 · lines 104–107: half every 30 years → ~1/10 after 100; dust that wind spreads and rain washes */
+export const G10: React.FC<{ t: number; t0: number; tTenth: number; tRain: number }> = ({ t, t0, tTenth, tRain }) => {
+  const X0 = 360, X1 = 1620, Y0 = 860, Y1 = 220;
+  const px = (yr: number) => X0 + ((X1 - X0) * yr) / 100, py = (pc: number) => Y0 - ((Y0 - Y1) * pc) / 100;
+  const draw = clamp((t - t0 - 0.5) / Math.max(1.5, tTenth - t0 - 0.2));
+  const pts = Array.from({ length: 101 }, (_, i) => i).filter((i) => i <= draw * 100);
+  const d = pts.map((y, i) => `${i ? "L" : "M"} ${px(y)} ${py(100 * Math.pow(0.5, y / 30))}`).join(" ");
+  const rain = ramp(t, tRain, tRain + 0.8);
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.2} x={X0 - 40} y={Y1 - 40} s="سمِ باقی‌مونده" size={36} color={P.inkSoft} anchor="l" />
+      <Label t={t} t0={t0 + 0.2} x={X1} y={Y0 + 60} s="سال" size={36} color={P.inkSoft} />
+      {[30, 60, 90].map((y, k) => <Label key={y} t={t} t0={t0 + 0.5 + (y / 100) * 1.8} x={px(y)} y={Y0 + 60} s={String(y)} size={34} color={P.ink} family={F.num} />)}
+      {[50, 25, 12.5].map((v, k) => <Label key={v} t={t} t0={t0 + 0.6 + ((k + 1) * 30 / 100) * 1.8} x={px((k + 1) * 30) + 70} y={py(v) - 40} s={`${v}%`} size={40} color={P.rust} family={F.num} />)}
+      <Card t={t} t0={tTenth} x={1420} y={300}><span>بعد از صد سال، حدودِ</span><Num v="1/10" /></Card>
+      <Label t={t} t0={tRain + 0.3} x={960} y={140} s="گرد و غبار · باد پخشش می‌کنه · بارون می‌شوردش" size={38} color={P.blue} />
+    </>}>
+      <g filter="url(#ink)">
+        <path d={`M ${X0} ${Y1 - 20} L ${X0} ${Y0} L ${X1 + 30} ${Y0}`} stroke={P.ink} strokeWidth={5} fill="none" />
+        {[30, 60, 90].map((y) => <line key={y} x1={px(y)} x2={px(y)} y1={Y0} y2={py(100 * Math.pow(0.5, y / 30))} stroke={P.inkSoft} strokeWidth={3} strokeDasharray="8 10" opacity={draw * 100 >= y ? 1 : 0} />)}
+        {pts.length > 1 ? <path d={d} stroke={P.rust} strokeWidth={8} fill="none" strokeLinecap="round" /> : null}
+        {draw >= 1 ? <circle cx={px(100)} cy={py(100 * Math.pow(0.5, 100 / 30))} r={14} fill={P.rust} stroke={P.ink} strokeWidth={4} /> : null}
+      </g>
+      {rain > 0 ? Array.from({ length: 40 }, (_, i) => {
+        const x = (i * 97) % 1920, ph = ((t - tRain) * 1.6 + i * 0.13) % 1;
+        return <line key={i} x1={x - ph * 60} y1={-40 + ph * 1160} x2={x - ph * 60 - 14} y2={-40 + ph * 1160 + 46} stroke={P.blue} strokeWidth={3} opacity={0.55 * rain} />;
+      }) : null}
+    </Board>
+  );
+};
+
+/** G11 · lines 112–113: top-down town; the south wall's shadow creeps north; after that, ice */
+export const G11: React.FC<{ t: number; t0: number; tIce: number }> = ({ t, t0, tIce }) => {
+  const CX = 960, CY = 540, R = 380;
+  const grow = ease.inOut(ramp(t, t0 + 0.6, tIce + 0.4));
+  const shadowTop = CY + R - grow * 2 * R * 0.93;
+  const days = Math.max(0, Math.round(10 * (1 - grow)));
+  const ice = ramp(t, tIce, tIce + 0.8);
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.3} x={CX} y={CY - R - 70} s="دیوارِ شمالی" size={40} />
+      <Label t={t} t0={t0 + 0.3} x={CX} y={CY + R + 70} s="دیوارِ جنوبی" size={40} />
+      <div style={{ position: "absolute", left: 1600, top: 540, transform: "translate(-50%,-50%)", opacity: ramp(t, t0 + 0.6, t0 + 1), display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl" }}>
+        <Num v={days} s={150} />
+        <span style={{ fontFamily: F.faB, fontSize: 44, color: P.ink }}>روز مونده</span>
+      </div>
+      <Label t={t} t0={tIce + 0.3} x={1600} y={760} s="بعدش: یخ تا بهار" size={44} color={P.blue} />
+    </>}>
+      <defs><clipPath id="town"><circle cx={CX} cy={CY} r={R} /></clipPath></defs>
+      <g filter="url(#ink)">
+        <circle cx={CX} cy={CY} r={R + 34} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+        <circle cx={CX} cy={CY} r={R} fill="#D8C7A6" stroke={P.ink} strokeWidth={5} />
+      </g>
+      <g clipPath="url(#town)">
+        {Array.from({ length: 70 }, (_, i) => {
+          const a = i * 2.4, rr = 30 + ((i * 53) % (R - 50));
+          return <rect key={i} x={CX + Math.cos(a) * rr - 14} y={CY + Math.sin(a) * rr - 10} width={28} height={20} fill="#9C8A70" stroke={P.ink} strokeWidth={2} />;
+        })}
+        <line x1={CX - R} x2={CX + R} y1={CY + 40} y2={CY + 40} stroke={P.ink} strokeWidth={5} opacity={0.5} />
+        <rect x={CX - R} y={shadowTop} width={2 * R} height={2 * R} fill="rgba(31,38,51,0.55)" />
+        <line x1={CX - R} x2={CX + R} y1={shadowTop} y2={shadowTop} stroke={P.blue} strokeWidth={5} />
+      </g>
+      {/* the low winter sun in the south */}
+      <g transform={`translate(${CX},${CY + R + 170})`} filter="url(#ink)" opacity={ramp(t, t0, t0 + 0.6)}>
+        <circle r={34} fill={P.lamp} stroke={P.ink} strokeWidth={4} />
+      </g>
+      {ice > 0 ? Array.from({ length: 14 }, (_, k) => {
+        const a = Math.PI + (k / 13) * Math.PI;
+        return <text key={k} x={CX + Math.cos(a) * (R + 17)} y={CY + Math.sin(a) * (R + 17) + 12} textAnchor="middle" fontSize={34} fill="#EAF2F8" stroke={P.blue} strokeWidth={1.5} opacity={ice}>✱</text>;
+      }) : null}
+    </Board>
+  );
+};
+
+/** G12 · lines 125–126: the arithmetic */
+export const G12: React.FC<{ t: number; t0: number; tWater: number }> = ({ t, t0, tWater }) => (
+  <Board t={t} t0={t0} html={<>
+    <Card t={t} t0={t0 + 0.2} x={960} y={330}><Num v="1000" /><span>متر</span><span style={{ fontFamily: F.num, fontSize: 56 }}>÷</span><Num v="100" /><span>متر در ساعت</span><span style={{ fontFamily: F.num, fontSize: 56 }}>=</span><Num v="10" /><span>ساعت</span></Card>
+    <Label t={t} t0={t0 + 1.4} x={960} y={450} s="بیشتر از یه شب" size={40} color={P.inkSoft} />
+    <Card t={t} t0={tWater} x={960} y={660}><Num v="1" /><span>لیتر</span><span style={{ fontFamily: F.num, fontSize: 56 }}>=</span><Num v="1" /><span>کیلو</span></Card>
+    <Card t={t} t0={tWater + 1.4} x={960} y={830}><span>روزی</span><Num v="4" /><span>لیتر</span><span style={{ fontFamily: F.num, fontSize: 56 }}>=</span><Num v="4" /><span>کیلو</span></Card>
+  </>} />
+);
+
+/** G13 · lines 127–131: the plan on the cross-section — night in the fog → ledge 1 before dawn → hide all day */
+export const G13: React.FC<{ t: number; t0: number; tFog: number; tLedge: number; tHide: number }> = ({ t, t0, tFog, tLedge, tHide }) => {
+  const G = 965, T = 120, X = 1100, H = G - T;
+  const tiers = [{ w: 300, a: 0, b: 0.3 }, { w: 215, a: 0.3, b: 0.6 }, { w: 140, a: 0.6, b: 1 }];
+  const yL = G - H * 0.3;
+  const fog = ramp(t, tFog, tFog + 0.8);
+  const day = ramp(t, tHide, tHide + 1.0);
+  return (
+    <Board t={t} t0={t0} origin="60% 70%" html={<>
+      <Label t={t} t0={t0 + 0.3} x={560} y={170} s="نقشه" size={64} family={F.head} />
+      <Label t={t} t0={tFog + 0.3} x={X - 360} y={G - 50} s="شب · توی مه" size={40} color={P.blue} anchor="r" />
+      <Label t={t} t0={tLedge + 0.6} x={X - 340} y={yL - 30} s="سکوی اول · 300 متر · قبل از طلوع" size={38} color={P.rust} anchor="r" />
+      <Label t={t} t0={tHide + 0.3} x={X - 340} y={yL - 100} s="کلِ روز قایم" size={40} color={P.ochre} anchor="r" />
+    </>}>
+      <rect x={0} y={0} width={1920} height={1080} fill="#1F2633" opacity={0.28 * (1 - day)} />
+      <line x1={80} x2={1840} y1={G} y2={G} stroke={P.ink} strokeWidth={5} filter="url(#ink)" />
+      <g filter="url(#ink)">
+        {tiers.map((tr, i) => <rect key={i} x={X - tr.w} y={G - H * tr.b} width={tr.w} height={H * (tr.b - tr.a)} fill={P.stone} stroke={P.ink} strokeWidth={4.5} />)}
+      </g>
+      {fog > 0 ? <ellipse cx={X - 380} cy={G - 40} rx={520} ry={90} fill="#F4EFE6" opacity={0.75 * fog} filter="url(#ink)" /> : null}
+      <Draw d={`M ${X - 330} ${G - 10} L ${X - 318} ${yL + 20}`} t={t} t0={tFog + 0.4} dur={Math.max(0.8, tLedge - tFog)} stroke={P.rust} w={6} dash="14 14" marker len={800} />
+      {t > tLedge ? <Stick x={X - 270} y={yL - 4} s={0.9} /> : null}
+      {day > 0 ? <g transform={`translate(1640,220)`} opacity={day} filter="url(#ink)"><circle r={60} fill={P.lamp} stroke={P.ink} strokeWidth={5} /></g> : null}
+    </Board>
+  );
+};
+
+/** G14 · lines 152–153: straight arms hang on the bones; bent arms burn the muscles; legs push */
+export const G14: React.FC<{ t: number; t0: number; tLegs: number }> = ({ t, t0, tLegs }) => {
+  const arm = (cx: number, bent: boolean, t1: number) => (
+    <g filter="url(#ink)" opacity={ramp(t, t1, t1 + 0.5)}>
+      <rect x={cx - 170} y={150} width={340} height={40} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+      <circle cx={cx} cy={bent ? 470 : 560} r={60} fill={P.paper} stroke={P.ink} strokeWidth={6} />
+      {bent
+        ? <path d={`M ${cx - 40} 190 L ${cx - 120} 320 L ${cx - 40} 430 M ${cx + 40} 190 L ${cx + 120} 320 L ${cx + 40} 430`} stroke={P.ink} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        : <path d={`M ${cx - 40} 190 L ${cx - 30} 505 M ${cx + 40} 190 L ${cx + 30} 505`} stroke={P.ink} strokeWidth={10} fill="none" strokeLinecap="round" />}
+      {bent ? [-1, 1].map((s) => <circle key={s} cx={cx + s * 105} cy={320} r={26} fill={P.rust} opacity={0.6 + 0.3 * Math.sin(t * 9)} />) : null}
+      <path d={`M ${cx} ${bent ? 530 : 620} L ${cx} ${bent ? 740 : 820}`} stroke={P.ink} strokeWidth={8} />
+    </g>
+  );
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.5} x={600} y={930} s="دستِ صاف · استخون" size={44} color={P.ink} />
+      <Label t={t} t0={t0 + 1.2} x={1320} y={930} s="دستِ خم · عضله" size={44} color={P.rust} />
+      <Label t={t} t0={tLegs + 0.4} x={960} y={1010} s="زورِ اصلی از پاها" size={44} color={P.ochre} />
+    </>}>
+      {arm(600, false, t0)}
+      {arm(1320, true, t0 + 0.7)}
+      <Mark t={t} t0={t0 + 0.9} x={820} y={300} ok />
+      <Mark t={t} t0={t0 + 1.6} x={1540} y={300} ok={false} />
+      {t > tLegs ? <Draw d="M 600 900 L 600 720" t={t} t0={tLegs} dur={0.6} stroke={P.ochre} w={9} marker len={400} /> : null}
+    </Board>
+  );
+};

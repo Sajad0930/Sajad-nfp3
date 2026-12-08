@@ -10,7 +10,7 @@ import { TopChip, Mixed, RulesList } from "../styles/painted-story/lib/doc-cards
 import VO from "./vo.json";
 import HAVE from "./imgs.json";
 import SHOTS_EP1 from "../../videos/03/shots-ep1.json";
-import { G01, G02, G03, TitleCard } from "./graphics";
+import { G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G13, G14, TitleCard } from "./graphics";
 
 const C = makeClock(VO as VoJson);
 const { L, E, Wd } = C;
@@ -24,6 +24,17 @@ const DRAW: Record<string, Shot["draw"]> = {
   G01: (t, t0) => <G01 t={t} t0={t0} tRoof={Wd(13, "سقف")} tWind={Wd(14, "باد")} tSick={L(15)} />,
   G02: (t, t0) => <G02 t={t} t0={t0} tH={Wd(19, "ارتفاع")} tStep={Wd(20, "عقب")} tThree={Wd(20, "سه")} tCloud={L(21)} />,
   G03: (t, t0) => <G03 t={t} t0={t0} tA={Wd(36, "یکی")} tB={E(36) - 0.4} />,
+  G04: (t, t0) => <G04 t={t} t0={t0} tOk={t0 + 1.2} tNo={t0 + 3.0} />,
+  G05: (t, t0) => <G05 t={t} t0={t0} />,
+  G06: (t, t0) => <G06 t={t} t0={t0} tSeven={L(71)} tSchool={L(72)} tThree={L(73)} tTonight={L(74)} />,
+  G07: (t, t0) => <G07 t={t} t0={t0} tEcho={L(85)} tMin={L(86)} tSeven={L(87)} tNorth={L(88)} />,
+  G08: (t, t0) => <G08 t={t} t0={t0} tBend={L(91)} />,
+  G09: (t, t0) => <G09 t={t} t0={t0} tBack={L(93)} tMin={L(94)} tSomeone={L(95)} />,
+  G10: (t, t0) => <G10 t={t} t0={t0} tTenth={L(105)} tRain={L(106)} />,
+  G11: (t, t0) => <G11 t={t} t0={t0} tIce={L(113)} />,
+  G12: (t, t0) => <G12 t={t} t0={t0} tWater={L(126)} />,
+  G13: (t, t0) => <G13 t={t} t0={t0} tFog={L(128)} tLedge={L(129)} tHide={L(130)} />,
+  G14: (t, t0) => <G14 t={t} t0={t0} tLegs={L(153)} />,
 };
 
 const SHOTS: Shot[] = (SHOTS_EP1 as Row[])
