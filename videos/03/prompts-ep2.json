@@ -80,6 +80,10 @@
   {
    "if": "bell tower|BELL",
    "add": "The bell tower is plain stone, no cross on top."
+  },
+  {
+   "if": "cellar|kitchen",
+   "add": "There is NO lamp and NO lantern anywhere in this room (the family's lamp was confiscated as punishment); the only light is a pale grey-blue glow through cracks or a window, or the small stove fire."
   }
  ],
  "shots": [
