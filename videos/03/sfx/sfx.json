@@ -1,0 +1,12 @@
+[
+ { "id": "bell_city", "text": "ONE single strike of a large old bronze town bell in a stone square at night, clear attack, long natural ringing decay, no other sounds", "dur": 5 },
+ { "id": "bell_deep", "text": "ONE single strike of a huge deep low bronze bell very far away, heard across many kilometres, soft muffled attack, long low hum, faint, no other sounds", "dur": 5 },
+ { "id": "wind_high", "text": "strong constant howling wind high up on the face of a giant stone wall, cold gusts, no rain, no voices", "dur": 20 },
+ { "id": "night_still", "text": "very quiet cold windless night in a small stone town, almost silent, faint distant crackle of an oil lamp, no voices, no insects", "dur": 20 },
+ { "id": "door_knock", "text": "three slow firm knocks of a gloved fist on a heavy old wooden door, close, dry", "dur": 2 },
+ { "id": "stone_grip", "text": "fingers scraping and gripping cold wet rough stone, close, a small pebble falls, quiet breathing-free", "dur": 3 },
+ { "id": "lantern", "text": "an old metal oil lantern creaking as it swings on its handle, small glass rattle, outdoors", "dur": 2 },
+ { "id": "lamp_snuff", "text": "an oil lamp flame snuffed out with a brass cap, a soft puff and a tiny metal clink", "dur": 1.5 },
+ { "id": "lamp_light", "text": "a brass lighting pole touches an oil street lamp wick and it catches with a soft warm whoosh of flame", "dur": 1.5 },
+ { "id": "book_open", "text": "a heavy old dusty book opened on a wooden table, a few brittle pages turned slowly", "dur": 3 }
+]

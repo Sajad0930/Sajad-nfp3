@@ -1,5 +1,5 @@
 // V03 «پشتِ دیوار» · Painted Story (doc look), episode 1. Shots come from videos/03/shots-ep1.json (one painted still per
-// beat, anchored on a line or a word of the narration clock); code graphics (G..) are drawn here. vo.json is ESTIMATED
+// beat, anchored on a line or a word of the narration clock); code graphics (G..) are drawn here. vo.json is the real narration (Behdad, ElevenLabs)
 // until the real voice exists (tools/doc-build-vo.mjs rewrites it; every cut then moves onto the real words).
 import React from "react";
 import { Composition, staticFile } from "remotion";
@@ -8,6 +8,7 @@ import { StoryFilm, partFrames, type Shot, type StoryProps, type StorySpec } fro
 import { NIGHT_DOC, type Theme } from "../styles/painted-story/lib/theme";
 import { TopChip, Mixed, RulesList } from "../styles/painted-story/lib/doc-cards";
 import VO from "./vo.json";
+import KNOCKS from "./knocks.json";
 import HAVE from "./imgs.json";
 import SHOTS_EP1 from "../../videos/03/shots-ep1.json";
 import { G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G13, G14, TitleCard } from "./graphics";
@@ -26,7 +27,7 @@ const DRAW: Record<string, Shot["draw"]> = {
   G03: (t, t0) => <G03 t={t} t0={t0} tA={Wd(36, "یکی")} tB={E(36) - 0.4} />,
   G04: (t, t0) => <G04 t={t} t0={t0} tOk={t0 + 1.2} tNo={t0 + 3.0} />,
   G05: (t, t0) => <G05 t={t} t0={t0} />,
-  G06: (t, t0) => <G06 t={t} t0={t0} tSeven={L(71)} tSchool={L(72)} tThree={L(73)} tTonight={L(74)} />,
+  G06: (t, t0) => <G06 t={t} t0={t0} tSeven={E(71) + 0.4} per={1.15} tSchool={L(72)} tThree={L(73)} tTonight={L(74)} />,
   G07: (t, t0) => <G07 t={t} t0={t0} tEcho={L(85)} tMin={L(86)} tSeven={L(87)} tNorth={L(88)} />,
   G08: (t, t0) => <G08 t={t} t0={t0} tBend={L(91)} />,
   G09: (t, t0) => <G09 t={t} t0={t0} tBack={L(93)} tMin={L(94)} tSomeone={L(95)} />,
@@ -87,6 +88,7 @@ export const SPEC: StorySpec = {
   endCard: { at: E(183) + 0.4, next: "قسمت بعد: صعودِ دوم" },
   series: "پشتِ دیوار",
   grain: 0.035,
+  knocks: KNOCKS as number[],
 };
 
 export const LOOK_INTRO = [1.5, L(2) + 1.5, L(3) + 1.5, L(5) + 0.8, E(7) + 0.2, L(8) + 1.5, L(9) + 2, L(10) + 2, L(12) + 1.5, Wd(13, "سقف") + 1.2, Wd(14, "باد") + 2.2, L(15) + 1.5, L(16) + 1.2, L(17) + 2, L(18) + 1.5, E(18) + 1.6];

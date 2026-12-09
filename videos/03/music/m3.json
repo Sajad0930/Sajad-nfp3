@@ -1,0 +1,84 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Counting",
+   "positive_local_styles": [
+    "curious and focused: a soft ticking pizzicato pulse, light piano, investigation"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 32400,
+   "lines": []
+  },
+  {
+   "section_name": "Bent sound",
+   "positive_local_styles": [
+    "wonder of discovery: shimmering pads, rising arpeggio very soft"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 43080,
+   "lines": []
+  },
+  {
+   "section_name": "Commander",
+   "positive_local_styles": [
+    "threat: heavy low drone, dark brass very soft, cold authority"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 26600,
+   "lines": []
+  },
+  {
+   "section_name": "Old book",
+   "positive_local_styles": [
+    "quiet reading at night: sparse piano, dusty and intimate, slowly gaining resolve"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 45200,
+   "lines": []
+  },
+  {
+   "section_name": "Decision",
+   "positive_local_styles": [
+    "determination: steady low pulse and strings building gently, the decision is made"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 29500,
+   "lines": []
+  }
+ ]
+}

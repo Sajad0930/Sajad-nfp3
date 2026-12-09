@@ -455,8 +455,7 @@ export const G05: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
 };
 
 /** G06 · lines 70–75: seven deeper strikes, then «3 → 3 · 7 ?» */
-export const G06: React.FC<{ t: number; t0: number; tSeven: number; tSchool: number; tThree: number; tTonight: number }> = ({ t, t0, tSeven, tSchool, tThree, tTonight }) => {
-  const per = 0.42;
+export const G06: React.FC<{ t: number; t0: number; tSeven: number; tSchool: number; tThree: number; tTonight: number; per?: number }> = ({ t, t0, tSeven, tSchool, tThree, tTonight, per = 0.42 }) => {
   const n = clamp((t - tSeven) / per, 0, 7);
   const diag = ramp(t, tSchool, tSchool + 0.6);
   const dotsY = mix(470, 250, ease.inOut(diag)), dotsS = mix(1, 0.7, ease.inOut(diag));

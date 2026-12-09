@@ -1,0 +1,96 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "The plan",
+   "positive_local_styles": [
+    "methodical and tense: a steady soft pulse, low strings, planning in secret"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 65640,
+   "lines": []
+  },
+  {
+   "section_name": "Night climb",
+   "positive_local_styles": [
+    "dark climbing tension: slow heartbeat sub pulse, cold strings, fingers on freezing stone"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 69580,
+   "lines": []
+  },
+  {
+   "section_name": "Wind",
+   "positive_local_styles": [
+    "harsher: wind-like airy noise textures, strained strings, exhaustion, very slow build"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 48540,
+   "lines": []
+  },
+  {
+   "section_name": "Light in the fog",
+   "positive_local_styles": [
+    "alarm: sudden tense dissonant strings, fast low tremolo, getting caught"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 25740,
+   "lines": []
+  },
+  {
+   "section_name": "Punishment",
+   "positive_local_styles": [
+    "grief and shame: slow sad piano and cello, heavy, mournful"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 77100,
+   "lines": []
+  },
+  {
+   "section_name": "Ending",
+   "positive_local_styles": [
+    "a cold lonely sustained tone with one final deep low hit, then a long fade"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 7600,
+   "lines": []
+  }
+ ]
+}

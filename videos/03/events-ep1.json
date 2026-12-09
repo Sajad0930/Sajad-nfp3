@@ -1,0 +1,37 @@
+{
+ "_": "V03 episode 1 sound plan. sfx: [id, cue, volume, on|pk] · beds: [id, start, end, volume] · music: [file, start, fadeIn, end, fadeOut]",
+ "vo": "out/vo-ep1.wav",
+ "raw": "videos/03/sfx/raw",
+ "motifDir": "videos/03/sfx/motif",
+ "sfx": [
+  ["lamp_light", "W:36:یکی", 0.35, "on"],
+  ["bell3", "E:58+0.3", 0.9, "on"],
+  ["echo3", "E:61+0.3", 0.8, "on"],
+  ["bell3", "E:67+0.3", 0.9, "on"],
+  ["echo3", "E:68+0.3", 0.8, "on"],
+  ["deep7", "E:71+0.4", 1.0, "on"],
+  ["door_knock", "E:97+0.15", 0.7, "on"],
+  ["stone_grip", "E:136+0.05", 0.6, "on"],
+  ["lantern", "E:158+0.1", 0.6, "on"],
+  ["lamp_snuff", "E:173+0.15", 0.8, "on"]
+ ],
+ "beds": [
+  ["wind_high", "W:22:باد", "E:22+1.2", 0.35],
+  ["night_still", "S:56", "E:64+1.5", 0.5],
+  ["night_still", "S:65", "S:76", 0.5],
+  ["night_still", "S:132", "S:146", 0.45],
+  ["wind_high", "W:146:صورتت", "S:157", 0.45]
+ ],
+ "music": [
+  ["videos/03/music/m0.mp3", "0", 0.5, "S:19+1.2", 2.5],
+  ["videos/03/music/m1.mp3", "S:19-1.0", 2, "S:65+0.4", 2],
+  ["videos/03/music/m2.mp3", "S:65-0.6", 1.5, "S:83+0.4", 2],
+  ["videos/03/music/m3.mp3", "S:83-0.6", 1.5, "S:117+0.4", 2],
+  ["videos/03/music/m4.mp3", "S:117-0.6", 1.5, "E:183+2.6", 1.5]
+ ],
+ "mix": {
+  "musicBase": 0.12, "musicLift": 0.16, "sfxGain": 0.09, "voGain": 1.0,
+  "duck": { "threshold": 0.03, "ratio": 3, "attack": 30, "release": 450 },
+  "musicEq": "equalizer=f=2600:t=q:w=1.2:g=-4"
+ }
+}

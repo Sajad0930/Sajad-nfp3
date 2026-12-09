@@ -1,0 +1,95 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Question",
+   "positive_local_styles": [
+    "a single low cold drone, a distant bell-like metallic shimmer, mysterious and still"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 23360,
+   "lines": []
+  },
+  {
+   "section_name": "Rules",
+   "positive_local_styles": [
+    "a low pulse appears like a slow heartbeat, dark cello notes, forbidding"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 11900,
+   "lines": []
+  },
+  {
+   "section_name": "Legend",
+   "positive_local_styles": [
+    "ominous low strings, a lonely felt-piano motif in minor key, dread of an old war"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 22820,
+   "lines": []
+  },
+  {
+   "section_name": "Sky",
+   "positive_local_styles": [
+    "the motif opens up, soft high strings, wonder mixed with sadness"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 20620,
+   "lines": []
+  },
+  {
+   "section_name": "Three days",
+   "positive_local_styles": [
+    "slow tension rise, strings swelling quietly, held breath"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 13020,
+   "lines": []
+  },
+  {
+   "section_name": "Title hit",
+   "positive_local_styles": [
+    "one deep low boom with a long cold reverb tail fading out"
+   ],
+   "negative_local_styles": [
+    "drums"
+   ],
+   "duration_ms": 4200,
+   "lines": []
+  }
+ ]
+}

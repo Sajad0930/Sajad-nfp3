@@ -1,0 +1,72 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Cold night",
+   "positive_local_styles": [
+    "near silence: a thin high cold string harmonic and soft wind-like texture, holding breath"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 18560,
+   "lines": []
+  },
+  {
+   "section_name": "Seven strikes",
+   "positive_local_styles": [
+    "mystery: deep distant tones, slow swelling low strings, awe"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 26800,
+   "lines": []
+  },
+  {
+   "section_name": "Hope",
+   "positive_local_styles": [
+    "hope breaks through: warm swelling strings and piano, emotional but restrained"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 31400,
+   "lines": []
+  },
+  {
+   "section_name": "The book",
+   "positive_local_styles": [
+    "unease returns: low cello, a slow minor piano phrase"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 17440,
+   "lines": []
+  }
+ ]
+}

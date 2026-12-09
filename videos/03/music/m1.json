@@ -1,0 +1,96 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Wall",
+   "positive_local_styles": [
+    "vast and heavy: deep low strings, slow majestic but cold, sense of an enormous stone wall"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 22480,
+   "lines": []
+  },
+  {
+   "section_name": "Still air",
+   "positive_local_styles": [
+    "quiet daily life: gentle felt-piano motif, soft warm pad, calm but melancholic"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 65020,
+   "lines": []
+  },
+  {
+   "section_name": "Lamps",
+   "positive_local_styles": [
+    "tender and warm: soft music-box like celesta notes over the piano, the mother's theme"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 28220,
+   "lines": []
+  },
+  {
+   "section_name": "Darkness",
+   "positive_local_styles": [
+    "darker: low drones, sparse cold piano notes, loneliness and punishment"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 44660,
+   "lines": []
+  },
+  {
+   "section_name": "Guards",
+   "positive_local_styles": [
+    "tense and restrained: low string ostinato very quiet, authority, fear"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 69480,
+   "lines": []
+  },
+  {
+   "section_name": "Fog and bell",
+   "positive_local_styles": [
+    "misty and eerie: airy pads, distant bell-like metallic tones with long echo"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 43120,
+   "lines": []
+  }
+ ]
+}
