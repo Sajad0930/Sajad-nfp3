@@ -1,0 +1,72 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Taken away",
+   "positive_local_styles": [
+    "loss and quiet shame: slow low cello, sparse felt piano, heavy"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 20560,
+   "lines": []
+  },
+  {
+   "section_name": "Secret work",
+   "positive_local_styles": [
+    "secret night preparation: soft steady pulse of low pizzicato, muted strings, patient and determined"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 40260,
+   "lines": []
+  },
+  {
+   "section_name": "Cold numbers",
+   "positive_local_styles": [
+    "cold and calculating: thin high strings, sparse ticking piano notes, careful"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 19800,
+   "lines": []
+  },
+  {
+   "section_name": "First frost",
+   "positive_local_styles": [
+    "winter arriving: icy glassy textures, very quiet, ominous low drone"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 13540,
+   "lines": []
+  }
+ ]
+}

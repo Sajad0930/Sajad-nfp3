@@ -1,0 +1,84 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Night climb",
+   "positive_local_styles": [
+    "dark climbing tension: slow heartbeat sub pulse, cold strings, counting holes in the dark"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 15760,
+   "lines": []
+  },
+  {
+   "section_name": "Alarm",
+   "positive_local_styles": [
+    "alarm: sudden tense dissonant strings, fast low tremolo, a chase"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 48120,
+   "lines": []
+  },
+  {
+   "section_name": "Every face turned up",
+   "positive_local_styles": [
+    "awe: slow swelling strings, emotional and huge, a whole town looking up for the first time"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 21120,
+   "lines": []
+  },
+  {
+   "section_name": "Higher",
+   "positive_local_styles": [
+    "vast and lonely: wide airy pads, slow strings, a tiny figure on an endless wall"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 49240,
+   "lines": []
+  },
+  {
+   "section_name": "The blue rag",
+   "positive_local_styles": [
+    "ominous memory: low cello, sparse metallic bell texture, someone failed here long ago"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 23860,
+   "lines": []
+  }
+ ]
+}

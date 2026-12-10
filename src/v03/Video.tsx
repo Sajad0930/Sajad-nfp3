@@ -11,7 +11,9 @@ import VO from "./vo.json";
 import KNOCKS from "./knocks.json";
 import HAVE from "./imgs.json";
 import SHOTS_EP1 from "../../videos/03/shots-ep1.json";
-import { G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G13, G14, TitleCard } from "./graphics";
+import SHOTS_EP2 from "../../videos/03/shots-ep2.json";
+import KNOCKS2 from "./knocks-ep2.json";
+import { G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G13, G14, G15, G16, G17, G18, G19, G20, G21, G22, G23, G24, G25, TitleCard } from "./graphics";
 
 const C = makeClock(VO as VoJson);
 const { L, E, Wd } = C;
@@ -36,9 +38,21 @@ const DRAW: Record<string, Shot["draw"]> = {
   G12: (t, t0) => <G12 t={t} t0={t0} tWater={L(126)} />,
   G13: (t, t0) => <G13 t={t} t0={t0} tFog={L(128)} tLedge={L(129)} tHide={L(130)} />,
   G14: (t, t0) => <G14 t={t} t0={t0} tLegs={L(153)} />,
+  // episode 2
+  G15: (t, t0) => <G15 t={t} t0={t0} tKg={Wd(194, "کیلو")} tDays={L(195)} />,
+  G16: (t, t0) => <G16 t={t} t0={t0} tTop={L(199)} />,
+  G17: (t, t0) => <G17 t={t} t0={t0} />,
+  G18: (t, t0) => <G18 t={t} t0={t0} tGram={L(227)} />,
+  G19: (t, t0) => <G19 t={t} t0={t0} t1={E(233)} />,
+  G20: (t, t0) => <G20 t={t} t0={t0} tFog={L(240)} tGuards={L(241)} />,
+  G21: (t, t0) => <G21 t={t} t0={t0} t1={E(260)} tCold={L(261)} />,
+  G22: (t, t0) => <G22 t={t} t0={t0} tMore={L(278)} tSlow={L(279)} />,
+  G23: (t, t0) => <G23 t={t} t0={t0} tLeft={L(281)} tWater={L(282)} />,
+  G24: (t, t0) => <G24 t={t} t0={t0} />,
+  G25: (t, t0) => <G25 t={t} t0={t0} t1={E(338)} />,
 };
 
-const SHOTS: Shot[] = (SHOTS_EP1 as Row[])
+const toShots = (rows: Row[]): Shot[] => rows
   .filter((r) => !r.code || DRAW[r.id])
   .map((r) =>
     r.code
@@ -48,8 +62,9 @@ const SHOTS: Shot[] = (SHOTS_EP1 as Row[])
           fx: r.fx ?? undefined, fxs: (r.fxs ?? undefined) as Shot["fxs"], cut: (r.cut ?? undefined) as Shot["cut"],
           punch: r.punch ? at(r.punch) : undefined,
         },
-  );
-SHOTS.sort((a, b) => a.at - b.at);
+  )
+  .sort((a, b) => a.at - b.at);
+const SHOTS = toShots(SHOTS_EP1 as Row[]);
 // line 15 (the healthy market, s008) is still being drawn: until it exists the diagram stays and shows «0»
 const HAS_MARKET = (HAVE as string[]).includes("s008");
 if (!HAS_MARKET) SHOTS.splice(SHOTS.findIndex((s) => s.img === "s008"), 1);
@@ -93,6 +108,33 @@ export const SPEC: StorySpec = {
 
 export const LOOK_INTRO = [1.5, L(2) + 1.5, L(3) + 1.5, L(5) + 0.8, E(7) + 0.2, L(8) + 1.5, L(9) + 2, L(10) + 2, L(12) + 1.5, Wd(13, "سقف") + 1.2, Wd(14, "باد") + 2.2, L(15) + 1.5, L(16) + 1.2, L(17) + 2, L(18) + 1.5, E(18) + 1.6];
 
+// ───────── episode 2 (lines 184–365) ─────────
+const EP2_START = L(184) - 0.8;
+const EP2_END = E(365) + 8.5;
+const EP2_PRE = 3.6;
+const overlay2 = (t: number) => (
+  <>
+    <TopChip t={t} t0={Wd(220, "دوازده")} hold={2.6}><Mixed s="12 قلاب" size={34} /></TopChip>
+    <TopChip t={t} t0={Wd(255, "ششصد")} hold={3}><Mixed s="600 متر" size={34} /></TopChip>
+    <TopChip t={t} t0={Wd(312, "یازده")} hold={2.6}><Mixed s="11 قلاب" size={34} /></TopChip>
+    <TopChip t={t} t0={Wd(316, "صد")} hold={2.8}><Mixed s="100 متر تا قله" size={34} /></TopChip>
+    <TopChip t={t} t0={L(358)} hold={2.4}><Mixed s="1:00" size={40} /></TopChip>
+    <TopChip t={t} t0={L(359)} hold={2.4}><Mixed s="2:00" size={40} /></TopChip>
+    <TopChip t={t} t0={Wd(363, "بیست")} hold={3.6}><Mixed s="2 دقیقه رفت‌وبرگشت · 20 کیلومتر" size={34} /></TopChip>
+  </>
+);
+export const SPEC2: StorySpec = {
+  ...SPEC,
+  dur: EP2_END,
+  shots: toShots(SHOTS_EP2 as Row[]),
+  overlay: overlay2,
+  endCard: { at: E(365) + 1.6, title: "پایان", next: "پشتِ دیوار" },
+  knocks: KNOCKS2 as number[],
+};
+// look frames for ep2: one per shot, a little after its start
+const LOOK_EP2 = SPEC2.shots.map((s, i, a) => Math.min(s.at + 1.6, (a[i + 1]?.at ?? EP2_END) - 0.2));
+
+const Film2: React.FC<StoryProps> = (p) => <StoryFilm spec={SPEC2} theme={WALL_THEME} {...p} />;
 const Film: React.FC<StoryProps> = (p) => <StoryFilm spec={SPEC} theme={WALL_THEME} {...p} />;
 const look = { calculateMetadata: ({ props }: { props: StoryProps }) => ({ durationInFrames: Math.max(1, props.times?.length ?? 1) }) };
 
@@ -101,6 +143,8 @@ export const V03Compositions: React.FC = () => (
     <Composition id="V03-P1" component={Film} durationInFrames={Math.ceil(EP1_END * FPS)} fps={FPS} width={1920} height={1080} defaultProps={{ audio: false } as StoryProps} />
     <Composition id="V03-Intro" component={Film} durationInFrames={partFrames(FPS, INTRO_END)} fps={FPS} width={1920} height={1080} defaultProps={{ audio: false, end: INTRO_END } as StoryProps} />
     <Composition id="V03-Pv2" component={Film} durationInFrames={partFrames(FPS, PV2_END, PV2_START)} fps={FPS} width={1920} height={1080} defaultProps={{ audio: false, start: PV2_START, end: PV2_END } as StoryProps} />
+    <Composition id="V03-P2" component={Film2} durationInFrames={partFrames(FPS, EP2_END, EP2_START, EP2_PRE)} fps={FPS} width={1920} height={1080} defaultProps={{ audio: false, start: EP2_START, end: EP2_END, pre: EP2_PRE, part: 2 } as StoryProps} />
+    <Composition id="V03-Look2" component={Film2} durationInFrames={LOOK_EP2.length} fps={FPS} width={1920} height={1080} defaultProps={{ times: LOOK_EP2 } as StoryProps} {...look} />
     <Composition id="V03-Look" component={Film} durationInFrames={LOOK_INTRO.length} fps={FPS} width={1920} height={1080} defaultProps={{ times: LOOK_INTRO } as StoryProps} {...look} />
   </>
 );

@@ -1,0 +1,108 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Summit",
+   "positive_local_styles": [
+    "release and awe: wide swelling strings breaking into open space, wind-like textures"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 20720,
+   "lines": []
+  },
+  {
+   "section_name": "The view",
+   "positive_local_styles": [
+    "awe turning into dread: open harmonies slowly darkening"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 32000,
+   "lines": []
+  },
+  {
+   "section_name": "Counting walls",
+   "positive_local_styles": [
+    "dark revelation: deep low drones, slow heavy strings, a terrible truth"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 69900,
+   "lines": []
+  },
+  {
+   "section_name": "Lights below",
+   "positive_local_styles": [
+    "deep emotion: warm piano and strings swelling, home far below, tears"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 35320,
+   "lines": []
+  },
+  {
+   "section_name": "Waiting",
+   "positive_local_styles": [
+    "suspense, near silence: a single held high note, wind, waiting for an answer"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 28320,
+   "lines": []
+  },
+  {
+   "section_name": "Someone is awake",
+   "positive_local_styles": [
+    "bittersweet hope: warm strings rise gently, a fragile hopeful resolution"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 10880,
+   "lines": []
+  },
+  {
+   "section_name": "End",
+   "positive_local_styles": [
+    "a long tender sustained chord, then a slow fade to silence"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 12480,
+   "lines": []
+  }
+ ]
+}

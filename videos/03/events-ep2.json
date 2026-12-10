@@ -1,0 +1,50 @@
+{
+ "_": "V03 episode 2 sound plan (lines 184–365). sfx: [id, cue, volume, on|pk] · beds: [id, start, end, volume] · music: [file, start, fadeIn, end, fadeOut]",
+ "vo": "out/vo-ep2.wav",
+ "raw": "videos/03/sfx/raw",
+ "motifDir": "videos/03/sfx/motif2",
+ "sfx": [
+  ["bell3", "E:204+0.3", 0.9, "on"],
+  ["echo3", "E:205+0.3", 0.8, "on"],
+  ["frying", "W:224:سرخ", 0.4, "on"],
+  ["stone_grip", "E:232+0.1", 0.5, "on"],
+  ["girl_scream", "E:238+0.05", 0.45, "on"],
+  ["boots_run", "S:242+0.4", 0.55, "on"],
+  ["hook_hammer", "W:272:می‌کوبی", 0.5, "on"],
+  ["hook_hammer", "E:274+0.05", 0.45, "on"],
+  ["drips", "S:293+0.8", 0.5, "on"],
+  ["drips", "S:294+0.5", 0.45, "on"],
+  ["bell3far", "E:297+0.3", 1.0, "on"],
+  ["echo3far", "E:298+0.3", 0.9, "on"],
+  ["hook_rip", "E:307+0.05", 0.8, "on"],
+  ["wind_gust", "S:326", 0.6, "on"],
+  ["lamp_light", "W:349:یکی", 0.25, "on"],
+  ["bell7", "E:354+0.3", 0.85, "on"],
+  ["far5", "E:362+0.3", 1.0, "on"]
+ ],
+ "beds": [
+  ["night_still", "S:188", "S:197", 0.3],
+  ["night_still", "S:204", "S:208", 0.45],
+  ["stove_fire", "S:208", "S:229", 0.3],
+  ["crowd_murmur", "S:247", "S:252", 0.2],
+  ["wind_high", "S:252", "S:267", 0.3],
+  ["cloud_damp", "S:283", "S:296", 0.45],
+  ["cloud_damp", "S:299", "S:307", 0.4],
+  ["cloud_damp", "S:315", "S:320", 0.35],
+  ["wind_high", "S:323", "S:336", 0.35],
+  ["night_still", "S:342", "S:349", 0.35],
+  ["wind_high", "S:357", "E:362+5", 0.22]
+ ],
+ "music": [
+  ["videos/03/music/m5.mp3", "S:184-0.6", 1.5, "S:204+0.4", 2],
+  ["videos/03/music/m6.mp3", "S:204-0.6", 1.5, "S:232+0.4", 2],
+  ["out/m7a.wav", "S:232-0.6", 1.5, "S:267+0.4", 2],
+  ["out/m8a.wav", "S:267-0.6", 1.5, "S:323+0.4", 2],
+  ["out/m9a.wav", "S:323-0.6", 1.5, "E:365+9", 4]
+ ],
+ "mix": {
+  "musicBase": 0.12, "musicLift": 0.16, "sfxGain": 0.09, "voGain": 1.0,
+  "duck": { "threshold": 0.03, "ratio": 3, "attack": 30, "release": 450 },
+  "musicEq": "equalizer=f=2600:t=q:w=1.2:g=-4"
+ }
+}

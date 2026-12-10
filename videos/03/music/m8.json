@@ -1,0 +1,96 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Smooth stone",
+   "positive_local_styles": [
+    "methodical and strained: slow mechanical pulse, low strings, iron on stone"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 60720,
+   "lines": []
+  },
+  {
+   "section_name": "Into the cloud",
+   "positive_local_styles": [
+    "cold and wet: misty pads, shivering tremolo strings, danger of freezing"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 51460,
+   "lines": []
+  },
+  {
+   "section_name": "Distant bell",
+   "positive_local_styles": [
+    "almost silent: a far faint bell-like tone and soft drone"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 20380,
+   "lines": []
+  },
+  {
+   "section_name": "Night voices",
+   "positive_local_styles": [
+    "eerie and uneasy: whispering airy textures, dissonant high harmonics, sleeplessness"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 33440,
+   "lines": []
+  },
+  {
+   "section_name": "The fall",
+   "positive_local_styles": [
+    "sudden shock: a dissonant string hit, fast low tremolo, then a heavy aftermath"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 30580,
+   "lines": []
+  },
+  {
+   "section_name": "Keep going",
+   "positive_local_styles": [
+    "stubborn courage: a slow rising string line, building steadily toward light"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 35480,
+   "lines": []
+  }
+ ]
+}

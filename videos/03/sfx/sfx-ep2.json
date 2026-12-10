@@ -1,0 +1,12 @@
+[
+ { "id": "hook_hammer", "text": "a fist-sized stone hammering a small black iron hook into a narrow crack in a stone wall, four sharp metallic clinks with grit falling, outdoors, faint wind", "dur": 3 },
+ { "id": "hook_rip", "text": "an iron hook suddenly tearing out of a stone crack with a crunch and falling grit, then a wool rope snapping taut and a body thudding hard against stone", "dur": 3 },
+ { "id": "drips", "text": "slow single water drops falling into a small open metal canteen, close, quiet, damp air", "dur": 6 },
+ { "id": "crowd_murmur", "text": "a large crowd of townspeople murmuring quietly in a stone square, outdoors, no clear words", "dur": 10 },
+ { "id": "boots_run", "text": "several men in heavy boots running fast on wet cobblestones, getting closer, outdoors", "dur": 4 },
+ { "id": "girl_scream", "text": "a small child's short frightened scream heard from across a street behind a window, slightly muffled", "dur": 2 },
+ { "id": "wind_gust", "text": "a sudden huge roaring gust of wind on an exposed high stone summit, then strong steady wind", "dur": 6 },
+ { "id": "frying", "text": "flatbread frying in hot oil in an iron pan on a small wood stove, gentle sizzle, quiet kitchen", "dur": 6 },
+ { "id": "cloud_damp", "text": "inside a cold wet cloud high on a cliff: soft dripping water, damp hush, faint muffled wind, no rain", "dur": 18 },
+ { "id": "stove_fire", "text": "a small wood stove fire crackling softly in a dark quiet kitchen at night", "dur": 15 }
+]

@@ -1,0 +1,84 @@
+{
+ "positive_global_styles": [
+  "dark cinematic film score, quiet underscore under a narrated storybook tale",
+  "atmospheric and minimal: low drones, cold sustained strings, sparse felt-piano, distant metallic bell textures",
+  "slow, about 60 BPM, lots of space for the voice",
+  "high-end modern film-score recording"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "lyrics",
+  "EDM",
+  "drum kit",
+  "trap",
+  "rock",
+  "happy",
+  "upbeat",
+  "loud stingers",
+  "comedy"
+ ],
+ "sections": [
+  {
+   "section_name": "Silence",
+   "positive_local_styles": [
+    "near silence: a thin cold high string harmonic, holding breath, almost nothing"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 29640,
+   "lines": []
+  },
+  {
+   "section_name": "Mother's secret",
+   "positive_local_styles": [
+    "tender and sad: gentle felt piano and warm cello, intimate, a lullaby-like memory"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 24200,
+   "lines": []
+  },
+  {
+   "section_name": "Resolve",
+   "positive_local_styles": [
+    "quiet resolve: low strings slowly rising, determined, hopeful but restrained"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 26780,
+   "lines": []
+  },
+  {
+   "section_name": "Gifts",
+   "positive_local_styles": [
+    "warm tenderness: soft strings and piano, a mother's love, gentle and emotional"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 27580,
+   "lines": []
+  },
+  {
+   "section_name": "Broken rule",
+   "positive_local_styles": [
+    "quiet tension: low drone and soft heartbeat pulse, a first rule broken in the dark"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 18740,
+   "lines": []
+  }
+ ]
+}

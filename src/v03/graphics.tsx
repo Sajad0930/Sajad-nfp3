@@ -712,3 +712,284 @@ export const G14: React.FC<{ t: number; t0: number; tLegs: number }> = ({ t, t0,
     </Board>
   );
 };
+
+// ───────────────────────── G15–G25 (episode 2) ─────────────────────────
+
+const Canteen: React.FC<{ x: number; y: number; s?: number; fill?: number }> = ({ x, y, s = 1, fill = 1 }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`} filter="url(#ink)">
+    <defs><clipPath id={`cw${x}`}><ellipse cx={0} cy={40} rx={86} ry={104} /></clipPath></defs>
+    <ellipse cx={0} cy={40} rx={86} ry={104} fill="#B9B2A4" stroke={P.ink} strokeWidth={5} />
+    <rect x={-90} y={144 - 208 * fill} width={180} height={208 * fill} fill={P.blue} opacity={0.55} clipPath={`url(#cw${x})`} />
+    <rect x={-22} y={-90} width={44} height={36} rx={6} fill={P.stoneDark} stroke={P.ink} strokeWidth={5} />
+  </g>
+);
+
+/** G15 · lines 193–195: three canteens × 4 L = 12 L = 12 kg → three days */
+export const G15: React.FC<{ t: number; t0: number; tKg: number; tDays: number }> = ({ t, t0, tKg, tDays }) => {
+  const xs = [620, 960, 1300];
+  return (
+    <Board t={t} t0={t0} html={<>
+      {xs.map((x, i) => <Label key={x} t={t} t0={t0 + 0.3 + i * 0.35} x={x} y={640} s="4 لیتر" size={44} family={F.num} />)}
+      <Card t={t} t0={tKg - 0.2} x={960} y={790}><Num v="12" /><span>لیتر</span><span style={{ fontFamily: F.num, fontSize: 56 }}>=</span><Num v="12" /><span>کیلو</span></Card>
+      <Card t={t} t0={tDays} x={960} y={950}><span>حساب‌شده:</span><Num v="3" /><span>روز</span></Card>
+    </>}>
+      {xs.map((x, i) => (t > t0 + 0.2 + i * 0.35 ? <Canteen key={x} x={x} y={360} s={ease.outBack(clamp((t - t0 - 0.2 - i * 0.35) / 0.5))} fill={ease.out(ramp(t, t0 + 0.4 + i * 0.35, t0 + 1.2 + i * 0.35))} /> : null))}
+    </Board>
+  );
+};
+
+/** G16 · lines 197–199: −0.65° every 100 m → the top is 6–7° colder than the square */
+export const G16: React.FC<{ t: number; t0: number; tTop: number }> = ({ t, t0, tTop }) => {
+  const G = 960, T = 130, X = 820;
+  const y = (m: number) => G - ((G - T) * m) / 1000;
+  const up = ease.inOut(ramp(t, t0 + 0.4, t0 + 0.4 + Math.max(1.5, tTop - t0 - 0.6)));
+  const tiers = [{ w: 260, a: 0, b: 0.3 }, { w: 190, a: 0.3, b: 0.6 }, { w: 125, a: 0.6, b: 1 }];
+  const temp = -0.65 * 10 * up;
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Card t={t} t0={t0 + 0.6} x={1500} y={480}><span>هر</span><Num v="100" /><span>متر</span><span style={{ fontFamily: F.num, fontSize: 56 }}>≈</span><Num v="−0.65°" c={P.blue} /></Card>
+      <div style={{ position: "absolute", left: 1210, top: y(1000 * up), transform: "translate(0,-50%)", opacity: ramp(t, t0 + 0.5, t0 + 0.9) }}>
+        <Num v={`${temp.toFixed(1)}°`} c={P.blue} s={76} />
+      </div>
+      <Label t={t} t0={t0 + 0.3} x={X + 80} y={G + 50} s="میدون" size={40} />
+      <Label t={t} t0={tTop} x={1500} y={640} s="بالای دیوار: 6 تا 7 درجه سردتر" size={46} color={P.blue} />
+      {[0, 300, 600, 1000].map((m, k) => <Label key={m} t={t} t0={t0 + 0.3 + k * 0.2} x={X - 300} y={y(m)} s={`${m} متر`} size={34} color={P.inkSoft} family={F.num} />)}
+    </>}>
+      <line x1={80} x2={1840} y1={G} y2={G} stroke={P.ink} strokeWidth={5} filter="url(#ink)" />
+      <g filter="url(#ink)">{tiers.map((tr, i) => <rect key={i} x={X} y={G - (G - T) * tr.b} width={tr.w} height={(G - T) * (tr.b - tr.a)} fill={P.stone} stroke={P.ink} strokeWidth={4.5} />)}</g>
+      {/* thermometer bar beside the wall: warm at the bottom, cold at the top */}
+      <defs><linearGradient id="thermo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={P.ochre} /><stop offset="1" stopColor={P.blue} /></linearGradient></defs>
+      <rect x={X + 300} y={T} width={34} height={G - T} rx={17} fill="none" stroke={P.ink} strokeWidth={4} filter="url(#ink)" />
+      <rect x={X + 304} y={y(1000 * up)} width={26} height={G - y(1000 * up)} rx={13} fill="url(#thermo)" />
+      <circle cx={X + 317} cy={G + 4} r={30} fill={P.ochre} stroke={P.ink} strokeWidth={4} filter="url(#ink)" />
+    </Board>
+  );
+};
+
+/** G17 · line 200: the south wall's shadow is still creeping north · 10 days left */
+export const G17: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
+  const CX = 960, CY = 540, R = 380;
+  const grow = 0.25 + 0.2 * ease.inOut(ramp(t, t0 + 0.4, t0 + 6));
+  const shadowTop = CY + R - grow * 2 * R;
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.3} x={CX} y={CY - R - 70} s="دیوارِ شمالی" size={40} />
+      <Label t={t} t0={t0 + 0.3} x={CX} y={CY + R + 70} s="دیوارِ جنوبی" size={40} />
+      <div style={{ position: "absolute", left: 1600, top: 540, transform: "translate(-50%,-50%)", opacity: ramp(t, t0 + 0.8, t0 + 1.2), display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl" }}>
+        <Num v={10} s={150} />
+        <span style={{ fontFamily: F.faB, fontSize: 44, color: P.ink }}>روز وقت</span>
+      </div>
+    </>}>
+      <defs><clipPath id="town2"><circle cx={CX} cy={CY} r={R} /></clipPath></defs>
+      <g filter="url(#ink)">
+        <circle cx={CX} cy={CY} r={R + 34} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+        <circle cx={CX} cy={CY} r={R} fill="#D8C7A6" stroke={P.ink} strokeWidth={5} />
+      </g>
+      <g clipPath="url(#town2)">
+        {Array.from({ length: 70 }, (_, i) => {
+          const a = i * 2.4, rr = 30 + ((i * 53) % (R - 50));
+          return <rect key={i} x={CX + Math.cos(a) * rr - 14} y={CY + Math.sin(a) * rr - 10} width={28} height={20} fill="#9C8A70" stroke={P.ink} strokeWidth={2} />;
+        })}
+        <rect x={CX - R} y={shadowTop} width={2 * R} height={2 * R} fill="rgba(31,38,51,0.55)" />
+        <line x1={CX - R} x2={CX + R} y1={shadowTop} y2={shadowTop} stroke={P.blue} strokeWidth={5} />
+      </g>
+      <Draw d={`M ${CX + R + 90} ${CY + R - 40} L ${CX + R + 90} ${CY - R + 60}`} t={t} t0={t0 + 1} dur={1.2} stroke={P.blue} w={6} dash="14 14" marker len={800} />
+      <g transform={`translate(${CX},${CY + R + 170})`} filter="url(#ink)" opacity={ramp(t, t0, t0 + 0.6)}><circle r={34} fill={P.lamp} stroke={P.ink} strokeWidth={4} /></g>
+    </Board>
+  );
+};
+
+/** G18 · lines 226–227: fat ≈ 9 kcal per gram, bread or meat ≈ 4 — more than double */
+export const G18: React.FC<{ t: number; t0: number; tGram: number }> = ({ t, t0, tGram }) => {
+  const B = 800, unit = 58;
+  const bar = (x: number, v: number, c: string, t1: number) => {
+    const u = ease.out(ramp(t, t1, t1 + 0.9));
+    return <rect x={x - 110} y={B - v * unit * u} width={220} height={v * unit * u} fill={c} stroke={P.ink} strokeWidth={5} filter="url(#ink)" />;
+  };
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.2} x={960} y={110} s="انرژی در هر گرم (کیلوکالری)" size={42} color={P.inkSoft} />
+      <Label t={t} t0={t0 + 0.3} x={700} y={B + 60} s="نون یا گوشت" size={44} />
+      <Label t={t} t0={t0 + 0.9} x={1220} y={B + 60} s="چربی (روغنِ چراغ)" size={44} color={P.ochre} />
+      <Label t={t} t0={t0 + 1.0} x={700} y={B - 4 * unit - 50} s="4" size={64} family={F.num} />
+      <Label t={t} t0={t0 + 1.7} x={1220} y={B - 9 * unit - 50} s="9" size={64} family={F.num} color={P.rust} />
+      <Label t={t} t0={t0 + 2.1} x={1560} y={B - 6.5 * unit} s="بیش از ×2" size={50} color={P.rust} />
+      <Card t={t} t0={tGram} x={960} y={1000}><span>روی دیوار، هر گرم حساب داره</span></Card>
+    </>}>
+      <line x1={420} x2={1500} y1={B} y2={B} stroke={P.ink} strokeWidth={5} filter="url(#ink)" />
+      {bar(700, 4, "#C9B48E", t0 + 0.3)}
+      {bar(1220, 9, P.ochre, t0 + 0.9)}
+    </Board>
+  );
+};
+
+/** G19 · line 233: 33 rows of holes up to the white line, counted one by one */
+export const G19: React.FC<{ t: number; t0: number; t1: number }> = ({ t, t0, t1 }) => {
+  const G = 1010, X = 960, step = 26;
+  const yLine = G - 34 * step;
+  const n = Math.floor(clamp((t - t0 - 0.5) / Math.max(1.5, t1 - t0 - 0.8)) * 33);
+  return (
+    <Board t={t} t0={t0} origin="50% 80%" html={<>
+      <div style={{ position: "absolute", left: 1460, top: 520, transform: "translate(-50%,-50%)", display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl", opacity: ramp(t, t0 + 0.3, t0 + 0.7) }}>
+        <Num v={n} s={170} />
+        <span style={{ fontFamily: F.faB, fontSize: 44, color: P.ink }}>از ۳۳ ردیف</span>
+      </div>
+      <Label t={t} t0={t0 + 0.2} x={X - 250} y={yLine} s="خطِ سفید" size={42} anchor="r" />
+    </>}>
+      <rect x={0} y={0} width={1920} height={1080} fill="#1F2633" opacity={0.22} />
+      <g filter="url(#ink)">
+        <rect x={X - 210} y={40} width={420} height={G - 40} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+        {Array.from({ length: 33 }, (_, k) => <rect key={k} x={X - 12} y={G - (k + 1) * step - 6} width={24} height={14} fill={k < n ? P.lamp : P.ink} opacity={k < n ? 1 : 0.7} />)}
+      </g>
+      <rect x={X - 215} y={yLine - 9} width={430} height={18} fill="#F7F2E8" stroke={P.ink} strokeWidth={3} />
+      {n > 0 ? <Stick x={X + 60} y={G - n * step + 30} s={0.6} arms="climb" /> : null}
+    </Board>
+  );
+};
+
+/** G20 · lines 239–241: a curved wall carries a sound along itself (a whispering gallery) — straight to the guards */
+export const G20: React.FC<{ t: number; t0: number; tFog: number; tGuards: number }> = ({ t, t0, tFog, tGuards }) => {
+  const CX = 960, CY = 540, R = 400;
+  const a0 = Math.PI * 0.62, span = Math.PI * 0.9; // from the girl's window, round the wall to the guards
+  const pt = (a: number, r = R - 22) => [CX + Math.cos(a) * r, CY + Math.sin(a) * r];
+  const travel = ease.inOut(ramp(t, t0 + 0.8, t0 + 3.6));
+  const arc = (u: number) => {
+    const [x0, y0] = pt(a0), [x1, y1] = pt(a0 + span * u);
+    return `M ${x0} ${y0} A ${R - 22} ${R - 22} 0 0 1 ${x1} ${y1}`;
+  };
+  const [gx, gy] = pt(a0 + span, R - 90);
+  const [wx, wy] = pt(a0, R - 70);
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.3} x={wx - 40} y={wy + 70} s="جیغ" size={42} color={P.rust} />
+      <Label t={t} t0={t0 + 1.2} x={960} y={50} s="دیوارِ منحنی صدا رو در طولِ خودش می‌بره" size={40} color={P.ink} />
+      <Label t={t} t0={tFog} x={1660} y={540} s="صداهای توی مه" size={36} color={P.inkSoft} />
+      <Label t={t} t0={tGuards + 0.2} x={gx} y={gy + 110} s="نگهبان‌ها" size={42} color={P.blue} />
+    </>}>
+      <g filter="url(#ink)">
+        <circle cx={CX} cy={CY} r={R + 34} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+        <circle cx={CX} cy={CY} r={R} fill="#D8C7A6" stroke={P.ink} strokeWidth={5} />
+      </g>
+      {Array.from({ length: 40 }, (_, i) => {
+        const a = i * 2.4, rr = 30 + ((i * 53) % (R - 120));
+        return <rect key={i} x={CX + Math.cos(a) * rr - 14} y={CY + Math.sin(a) * rr - 10} width={28} height={20} fill="#9C8A70" stroke={P.ink} strokeWidth={2} opacity={0.6} />;
+      })}
+      {travel > 0 ? <path d={arc(travel)} stroke={P.rust} strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.85} /> : null}
+      {travel > 0 && travel < 1 ? (() => { const [x, y] = pt(a0 + span * travel); return <circle cx={x} cy={y} r={20} fill={P.rust} stroke={P.ink} strokeWidth={4} />; })() : null}
+      <circle cx={wx} cy={wy} r={16} fill={P.lamp} stroke={P.ink} strokeWidth={4} />
+      {t > tGuards ? <><Stick x={gx - 30} y={gy + 30} s={0.8} helmet /><Stick x={gx + 30} y={gy + 30} s={0.8} helmet /></> : null}
+      <Rings t={t} t0={tGuards - 0.3} x={gx} y={gy - 30} dir={-1} dur={1.1} n={3} color={P.rust} dist={160} />
+    </Board>
+  );
+};
+
+/** G21 · lines 259–261: the tiny sparks of the main street, counted 1…36; nights up here ≈ 4° colder */
+export const G21: React.FC<{ t: number; t0: number; t1: number; tCold: number }> = ({ t, t0, t1, tCold }) => {
+  const n = Math.floor(clamp((t - t0 - 0.3) / Math.max(1.5, t1 - t0 - 0.5)) * 36);
+  const cold = ramp(t, tCold, tCold + 0.8);
+  return (
+    <Board t={t} t0={t0} html={<>
+      <div style={{ position: "absolute", left: 1560, top: 520, transform: "translate(-50%,-50%)", display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl", opacity: ramp(t, t0 + 0.2, t0 + 0.6) }}>
+        <Num v={n} s={180} c={P.ochre} />
+        <span style={{ fontFamily: F.faB, fontSize: 44, color: "#EFE6D6" }}>چراغ</span>
+      </div>
+      <Label t={t} t0={tCold} x={960} y={980} s="این بالا، شب‌ها حدودِ 4 درجه سردتر" size={44} color="#BFD3E3" />
+    </>}>
+      <rect x={0} y={0} width={1920} height={1080} fill="#1F2633" opacity={0.86} />
+      {/* the main street from 600 m up: a thin line of 36 sparks */}
+      <line x1={240} x2={1280} y1={300} y2={760} stroke="#4A4640" strokeWidth={10} strokeLinecap="round" />
+      {Array.from({ length: 36 }, (_, k) => {
+        const u = k / 35, x = mix(260, 1260, u), y = mix(309, 751, u) + (k % 2 ? 9 : -9);
+        const on = k < n;
+        return <g key={k}>{on ? <circle cx={x} cy={y} r={16} fill={P.lamp} opacity={0.25} /> : null}<circle cx={x} cy={y} r={on ? 6 : 3} fill={on ? P.lamp : "#6b5b48"} /></g>;
+      })}
+      {cold > 0 ? <rect x={0} y={0} width={1920} height={1080} fill="#9FB7CC" opacity={0.12 * cold} /> : null}
+    </Board>
+  );
+};
+
+/** G22 · lines 277–279: a hook pulled from below twists in the crack and locks — more weight, tighter · but slow */
+export const G22: React.FC<{ t: number; t0: number; tMore: number; tSlow: number }> = ({ t, t0, tMore, tSlow }) => {
+  const CX = 960, CY = 470;
+  const twist = ease.inOut(ramp(t, t0 + 1.6, t0 + 3.2)) * 14;
+  const more = ramp(t, tMore, tMore + 0.8);
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.2} x={CX - 340} y={170} s="شکافِ سنگ" size={40} color={P.inkSoft} />
+      <Label t={t} t0={t0 + 2.6} x={CX + 420} y={CY - 20} s="می‌پیچه و قفل می‌شه" size={42} color={P.rust} />
+      <Label t={t} t0={tMore + 0.2} x={CX + 420} y={880} s="وزنِ بیشتر = گیرِ محکم‌تر" size={46} color={P.ink} />
+      <Label t={t} t0={tSlow} x={CX - 420} y={900} s="ولی خیلی کُند" size={46} color={P.blue} />
+    </>}>
+      <g filter="url(#ink)">
+        <rect x={CX - 520} y={120} width={500} height={720} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+        <rect x={CX + 20} y={120} width={500} height={720} fill={P.stone} stroke={P.ink} strokeWidth={5} />
+      </g>
+      <rect x={CX - 20} y={120} width={40} height={720} fill="#2a2722" />
+      {/* the hook: a spike in the crack, an eye outside; it rotates about the crack's lip */}
+      <g transform={`rotate(${twist} ${CX} ${CY})`} filter="url(#ink)">
+        <rect x={CX - 9} y={CY - 150} width={18} height={170} fill="#2E2A26" stroke={P.ink} strokeWidth={4} />
+        <path d={`M ${CX} ${CY + 20} C ${CX + 80} ${CY + 40} ${CX + 90} ${CY + 130} ${CX + 20} ${CY + 140}`} stroke="#2E2A26" strokeWidth={18} fill="none" strokeLinecap="round" />
+      </g>
+      {t > t0 + 3.0 ? [-1, 1].map((s) => <circle key={s} cx={CX + s * 20} cy={CY - (s > 0 ? 120 : 30)} r={14 + 6 * more} fill={P.rust} opacity={0.75} />) : null}
+      <Draw d={`M ${CX + 40} ${CY + 150} L ${CX + 40} ${CY + 330}`} t={t} t0={t0 + 0.9} dur={0.6} stroke={P.ochre} w={9 + 9 * more} marker len={300} />
+      {/* the rope */}
+      <path d={`M ${CX + 24} ${CY + 140} L ${CX + 30} 1080`} stroke="#A68B62" strokeWidth={12} strokeDasharray="16 6" opacity={ramp(t, t0 + 0.6, t0 + 1)} />
+    </Board>
+  );
+};
+
+/** G23 · lines 280–282: 30 m an hour · 300 m left → 10 hours · and only 6 L of water */
+export const G23: React.FC<{ t: number; t0: number; tLeft: number; tWater: number }> = ({ t, t0, tLeft, tWater }) => (
+  <Board t={t} t0={t0} html={<>
+    <Card t={t} t0={t0 + 0.2} x={960} y={300}><span>ساعتی</span><Num v="30" /><span>متر</span></Card>
+    <Card t={t} t0={tLeft} x={960} y={500}><Num v="300" /><span>متر مونده</span><span style={{ fontFamily: F.num, fontSize: 56 }}>→</span><Num v="10" /><span>ساعت</span></Card>
+    <Card t={t} t0={tWater} x={960} y={720}><span>فقط</span><Num v="6" c={P.blue} /><span>لیتر آب</span></Card>
+  </>}>
+    {t > tWater ? [760, 960, 1160].map((x, i) => <Canteen key={x} x={x} y={890} s={0.42} fill={i < 2 ? 0.75 : 0} />) : null}
+  </Board>
+);
+
+/** G24 · line 336: from 1000 m up, the horizon is ~110 km away */
+export const G24: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
+  const CX = 960, CY = 2700, R = 2050; // a slice of the planet
+  const top = CY - R;
+  const wallH = 120;
+  const a = Math.acos(R / (R + wallH)); // tangent point angle
+  const hx = CX + Math.sin(a) * R, hy = CY - Math.cos(a) * R;
+  return (
+    <Board t={t} t0={t0} html={<>
+      <Label t={t} t0={t0 + 0.4} x={CX - 80} y={top - wallH / 2} s="1000 متر" size={40} family={F.num} anchor="r" />
+      <Card t={t} t0={t0 + 1.6} x={1350} y={300}><span>افق</span><span style={{ fontFamily: F.num, fontSize: 56 }}>≈</span><Num v="110" /><span>کیلومتر</span></Card>
+    </>}>
+      <circle cx={CX} cy={CY} r={R} fill="#9DAA7E" stroke={P.ink} strokeWidth={6} filter="url(#ink)" opacity={ramp(t, t0, t0 + 0.5)} />
+      <rect x={CX - 22} y={top - wallH} width={44} height={wallH} fill={P.stone} stroke={P.ink} strokeWidth={4} filter="url(#ink)" />
+      <Stick x={CX} y={top - wallH} s={0.45} />
+      <Draw d={`M ${CX} ${top - wallH} L ${hx} ${hy}`} t={t} t0={t0 + 0.8} dur={1.1} stroke={P.rust} w={5} dash="12 12" len={1500} />
+      {t > t0 + 1.9 ? <circle cx={hx} cy={hy} r={12} fill={P.rust} stroke={P.ink} strokeWidth={3} /> : null}
+    </Board>
+  );
+};
+
+/** G25 · lines 337–338: the map from the top — counting the other walls, 1…29 */
+export const G25: React.FC<{ t: number; t0: number; t1: number }> = ({ t, t0, t1 }) => {
+  const CX = 960, CY = 560, RH = 440;
+  const pts = Array.from({ length: 29 }, (_, i) => {
+    const a = i * 2.39996 + 0.7, r = RH * Math.sqrt((i + 0.6) / 29.6) * 0.96;
+    return [CX + Math.cos(a) * r, CY + Math.sin(a) * r * 0.92];
+  }).sort((p, q) => Math.atan2(p[1] - CY, p[0] - CX) - Math.atan2(q[1] - CY, q[0] - CX));
+  const n = Math.floor(clamp((t - t0 - 0.5) / Math.max(1.5, t1 - t0 - 0.6)) * 29);
+  return (
+    <Board t={t} t0={t0} html={<>
+      <div style={{ position: "absolute", left: 1660, top: 520, transform: "translate(-50%,-50%)", display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl", opacity: ramp(t, t0 + 0.3, t0 + 0.7) }}>
+        <Num v={n} s={170} />
+        <span style={{ fontFamily: F.faB, fontSize: 44, color: P.ink }}>دیوار</span>
+      </div>
+      <Label t={t} t0={t0 + 0.3} x={CX} y={CY + RH + 50} s="افق · 110 کیلومتر" size={34} color={P.inkSoft} />
+    </>}>
+      <ellipse cx={CX} cy={CY} rx={RH} ry={RH * 0.92} fill="#B7B98F" opacity={0.45} stroke={P.ink} strokeWidth={4} strokeDasharray="14 12" filter="url(#ink)" />
+      <path d={`M ${CX - 380} ${CY + 260} C ${CX - 200} ${CY + 120} ${CX + 60} ${CY + 330} ${CX + 380} ${CY + 160}`} stroke={P.blue} strokeWidth={6} fill="none" opacity={0.5} />
+      {pts.map(([x, y], i) => i < n ? <g key={i} filter="url(#ink)"><circle cx={x} cy={y} r={20} fill={P.stone} stroke={P.ink} strokeWidth={4} /><circle cx={x} cy={y} r={11} fill="#4A4640" /></g> : null)}
+      <g filter="url(#ink)"><circle cx={CX} cy={CY} r={26} fill={P.stone} stroke={P.ink} strokeWidth={5} /><circle cx={CX} cy={CY} r={14} fill={P.lamp} /></g>
+    </Board>
+  );
+};
