@@ -1,6 +1,6 @@
 {
  "_": "V03 episode 2 sound plan (lines 184–365). sfx: [id, cue, volume, on|pk] · beds: [id, start, end, volume] · music: [file, start, fadeIn, end, fadeOut]",
- "vo": "out/vo-ep2.wav",
+ "vo": "out/vo-ep2p.wav",
  "raw": "videos/03/sfx/raw",
  "motifDir": "videos/03/sfx/motif2",
  "sfx": [
