@@ -1,0 +1,975 @@
+{
+ "title": "۱۰۰ ساعت در منفی ۱۰۰ · قسمت ۱ · 16:9",
+ "format": "16:9",
+ "style": "Style: hand-drawn dark storybook cartoon illustration exactly like the attached reference images: rough expressive black ink outlines with scratchy dry-brush and stipple texture, muted earthy palette (sepia brown, charcoal, slate grey, dusty ochre, faded rust, steel blue) with icy blue-white frost and warm firelight, soft painterly shading and paper grain, gloomy but whimsical gothic indie-animation look, cinematic composition. Every person is a thin stick-figure cartoon character with a big round head and thin dark limbs.",
+ "palette": [
+  [
+   "#EFE6D6",
+   "paper",
+   "highlights"
+  ],
+  [
+   "#3B2E25",
+   "sepia-brown",
+   "wood, ink"
+  ],
+  [
+   "#6E737A",
+   "slate grey",
+   "stone, concrete"
+  ],
+  [
+   "#B88A3E",
+   "dusty ochre",
+   "fire, candle"
+  ],
+  [
+   "#8E3B2C",
+   "faded rust",
+   "brick, warm accents"
+  ],
+  [
+   "#4A6378",
+   "steel blue",
+   "night"
+  ],
+  [
+   "#BFD3DE",
+   "frost",
+   "ice, breath"
+  ],
+  [
+   "#1F2633",
+   "night blue",
+   "night (never pure black)"
+  ]
+ ],
+ "character": {
+  "A": "THE MAIN CHARACTER (identical in every image, exactly as in the attached reference): a skinny teenage boy, stick-figure body with very thin dark limbs; a big round pale freckled face with a black ink outline, black dot eyes, thick slanted dark eyebrows, a small mouth line, no nose; wild spiky reddish-brown hair sticking out under a mustard-yellow knitted beanie; a long chunky grey knitted scarf; a long worn brown coat with torn ragged edges and patches over a grey hood, dark grey gloves, oversized heavy brown lace-up boots. At home: NO backpack, NO rope and NO iron hooks."
+ },
+ "designs": {
+  "THE KITCHEN": "THE KITCHEN (same in every image): the boy's old high-ceilinged kitchen in a 100-year-old flat — worn wooden floorboards, a chipped white enamel sink, old wooden cabinets, faded patterned wallpaper, a tall window over the sink, a glass-paned balcony door beside it, a small square ventilation grille high on the wall, and in the corner the tall white tiled stove with an old iron heating pipe running from floor to ceiling beside it.",
+  "TILED STOVE": "THE TILED STOVE (same in every image): a tall old masonry stove covered in glossy white ceramic tiles with a thin blue border pattern, reaching almost to the ceiling, a small black cast-iron fire door at waist height, a smaller iron ash door near the floor, and a small round iron cleaning hatch in the wall above it.",
+  "HEATING PIPE": "THE HEATING PIPE: an old painted iron radiator pipe running straight up from the floor through the ceiling next to the stove, into the kitchen of the flat above.",
+  "THE BUILDING": "THE BUILDING (same in every image): a 100-year-old five-storey apartment house of grey stucco and dark brick, tall narrow windows, small iron balconies, a steep tin roof with several brick chimneys; the boy lives on the fourth floor, a family on the top floor.",
+  "STAIRWELL": "THE STAIRWELL: a narrow old staircase winding around a square open shaft, a black wrought-iron railing, worn wooden steps, dim landings with tall wooden doors.",
+  "TOWER BLOCK": "THE TOWER BLOCK across the street: a plain 12-storey grey concrete apartment block with rows of identical small windows and little balconies.",
+  "BALCONY": "THE BALCONY: a small iron-railed balcony off the kitchen with 12 stuffed burlap sacks of split birch logs stacked against the wall.",
+  "THERMOMETER": "THE THERMOMETER: grandpa's old long wooden-backed alcohol thermometer with a red liquid column, hanging on a nail outside the kitchen window; its scale is only abstract tick marks.",
+  "FATHER": "THE FATHER (same in every image): a tall thin stick-figure man with a big round head, a short dark beard, a dark-green parka and a grey flat cap.",
+  "MOTHER": "THE MOTHER (same in every image): a thin stick-figure woman with a big round head, brown hair in a bun, a long grey-blue cardigan coat and a knitted shawl.",
+  "LITTLE GIRL": "THE LITTLE GIRL (same in every image): a tiny stick-figure girl about six years old with a big round head, two short black pigtails with red ribbons, a red knitted sweater with a white star, striped tights.",
+  "HUSKY": "THE HUSKY (same in every image): a big fluffy grey-and-white husky dog with pale icy-blue eyes, drawn in the same rough ink style, huge next to the little girl, gentle and friendly.",
+  "LANDLORD": "THE LANDLORD: a bald stick-figure man with a big round head, a bushy moustache, a brown suit and a clipboard."
+ },
+ "rules": [
+  {
+   "if": "night|dark|dusk|3 a\\.m|blizzard",
+   "add": "Keep it readable on a phone: deep blue-grey night rather than pure black, warm fire or candle pools, the characters still clearly visible."
+  },
+  {
+   "if": "people|neighbour|man|woman|workers|family|crowds",
+   "add": "Every other person is the same stick-figure style with a big round head and thin dark limbs (never realistic)."
+  },
+  {
+   "if": "frost|frozen|ice|icy|snow|cold",
+   "add": "Show the cold: frost crystals, white breath vapour, pale blue-white light on surfaces."
+  },
+  {
+   "if": "street|city|THE BUILDING|TOWER BLOCK",
+   "add": "A generic old European-style winter city, no flags, no religious symbols, no Christmas decorations, no readable signs."
+  }
+ ],
+ "shots": [
+  {
+   "id": "C02",
+   "kind": "sheet",
+   "for": "مرجع ۲ · خانواده‌ی طبقه‌ی بالا",
+   "p": "A character design sheet in the same style as the attached reference, showing the new cast side by side on a plain warm paper background, each in a front view, full body: THE FATHER, THE MOTHER, THE LITTLE GIRL, THE HUSKY (side view, sitting), and THE LANDLORD."
+  },
+  {
+   "id": "C03",
+   "kind": "sheet",
+   "for": "مرجع ۳ · آشپزخانه و بخاری",
+   "p": "A location design picture, wide view, no people: THE KITCHEN in warm evening lamplight, with THE TILED STOVE in the corner as the clear centrepiece, the HEATING PIPE beside it, the window with THE THERMOMETER hanging outside, and the balcony door."
+  },
+  {
+   "id": "C04",
+   "kind": "sheet",
+   "for": "مرجع ۴ · ساختمان و خیابان",
+   "p": "A location design picture at snowy dusk, no people: THE BUILDING seen from across a quiet street, the fourth-floor and top-floor windows lit; on the left edge of the picture a corner of THE TOWER BLOCK across the street."
+  },
+  {
+   "id": "s001",
+   "kind": "still",
+   "p": "Night, frozen city: seen from behind the main character standing at a frosted fourth-floor window, far below a man in only a thin coat sprints across a snowy parking lot toward a snow-buried car; ice crystals glitter in the air.",
+   "for": "جمله‌ی 1",
+   "char": "A"
+  },
+  {
+   "id": "s002",
+   "kind": "still",
+   "p": "Extreme close-up: the main character's gloved hand hesitating just above the frost-covered iron handle of an old apartment front door, his breath vapour drifting past it.",
+   "for": "جمله‌ی 2",
+   "char": "A"
+  },
+  {
+   "id": "s003",
+   "kind": "still",
+   "p": "A steel axe head shattering like glass into sharp shards against a frozen log on a snowy balcony, a frozen instant.",
+   "for": "جمله‌ی 3",
+   "char": ""
+  },
+  {
+   "id": "s004",
+   "kind": "still",
+   "p": "Close-up of a fallen jerrycan in the snow, the diesel inside turned into a thick cloudy white wax oozing out of the spout.",
+   "for": "جمله‌ی 3",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s005",
+   "kind": "still",
+   "p": "A snowy city park at night: a tall tree trunk bursting open down its length with a flash of splinters and ice, like a cannon shot.",
+   "for": "جمله‌ی 3",
+   "char": ""
+  },
+  {
+   "id": "s006",
+   "kind": "still",
+   "p": "Dusk establishing shot: THE BUILDING in a snowy old city street, warm lit windows, chimney smoke rising straight up; a tiny tram passes below.",
+   "for": "جمله‌ی 4",
+   "char": ""
+  },
+  {
+   "id": "s007",
+   "kind": "still",
+   "p": "Night, THE KITCHEN lit by one lamp: the main character sits at the table holding a spoon, looking up at the ceiling and listening; beside THE TILED STOVE the HEATING PIPE runs up into the ceiling.",
+   "for": "جمله‌ی 5",
+   "char": "A"
+  },
+  {
+   "id": "s008",
+   "kind": "still",
+   "p": "Extreme close-up: the main character's ear pressed against the old iron HEATING PIPE in a dark kitchen, eyes wide, holding his breath.",
+   "for": "جمله‌ی 6",
+   "char": "A"
+  },
+  {
+   "id": "s009",
+   "kind": "still",
+   "p": "Late afternoon in early winter: the snowy rooftops and brick chimneys of the old city seen from the roof of THE BUILDING, soft pink-grey sky, calm, smoke rising straight up.",
+   "for": "جمله‌ی 7",
+   "char": ""
+  },
+  {
+   "id": "s010",
+   "kind": "still",
+   "p": "The main character warming his hands on a warm old cast-iron radiator under the kitchen window of THE KITCHEN, snow falling gently outside.",
+   "for": "جمله‌ی 9",
+   "char": "A"
+  },
+  {
+   "id": "s011",
+   "kind": "still",
+   "p": "Cross-section of THE BUILDING cut open like a dollhouse: five floors of old flats; on the fourth floor the main character in his kitchen next to THE TILED STOVE; on the top floor right above him a bright renovated flat with the FATHER, the MOTHER, the LITTLE GIRL and the HUSKY.",
+   "for": "جمله‌ی 10",
+   "char": "A"
+  },
+  {
+   "id": "s012",
+   "kind": "still",
+   "p": "The main character in THE KITCHEN glancing up at his ceiling with a small smile, the ceiling lamp swaying very slightly.",
+   "for": "جمله‌ی 11",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s013",
+   "kind": "still",
+   "p": "The top-floor flat, warm evening: close on the paws of the big HUSKY trotting across shiny new wooden floorboards.",
+   "for": "جمله‌ی 12",
+   "char": ""
+  },
+  {
+   "id": "s014",
+   "kind": "still",
+   "p": "The top-floor flat, warm evening: the LITTLE GIRL runs laughing across the living room chased by the HUSKY, the MOTHER smiling on the sofa, a TV glowing in the corner.",
+   "for": "جمله‌ی 13",
+   "char": ""
+  },
+  {
+   "id": "s015",
+   "kind": "still",
+   "p": "Night, a snowy street from above: warm lit windows in every building, a tram with glowing windows, an ordinary winter evening.",
+   "for": "جمله‌ی 14",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s016",
+   "kind": "still",
+   "p": "Close-up of a small old television on the counter in THE KITCHEN: the weather map on the screen tearing into static lines and going black; the main character's face reflected in the dark screen.",
+   "for": "جمله‌ی 15",
+   "char": "A"
+  },
+  {
+   "id": "s017",
+   "kind": "still",
+   "p": "View from space at night: the North Pole of the Earth with a huge swirling ring of icy blue-white air spinning high above the clouds, like a glowing whirlpool.",
+   "for": "جمله‌ی 16",
+   "char": ""
+  },
+  {
+   "id": "s018",
+   "kind": "still",
+   "p": "The giant icy ring cracks and breaks apart; long tongues of frozen blue-white air pour south across the curve of the Earth toward a tiny cluster of city lights.",
+   "for": "جمله‌ی 17",
+   "char": ""
+  },
+  {
+   "id": "s019",
+   "kind": "still",
+   "p": "THE THERMOMETER outside the kitchen window at dusk, frost ferns spreading fast across the window glass behind it, the red column sinking.",
+   "for": "جمله‌ی 18",
+   "char": ""
+  },
+  {
+   "id": "s020",
+   "kind": "still",
+   "p": "The street at night suddenly frozen: the air itself glitters with ice crystals, street lamps wrapped in halos, trees white with frost, nobody outside.",
+   "for": "جمله‌ی 22",
+   "char": ""
+  },
+  {
+   "id": "s021",
+   "kind": "still",
+   "p": "Close-up from inside: the main character's face almost touching the icy kitchen window, peering at THE THERMOMETER hanging on its nail outside.",
+   "for": "جمله‌ی 23",
+   "char": "A"
+  },
+  {
+   "id": "s022",
+   "kind": "still",
+   "p": "High angle from the fourth-floor window into the snowy parking lot at night: THE FATHER in only a thin coat runs out of THE BUILDING toward his snow-buried car, breath puffing.",
+   "for": "جمله‌ی 26",
+   "char": ""
+  },
+  {
+   "id": "s023",
+   "kind": "still",
+   "p": "THE FATHER fumbling his car keys with bare shaking hands beside a car buried in snow, frost on his beard, determined.",
+   "for": "جمله‌ی 27",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s024",
+   "kind": "still",
+   "p": "Inside THE KITCHEN at the window: the main character slaps his palm against the frosted glass, mouth wide open in a shout, warning someone below.",
+   "for": "جمله‌ی 28",
+   "char": "A"
+  },
+  {
+   "id": "s025",
+   "kind": "still",
+   "p": "A car completely frozen in the empty parking lot under the night sky, thick ice on the windows, icicles hanging from the bumper, dark and dead.",
+   "for": "جمله‌ی 30",
+   "char": ""
+  },
+  {
+   "id": "s026",
+   "kind": "still",
+   "p": "Close-up of THE FATHER's face as he runs in the cold, his breath freezing instantly into a white cloud of ice dust, frost on his eyebrows, gasping.",
+   "for": "جمله‌ی 31",
+   "char": ""
+  },
+  {
+   "id": "s027",
+   "kind": "still",
+   "p": "From the fourth-floor window high above: the tiny figure of THE FATHER reaches the snow-covered car in the empty parking lot.",
+   "for": "جمله‌ی 32",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s028",
+   "kind": "still",
+   "p": "Close-up: a bare hand gripping a frozen car door handle, frost creeping over the fingers.",
+   "for": "جمله‌ی 33",
+   "char": ""
+  },
+  {
+   "id": "s029",
+   "kind": "still",
+   "p": "High angle at night: the man slumped motionless against the frozen car in the snow, small and dark under a single streetlamp, snow drifting over him (no injury shown).",
+   "for": "جمله‌ی 34",
+   "char": ""
+  },
+  {
+   "id": "s030",
+   "kind": "still",
+   "p": "The top-floor flat by candlelight: the HUSKY barking at the front door, the LITTLE GIRL hugging its neck, the MOTHER at the window looking down into the dark.",
+   "for": "جمله‌ی 35",
+   "char": ""
+  },
+  {
+   "id": "s031",
+   "kind": "still",
+   "p": "Close-up of an old battery radio on the counter in THE KITCHEN, its dial glowing, thin sound-wave lines around the speaker, frost on the window behind.",
+   "for": "جمله‌ی 36",
+   "char": ""
+  },
+  {
+   "id": "s032",
+   "kind": "still",
+   "p": "Night city street in a blizzard: crowds of people in coats and blankets hurry toward a glowing metro station entrance.",
+   "for": "جمله‌ی 38",
+   "char": ""
+  },
+  {
+   "id": "s033",
+   "kind": "still",
+   "p": "THE STAIRWELL: doors on every landing flung open, neighbours in coats hurrying out with bags and blankets.",
+   "for": "جمله‌ی 39",
+   "char": ""
+  },
+  {
+   "id": "s034",
+   "kind": "still",
+   "p": "Looking down THE STAIRWELL's square shaft from the fourth floor: a spiral of railings, neighbours' hands and heads hurrying down far below.",
+   "for": "جمله‌ی 40",
+   "char": ""
+  },
+  {
+   "id": "s035",
+   "kind": "still",
+   "p": "The front door of THE BUILDING at night: the last neighbours step out into the blizzard toward the distant metro, long blue shadows.",
+   "for": "جمله‌ی 42",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s036",
+   "kind": "still",
+   "p": "The main character stands alone in his kitchen doorway, the empty dark stairwell behind him, quiet and determined.",
+   "for": "جمله‌ی 43",
+   "char": "A"
+  },
+  {
+   "id": "s037",
+   "kind": "still",
+   "p": "The main character turns toward the corner of THE KITCHEN, where THE TILED STOVE stands tall and white in the dim light.",
+   "for": "جمله‌ی 44",
+   "char": "A"
+  },
+  {
+   "id": "s038",
+   "kind": "still",
+   "p": "Hero shot, low angle: THE TILED STOVE in the corner of THE KITCHEN, its white tiles glowing softly, the HEATING PIPE beside it, the main character small next to it.",
+   "for": "جمله‌ی 45",
+   "char": "A"
+  },
+  {
+   "id": "s039",
+   "kind": "still",
+   "p": "Faded sepia memory picture: an old-fashioned apartment long ago, a family in old clothes gathered around a white tiled stove like this one.",
+   "for": "جمله‌ی 46",
+   "char": ""
+  },
+  {
+   "id": "s040",
+   "kind": "still",
+   "p": "Workers with sledgehammers smashing an old white tiled stove into rubble, tile shards flying, a shiny new radiator waiting on the wall.",
+   "for": "جمله‌ی 47",
+   "char": ""
+  },
+  {
+   "id": "s041",
+   "kind": "still",
+   "p": "Spring, the top-floor flat under renovation: dust everywhere, THE FATHER with a drill, a pile of broken white tiles where their old stove used to be, the LITTLE GIRL covering her ears, the HUSKY hiding under a table.",
+   "for": "جمله‌ی 48",
+   "char": ""
+  },
+  {
+   "id": "s042",
+   "kind": "still",
+   "p": "The main character in his kitchen looking up at his shaking ceiling, plaster dust trickling down, hands over his ears, annoyed.",
+   "for": "جمله‌ی 49",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s043",
+   "kind": "still",
+   "p": "Faded sepia memory picture: a little girl with two braids (his grandmother as a child) warming her hands beside the same white TILED STOVE in this kitchen, long ago.",
+   "for": "جمله‌ی 50",
+   "char": ""
+  },
+  {
+   "id": "s044",
+   "kind": "still",
+   "p": "THE LANDLORD, a bald man with a big moustache and a clipboard, knocks dismissively on THE TILED STOVE with his knuckles, smirking, while the main character frowns.",
+   "for": "جمله‌ی 51",
+   "char": "A"
+  },
+  {
+   "id": "s045",
+   "kind": "still",
+   "p": "Night, a whole snowy street of dark buildings, and only one window — the boy's fourth-floor kitchen in THE BUILDING — glowing warm orange.",
+   "for": "جمله‌ی 52",
+   "char": ""
+  },
+  {
+   "id": "s046",
+   "kind": "still",
+   "p": "Close-up of the stove's small black cast-iron fire door standing open, the firebox inside empty and cold, a little grey ash.",
+   "for": "جمله‌ی 53",
+   "char": ""
+  },
+  {
+   "id": "s047",
+   "kind": "still",
+   "p": "Through the glass balcony door of THE KITCHEN: on THE BALCONY outside, 12 burlap sacks of birch logs stacked against the wall, covered in frost, a howling blue night.",
+   "for": "جمله‌ی 54",
+   "char": ""
+  },
+  {
+   "id": "s048",
+   "kind": "still",
+   "p": "Close-up of the main character's heavy boot at the threshold of the balcony door, frost creeping in under the door, the snowy balcony beyond.",
+   "for": "جمله‌ی 56",
+   "char": "A"
+  },
+  {
+   "id": "s049",
+   "kind": "still",
+   "p": "The main character at the balcony door, gloved hand on the handle, eyes closed, gathering courage.",
+   "for": "جمله‌ی 57",
+   "char": "A"
+  },
+  {
+   "id": "s050",
+   "kind": "still",
+   "p": "Close-up of a lit match between the main character's gloved fingers, a small warm flame glowing in the dark freezing kitchen.",
+   "for": "جمله‌ی 60",
+   "char": "A"
+  },
+  {
+   "id": "s051",
+   "kind": "still",
+   "p": "The main character in the dark kitchen unwinding his long grey knitted scarf from his neck, looking at it.",
+   "for": "جمله‌ی 62",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s052",
+   "kind": "still",
+   "p": "The main character wrapping his long grey knitted scarf around his face, layer after layer, only his eyes showing under the beanie.",
+   "for": "جمله‌ی 63",
+   "char": "A"
+  },
+  {
+   "id": "s053",
+   "kind": "still",
+   "p": "Extreme close-up of the main character's eyes above the scarf, calm, breath vapour seeping through the wool, frost on his eyebrows.",
+   "for": "جمله‌ی 67",
+   "char": "A"
+  },
+  {
+   "id": "s054",
+   "kind": "still",
+   "p": "Metal things frozen on THE BALCONY: an axe, a snow shovel and the iron railing, all furred with thick white frost.",
+   "for": "جمله‌ی 69",
+   "char": ""
+  },
+  {
+   "id": "s055",
+   "kind": "still",
+   "p": "An axe striking a frozen log: the steel axe head shatters like glass into sharp pieces, ice chips flying.",
+   "for": "جمله‌ی 71",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s056",
+   "kind": "still",
+   "p": "Close-up: a bare wet fingertip frozen stuck to a frosted iron railing, ice crystals spreading from it.",
+   "for": "جمله‌ی 72",
+   "char": ""
+  },
+  {
+   "id": "s057",
+   "kind": "still",
+   "p": "The main character pulling thick oversized mittens over his gloves, a strip of cloth wrapped around the iron balcony door handle.",
+   "for": "جمله‌ی 73",
+   "char": "A"
+  },
+  {
+   "id": "s058",
+   "kind": "still",
+   "p": "The main character steps out onto THE BALCONY into the howling frozen night, a burlap sack of birch logs in each hand, scarf over his face, frost swirling around him.",
+   "for": "جمله‌ی 76",
+   "char": "A"
+  },
+  {
+   "id": "s059",
+   "kind": "still",
+   "p": "Inside THE KITCHEN: the main character shoves the balcony door shut with his back, two sacks at his feet, a puff of frost blowing in.",
+   "for": "جمله‌ی 77",
+   "char": "A"
+  },
+  {
+   "id": "s060",
+   "kind": "still",
+   "p": "The main character leaning against the closed door, catching his breath through the scarf, eyes closed.",
+   "for": "جمله‌ی 78",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s061",
+   "kind": "still",
+   "p": "The narrow hallway of the flat piled high with 12 sacks of split birch logs, the main character standing proudly beside them.",
+   "for": "جمله‌ی 79",
+   "char": "A"
+  },
+  {
+   "id": "s062",
+   "kind": "still",
+   "p": "Close-up of an old cast-iron radiator gone cold: frost forming along its top, the main character's hand pulling back from it.",
+   "for": "جمله‌ی 81",
+   "char": "A"
+  },
+  {
+   "id": "s063",
+   "kind": "still",
+   "p": "Night street: a huge cloud of white steam bursting out of the road from a broken underground heating main, street lamps glowing through it.",
+   "for": "جمله‌ی 82",
+   "char": ""
+  },
+  {
+   "id": "s064",
+   "kind": "still",
+   "p": "The steam cloud freezing in mid-air into glittering ice dust that falls like diamond powder onto the street under the lamps.",
+   "for": "جمله‌ی 83",
+   "char": ""
+  },
+  {
+   "id": "s065",
+   "kind": "still",
+   "p": "The main character kneeling at the open black fire door of THE TILED STOVE, lighting birch logs, the first orange flames lighting his face.",
+   "for": "جمله‌ی 84",
+   "char": "A"
+  },
+  {
+   "id": "s066",
+   "kind": "still",
+   "p": "THE KITCHEN at night in warm firelight: the main character jumps and spins toward the wall as a crack splits the wallpaper with a burst of plaster dust.",
+   "for": "جمله‌ی 85",
+   "char": "A"
+  },
+  {
+   "id": "s067",
+   "kind": "still",
+   "p": "Cutaway of the wall of THE BUILDING: the water pipe running up through all five floors, frozen solid inside, ice visible through the cut.",
+   "for": "جمله‌ی 86",
+   "char": ""
+  },
+  {
+   "id": "s068",
+   "kind": "still",
+   "p": "THE STAIRWELL: water gushing down the stairs from a burst pipe and freezing as it flows, icicles forming on the railings.",
+   "for": "جمله‌ی 88",
+   "char": ""
+  },
+  {
+   "id": "s069",
+   "kind": "still",
+   "p": "THE STAIRWELL between the fourth floor and the top floor turned into a frozen waterfall of thick blue-white ice, the steps buried, icicles hanging from the railing; the main character looks up at it with a flashlight.",
+   "for": "جمله‌ی 89",
+   "char": "A"
+  },
+  {
+   "id": "s070",
+   "kind": "still",
+   "p": "Dark quiet kitchen lit only by the stove's glow: the main character sitting by the fire suddenly turns his head toward the HEATING PIPE.",
+   "for": "جمله‌ی 91",
+   "char": "A"
+  },
+  {
+   "id": "s071",
+   "kind": "still",
+   "p": "Extreme close-up of the old iron HEATING PIPE, a little frost dust shaken off it as it is struck from somewhere above.",
+   "for": "جمله‌ی 92",
+   "char": ""
+  },
+  {
+   "id": "s072",
+   "kind": "still",
+   "p": "The main character looking up at the spot where the pipe disappears into the ceiling, hope in his eyes.",
+   "for": "جمله‌ی 94",
+   "char": "A"
+  },
+  {
+   "id": "s073",
+   "kind": "still",
+   "p": "Close-up: the main character's gloved hand tapping a spoon against the HEATING PIPE.",
+   "for": "جمله‌ی 95",
+   "char": "A"
+  },
+  {
+   "id": "s074",
+   "kind": "still",
+   "p": "Night: the frozen city skyline across a frozen river, power-line pylons along the bank, a clear black-blue sky full of stars, everything white with frost.",
+   "for": "جمله‌ی 96",
+   "char": ""
+  },
+  {
+   "id": "s075",
+   "kind": "still",
+   "p": "Across the frozen river: thick power cables snapping between pylons with a blinding blue flash, sparks raining onto the ice.",
+   "for": "جمله‌ی 97",
+   "char": ""
+  },
+  {
+   "id": "s076",
+   "kind": "still",
+   "p": "The city at night going dark district by district: transformers exploding in bright blue flashes one after another, lights blinking out in waves.",
+   "for": "جمله‌ی 100",
+   "char": ""
+  },
+  {
+   "id": "s077",
+   "kind": "still",
+   "p": "The main character in THE KITCHEN spinning around in shock toward the dark bedroom doorway.",
+   "for": "جمله‌ی 101",
+   "char": "A"
+  },
+  {
+   "id": "s078",
+   "kind": "still",
+   "p": "The bedroom window cracked straight down the middle in a jagged line, frost flowers on the outer pane, moonlight.",
+   "for": "جمله‌ی 102",
+   "char": ""
+  },
+  {
+   "id": "s079",
+   "kind": "still",
+   "p": "The main character at the kitchen sink holding an empty kettle under a dry tap, frowning.",
+   "for": "جمله‌ی 105",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s080",
+   "kind": "still",
+   "p": "On another balcony of the street, an inexperienced neighbour shovels fluffy snow into a bucket in the freezing night, breath clouds everywhere.",
+   "for": "جمله‌ی 106",
+   "char": ""
+  },
+  {
+   "id": "s081",
+   "kind": "still",
+   "p": "A pot of snow melting on top of THE TILED STOVE with only a little water at the bottom, beside it the pile of birch logs shrinking.",
+   "for": "جمله‌ی 110",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s082",
+   "kind": "still",
+   "p": "The main character standing in his dark bathroom doorway with a flashlight, looking at the old water-heater tank on the wall, an idea lighting up his face.",
+   "for": "جمله‌ی 111",
+   "char": "A"
+  },
+  {
+   "id": "s083",
+   "kind": "still",
+   "p": "The main character opening the drain valve of a cast-iron radiator, clean water pouring into a metal bucket, more buckets lined up under the taps.",
+   "for": "جمله‌ی 115",
+   "char": "A"
+  },
+  {
+   "id": "s084",
+   "kind": "still",
+   "p": "A row of buckets, pots and bottles full of clean water lined up along the kitchen wall, gleaming in the firelight.",
+   "for": "جمله‌ی 116",
+   "char": ""
+  },
+  {
+   "id": "s085",
+   "kind": "still",
+   "p": "Exterior at night: THE BUILDING in brutal cold, frost crawling up the facade, icicles hanging from every window ledge.",
+   "for": "جمله‌ی 118",
+   "char": ""
+  },
+  {
+   "id": "s086",
+   "kind": "still",
+   "p": "Corner of the dark bedroom: thick white hoarfrost growing on the walls like white fur, the bed covered in frost.",
+   "for": "جمله‌ی 120",
+   "char": ""
+  },
+  {
+   "id": "s087",
+   "kind": "still",
+   "p": "The main character throwing more logs into the stove, the fire roaring, but his breath is still visible in the air.",
+   "for": "جمله‌ی 121",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s088",
+   "kind": "still",
+   "p": "The main character standing in the middle of the kitchen looking around at the doors and the hallway, thinking hard.",
+   "for": "جمله‌ی 123",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s089",
+   "kind": "still",
+   "p": "The main character nailing a heavy blanket and a rolled rug across the kitchen doorway, sealing off the dark hallway and bedroom.",
+   "for": "جمله‌ی 125",
+   "char": "A"
+  },
+  {
+   "id": "s090",
+   "kind": "still",
+   "p": "The main character dragging a mattress and pressing it against the kitchen window.",
+   "for": "جمله‌ی 126",
+   "char": "A"
+  },
+  {
+   "id": "s091",
+   "kind": "still",
+   "p": "The main character pushing a tall bookcase in front of the mattress against the window.",
+   "for": "جمله‌ی 127",
+   "char": "A"
+  },
+  {
+   "id": "s092",
+   "kind": "still",
+   "p": "Every book he owns stacked in tall piles against the bookcase and window like a wall of books, the main character placing the last one.",
+   "for": "جمله‌ی 128",
+   "char": "A"
+  },
+  {
+   "id": "s093",
+   "kind": "still",
+   "p": "Faded sepia memory picture: a besieged city in winter long ago, a family in coats huddled around a small iron stove in one small room, its pipe going out of the window.",
+   "for": "جمله‌ی 132",
+   "char": ""
+  },
+  {
+   "id": "s094",
+   "kind": "still",
+   "p": "Cutaway top view of the flat: only the kitchen glowing warm orange around THE TILED STOVE, all the other rooms dark blue and frozen around it like a shell.",
+   "for": "جمله‌ی 134",
+   "char": ""
+  },
+  {
+   "id": "s095",
+   "kind": "still",
+   "p": "The main character resting his gloved hand on the warm white tiles of THE TILED STOVE, eyes closed, grateful.",
+   "for": "جمله‌ی 135",
+   "char": "A"
+  },
+  {
+   "id": "s096",
+   "kind": "still",
+   "p": "THE KITCHEN at dawn, the fire out, but THE TILED STOVE still giving off a soft warm glow; the main character asleep against it wrapped in a blanket.",
+   "for": "جمله‌ی 138",
+   "char": "A"
+  },
+  {
+   "id": "s097",
+   "kind": "still",
+   "p": "An open kitchen cabinet lit by firelight: two bags of rice, some pasta, eleven tin cans and a jar of peanut butter.",
+   "for": "جمله‌ی 139",
+   "char": ""
+  },
+  {
+   "id": "s098",
+   "kind": "still",
+   "p": "Across the street at night: THE TOWER BLOCK stands dark and frozen in the bitter cold.",
+   "for": "جمله‌ی 142",
+   "char": "",
+   "opt": true
+  },
+  {
+   "id": "s099",
+   "kind": "still",
+   "p": "The main character peeking through a small gap between the mattress and the window frame, counting with his gloved finger.",
+   "for": "جمله‌ی 143",
+   "char": "A"
+  },
+  {
+   "id": "s100",
+   "kind": "still",
+   "p": "THE TOWER BLOCK at night: most windows dark, but scattered windows glow with candlelight and a few thin trails of smoke rise from stovepipes poking out of windows.",
+   "for": "جمله‌ی 144",
+   "char": ""
+  },
+  {
+   "id": "s101",
+   "kind": "still",
+   "p": "Night in THE KITCHEN by the stove's glow: the main character sits next to the HEATING PIPE wrapped in a blanket, spoon in hand, waiting; a clock on the wall.",
+   "for": "جمله‌ی 145",
+   "char": "A"
+  },
+  {
+   "id": "s102",
+   "kind": "still",
+   "p": "Close-up of the frosted HEATING PIPE trembling slightly, thin flakes of frost drifting down from it.",
+   "for": "جمله‌ی 146",
+   "char": ""
+  },
+  {
+   "id": "s103",
+   "kind": "still",
+   "p": "The main character pressing his ear to the pipe, listening carefully, worried.",
+   "for": "جمله‌ی 147",
+   "char": "A"
+  },
+  {
+   "id": "s104",
+   "kind": "still",
+   "p": "The main character gently tapping the HEATING PIPE with the spoon.",
+   "for": "جمله‌ی 148",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s105",
+   "kind": "still",
+   "p": "Low angle: the old cracked kitchen ceiling, a little dust falling with each footstep from above; the main character lies under his blanket looking up.",
+   "for": "جمله‌ی 149",
+   "char": "A"
+  },
+  {
+   "id": "s106",
+   "kind": "still",
+   "p": "Cross-section of two floors of THE BUILDING: below, the main character lying in his warm glowing kitchen; above, in the cold dark top-floor flat, THE MOTHER pacing back and forth wrapped in blankets.",
+   "for": "جمله‌ی 150",
+   "char": "A"
+  },
+  {
+   "id": "s107",
+   "kind": "still",
+   "p": "Close-up of the small square ventilation grille high on the kitchen wall, frost around its edges.",
+   "for": "جمله‌ی 153",
+   "char": ""
+  },
+  {
+   "id": "s108",
+   "kind": "still",
+   "p": "Cutaway of the shared ventilation duct between the two kitchens: on the top floor, in the dark, the LITTLE GIRL sits on the floor hugging the big HUSKY under a pile of blankets.",
+   "for": "جمله‌ی 154",
+   "char": ""
+  },
+  {
+   "id": "s109",
+   "kind": "still",
+   "p": "Close-up: the LITTLE GIRL's face pressed into the HUSKY's thick fur, eyes half closed, whispering, frost on her eyelashes.",
+   "for": "جمله‌ی 155",
+   "char": ""
+  },
+  {
+   "id": "s110",
+   "kind": "still",
+   "p": "The main character standing on a chair, his scarf pulled down, shouting up into the ventilation grille.",
+   "for": "جمله‌ی 156",
+   "char": "A"
+  },
+  {
+   "id": "s111",
+   "kind": "still",
+   "p": "The LITTLE GIRL startled, covering her mouth with both hands, the HUSKY's ears pricked up.",
+   "for": "جمله‌ی 158",
+   "char": ""
+  },
+  {
+   "id": "s112",
+   "kind": "still",
+   "p": "The dark top-floor kitchen: a spoon hanging on a string next to the HEATING PIPE, a small mittened hand tapping the pipe with it.",
+   "for": "جمله‌ی 159",
+   "char": ""
+  },
+  {
+   "id": "s113",
+   "kind": "still",
+   "p": "The main character on the chair, smiling sadly, nodding to himself.",
+   "for": "جمله‌ی 160",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s114",
+   "kind": "still",
+   "p": "The dark top-floor flat by candlelight: THE MOTHER coughing into her hand, wrapped in a blanket.",
+   "for": "جمله‌ی 161",
+   "char": ""
+  },
+  {
+   "id": "s115",
+   "kind": "still",
+   "p": "The main character lying on blankets by the stove, eyes half closed, looking up at the ceiling and listening to the footsteps.",
+   "for": "جمله‌ی 162",
+   "char": "A",
+   "opt": true
+  },
+  {
+   "id": "s116",
+   "kind": "still",
+   "p": "3 a.m., the dark kitchen full of grey haze near the ceiling: the main character jerks awake on the floor clutching his throat, eyes wide.",
+   "for": "جمله‌ی 163",
+   "char": "A"
+  },
+  {
+   "id": "s117",
+   "kind": "still",
+   "p": "Close-up through the stove's fire door: weak blue flickering flames over dull coals.",
+   "for": "جمله‌ی 164",
+   "char": ""
+  },
+  {
+   "id": "s118",
+   "kind": "still",
+   "p": "Grey smoke curling out around the edges of the black iron fire door of THE TILED STOVE, gathering under the ceiling.",
+   "for": "جمله‌ی 165",
+   "char": ""
+  },
+  {
+   "id": "s119",
+   "kind": "still",
+   "p": "Close-up: the main character holding his head in pain, dizzy, the room tilting around him.",
+   "for": "جمله‌ی 166",
+   "char": "A"
+  },
+  {
+   "id": "s120",
+   "kind": "still",
+   "p": "The main character's eyelids drooping heavily as he slides down against the cabinets, the blue flame reflected in his eyes.",
+   "for": "جمله‌ی 171",
+   "char": "A"
+  },
+  {
+   "id": "s121",
+   "kind": "still",
+   "p": "Darkness closing in like a vignette around the main character's sleepy face, only a faint blue glow.",
+   "for": "جمله‌ی 172",
+   "char": "A"
+  },
+  {
+   "id": "s122",
+   "kind": "still",
+   "p": "Wide: the dark smoky kitchen, the main character slumped against the cabinets, the weak blue stove flame the only light, a wall clock at three o'clock, heavy silence.",
+   "for": "جمله‌ی 173",
+   "char": "A"
+  }
+ ]
+}
