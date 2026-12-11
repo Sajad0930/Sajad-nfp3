@@ -8,7 +8,8 @@ import { World } from "../styles/painted-story/lib/camera";
 import { Drip, Glow, Steam } from "../styles/painted-story/lib/atmos";
 import { makeClock, type VoJson } from "../styles/painted-story/lib/clock";
 import { StoryFilm, type Shot, type StoryProps, type StorySpec } from "../styles/painted-story/lib/film";
-import { NIGHT_DOC, type Theme } from "../styles/painted-story/lib/theme";
+import { NIGHT_DOC, useTheme, type Theme } from "../styles/painted-story/lib/theme";
+import { F } from "../styles/painted-story/lib/fonts";
 import { clamp, hash, mix, noise1, ramp } from "../styles/painted-story/lib/time";
 import VO from "./vo.json";
 
@@ -65,6 +66,48 @@ const talk = (t: number, sp: string) => {
   const s = speaking(t, sp);
   const flap = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 4.2 + 1.3 * noise1(t * 3, 2));
   return s * clamp((flap - 0.25) * 2.2); // 0 = closed, 1 = open
+};
+
+
+// plates still to come from the user: draw a stand-in until they land in public/v05/img
+const MISSING = new Set(["s17", "s22", "s22b", "s23", "s31b", "s44", "s45"]);
+const HAVE = (id: string) => !MISSING.has(id);
+const S = (id: string) => P(id);
+
+/** a double heartbeat (lub-dub) every 1.1 s, 0..1 */
+const beat = (dt: number) => {
+  if (dt < 0) return 0;
+  const p = dt % 1.1;
+  return Math.max(Math.exp(-p * 9), 0.7 * Math.exp(-Math.max(0, p - 0.22) * 9) * (p > 0.22 ? 1 : 0));
+};
+
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const fa = (n: number) => String(n).replace(/\d/g, (d) => FA_DIGITS[+d]);
+
+/** «شبِ ۱۷» — the forty nights counting up (screen px) */
+const Counter: React.FC<{ t: number; t0: number; n: number; out?: number }> = ({ t, t0, n, out = 0 }) => {
+  const th = useTheme();
+  const a = ramp(t, t0 + 0.15, t0 + 0.5) * (1 - out);
+  if (a <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", direction: "rtl", opacity: a }}>
+      <span style={{ fontFamily: F.head, fontSize: 150, color: "#f4ead8", textShadow: th.sd }}>
+        شبِ <span style={{ color: n >= 40 ? V05_THEME.accent : "#f4ead8" }}>{fa(n)}</span>
+      </span>
+    </div>
+  );
+};
+
+/** the closing title over the courtyard */
+const EndTitle: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
+  const th = useTheme();
+  const u = ramp(t, t0, t0 + 1.2);
+  if (u <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 700, textAlign: "center", direction: "rtl", opacity: u, filter: `blur(${(1 - u) * 6}px)` }}>
+      <div style={{ fontFamily: F.head, fontSize: 190, color: "#f6e7cf", textShadow: `${th.sd}, 0 0 40px rgba(255,120,60,0.45)` }}>آبِ جوش</div>
+    </div>
+  );
 };
 
 // ── the shots ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -244,11 +287,410 @@ export const SHOTS: Shot[] = [
       );
     },
   },
-  // (sample ends here — s16 and later come with the next batch of plates)
+  // 16 · then… everything went quiet (dip; the empty courtyard, last wisps over the wet patch)
   {
     at: L(16),
     cut: "dip",
-    draw: (t, t0) => <World src={P("s02")} t={t} keys={[[t0, 1.1, 0.5, 0.2], [t0 + 6, 1.14, 0.5, 0.22]]} dim={0.55} />,
+    draw: (t, t0) => (
+      <>
+        <World src={S("s16")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [L(17), 1.12, 0.49, 0.58]]} hand={0.5}>
+          <Glow x={262} y={550} r={120} a={fireA(t, 12, 0.3, 0.5)} color={LAMP} />
+          <Glow x={375} y={540} r={90} a={fireA(t, 13, 0.2, 0.35)} color={LAMP} />
+          <Glow x={831} y={88} r={110} a={0.3 + 0.06 * Math.sin(t * 1.3)} color="#cfe6ff" />
+        </World>
+        <Steam t={t} a={0.22 * (1 - ramp(t, t0, L(17)))} seed={12} y0={0.45} y1={0.7} />
+      </>
+    ),
+  },
+  // 17 · «must have been a cat» (stand-in: up the courtyard wall to the night sky)
+  {
+    at: L(17),
+    draw: (t, t0) =>
+      HAVE("s17") ? (
+        <World src={S("s17")} t={t} keys={[[t0, 1.02, 0.5, 0.5], [L(18), 1.12, 0.6, 0.35]]} />
+      ) : (
+        <World src={S("s16")} t={t} keys={[[t0, 1.2, 0.62, 0.3], [L(18), 1.3, 0.78, 0.2]]}>
+          <Glow x={831} y={88} r={110} a={0.3 + 0.06 * Math.sin(t * 1.3)} color="#cfe6ff" />
+        </World>
+      ),
+  },
+  // 18 · midnight, a baby's cry fills the house: from the two sleepers into Shirin's open eyes
+  {
+    at: L(18),
+    cut: "dip",
+    draw: (t, t0) => (
+      <World src={S("s18")} t={t} keys={[[t0, 1.0, 0.5, 0.45], [Wd(18, "گریه‌ی"), 1.06, 0.45, 0.5], [L(19), 1.24, 0.38, 0.53]]} kicks={[Wd(18, "گریه‌ی")]} kick={3}>
+        <Glow x={494} y={250} r={110} a={fireA(t, 14, 0.18, 0.32)} color={LAMP} />
+      </World>
+    ),
+  },
+  // 19 · but there was no baby in that house: the empty hammock-cradle, the room leaning a hair
+  {
+    at: L(19),
+    draw: (t, t0) => (
+      <World src={S("s19")} t={t} keys={[[t0, 1.06, 0.6, 0.5], [L(20), 1.16, 0.6, 0.55]]} tilt={0.5 * Math.sin((t - t0) * 1.5)}>
+        <Glow x={119} y={550} r={130} a={fireA(t, 15, 0.3, 0.5)} color={LAMP} />
+      </World>
+    ),
+  },
+  // 20 · the sound came from under the earth: the kilim bulges, thumps, dust in the moon beam
+  {
+    at: L(20),
+    cut: "soft",
+    draw: (t, t0) => (
+      <World src={S("s20")} t={t} keys={[[t0, 1.0, 0.5, 0.55], [Wd(20, "زمین"), 1.08, 0.54, 0.5], [L(21), 1.16, 0.56, 0.48]]} kicks={[Wd(20, "زیرِ"), Wd(20, "زمین"), Wd(20, "میومد")]} kick={5}>
+        <Glow x={137} y={300} r={110} a={fireA(t, 16, 0.25, 0.45)} color={LAMP} />
+        <Glow x={690} y={930} r={260} sx={1.5} a={0.08 + 0.08 * Math.abs(noise1(t * 3, 5))} color={GHOST} />
+        <Motes t={t} a={0.45} seed={20} color="#cfe0ff" />
+      </World>
+    ),
+  },
+  // 21 · Bibi, pale, sits bolt upright (jolt on «پرید»)
+  {
+    at: L(21),
+    draw: (t, t0) => (
+      <World src={S("s21")} t={t} keys={[[t0, 1.0, 0.55, 0.42], [Wd(21, "پرید"), 1.08, 0.62, 0.3], [L(22), 1.12, 0.65, 0.27]]} kicks={[Wd(21, "پرید")]} kick={10}>
+        <Glow x={225} y={410} r={130} a={fireA(t, 17, 0.3, 0.55)} color={LAMP} />
+      </World>
+    ),
+  },
+  // 22 · Bibi: «what have you done, girl?!» (her mouth moves: s22 open ↔ s22b shut)
+  {
+    at: L(22),
+    draw: (t, t0) => {
+      if (!HAVE("s22")) {
+        return <World src={S("s21")} t={t} keys={[[t0, 1.3, 0.68, 0.23], [L(23), 1.42, 0.68, 0.23]]} kicks={[Wd(22, "دختر")]} kick={14} />;
+      }
+      const o = HAVE("s22b") ? talk(t, "B") : 1;
+      return (
+        <World src={S(HAVE("s22b") ? "s22b" : "s22")} t={t} keys={[[t0, 1.04, 0.5, 0.42], [L(23), 1.14, 0.5, 0.4]]} kicks={[Wd(22, "دختر")]} kick={14}>
+          <Img src={S("s22")} style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 1920, opacity: o }} />
+        </World>
+      );
+    },
+  },
+  // 23 · morning: tiny footprints in the damp earth, up to the room's door (stand-in: the steaming prints, wide)
+  {
+    at: L(23),
+    cut: "dip",
+    draw: (t, t0) =>
+      HAVE("s23") ? (
+        <World src={S("s23")} t={t} keys={[[t0, 1.0, 0.5, 0.6], [L(24), 1.1, 0.5, 0.4]]} />
+      ) : (
+        <>
+          <World src={S("s24")} t={t} keys={[[t0, 1.02, 0.72, 0.25], [L(24), 1.1, 0.52, 0.42]]} />
+          <Steam t={t} a={0.25} seed={23} y0={0.1} y1={0.5} />
+        </>
+      ),
+  },
+  // 24 · … still steaming: down the trail, the steam thickens
+  {
+    at: L(24),
+    draw: (t, t0) => (
+      <>
+        <World src={S("s24")} t={t} keys={[[t0, 1.18, 0.5, 0.45], [L(25), 1.32, 0.32, 0.58]]} />
+        <Steam t={t} a={0.35 + 0.25 * ramp(t, Wd(24, "بخار"), Wd(24, "بخار") + 0.8)} seed={24} y0={0.2} y1={0.7} />
+      </>
+    ),
+  },
+  // 25 · on Shirin's wrist a burn… shaped like a tiny hand (push in, the mark throbs with the heartbeat)
+  {
+    at: L(25),
+    cut: "soft",
+    draw: (t, t0) => {
+      const burn = Wd(25, "سوختگی");
+      return (
+        <World src={S("s25")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [burn, 1.1, 0.57, 0.42], [Wd(25, "دستِ"), 1.26, 0.57, 0.4], [L(26), 1.36, 0.57, 0.39]]} kicks={[burn]} kick={5}>
+          <Glow x={731} y={750} r={170} a={ramp(t, burn - 0.2, burn + 0.3) * (0.12 + 0.3 * beat(t - burn))} color={EMBER} />
+        </World>
+      );
+    },
+  },
+  // 26 · the third night Shirin opened her eyes… (her eyes, close)
+  {
+    at: L(26),
+    cut: "dip",
+    draw: (t, t0) => (
+      <World src={S("s18")} t={t} keys={[[t0, 1.45, 0.38, 0.52], [Wd(26, "و"), 1.6, 0.37, 0.52]]} hand={0.5}>
+        <Glow x={494} y={250} r={110} a={fireA(t, 14, 0.18, 0.32)} color={LAMP} />
+      </World>
+    ),
+  },
+  // 26b · … and she was not in her bed (the empty mattress, the lamp flame bends)
+  {
+    at: Wd(26, "و") - 0.05,
+    draw: (t, t0) => (
+      <World src={S("s26")} t={t} keys={[[t0, 1.04, 0.5, 0.55], [L(27), 1.16, 0.45, 0.6]]} dim={0.25 * ramp(t, E(26), L(27))}>
+        <Glow x={225} y={190} r={120} a={fireA(t, 26, 0.15, 0.55)} color={LAMP} />
+      </World>
+    ),
+  },
+  // 27 · under the earth, in a ring of blue fire (hard cut, pull out on the boom)
+  {
+    at: L(27),
+    draw: (t, t0) => {
+      const boom = Wd(27, "زمین");
+      return (
+        <World src={S("s27")} t={t} keys={[[t0, 1.3, 0.53, 0.5], [boom + 0.15, 1.0, 0.5, 0.55], [L(28), 1.06, 0.52, 0.52]]} kicks={[boom]} kick={14}>
+          <Glow x={640} y={1080} r={560} sx={1.3} a={0.16 + 0.1 * Math.abs(noise1(t * 4, 27))} color={GHOST} />
+          <Motes t={t} a={0.7} seed={27} />
+        </World>
+      );
+    },
+  },
+  // 28 · a crowd sat around her… their feet turned backwards (tilt down to the feet)
+  {
+    at: L(28),
+    draw: (t, t0) => (
+      <World src={S("s28")} t={t} keys={[[t0, 1.02, 0.5, 0.3], [Wd(28, "پاهاشون"), 1.06, 0.5, 0.58], [L(29), 1.18, 0.5, 0.64]]} kicks={[Wd(28, "برعکس")]} kick={6}>
+        <Glow x={625} y={880} r={200} a={0.25 + 0.15 * Math.abs(noise1(t * 5, 28))} color={GHOST} />
+        <Motes t={t} a={0.55} seed={28} />
+      </World>
+    ),
+  },
+  // 29 · among them a woman in a wet white dress: tilt up from the pool to her face, water dripping
+  {
+    at: L(29),
+    draw: (t, t0) => (
+      <World src={S("s29")} t={t} keys={[[t0, 1.0, 0.5, 0.75], [L(30), 1.1, 0.5, 0.25]]}>
+        <Glow x={640} y={1290} r={540} sx={1.2} a={0.14 + 0.08 * Math.abs(noise1(t * 4, 29))} color={GHOST} />
+        <Drip t={t} t0={t0 + 0.3} x={560} y={900} len={300} dur={1.7} />
+        <Drip t={t} t0={t0 + 1.3} x={760} y={1000} len={260} dur={1.5} />
+        <Drip t={t} t0={t0 + 2.2} x={600} y={700} len={300} dur={1.7} />
+        <Motes t={t} a={0.5} seed={29} />
+      </World>
+    ),
+  },
+  // 30 · in her arms a swaddle that moaned: the scorch marks glow on «ناله»
+  {
+    at: L(30),
+    draw: (t, t0) => {
+      const moan = Wd(30, "ناله");
+      const g = 0.18 + 0.35 * ramp(t, moan - 0.2, moan + 0.3) + 0.1 * noise1(t * 6, 30);
+      return (
+        <>
+          <World src={S("s30")} t={t} keys={[[t0, 1.0, 0.5, 0.45], [L(31), 1.16, 0.5, 0.42]]} kicks={[moan]} kick={4}>
+            <Glow x={540} y={750} r={110} a={g} color={EMBER} />
+            <Glow x={700} y={650} r={110} a={g * 0.9} color={EMBER} />
+            <Glow x={870} y={525} r={100} a={g * 0.8} color={EMBER} />
+            <Drip t={t} t0={t0 + 0.6} x={1060} y={980} len={300} dur={1.6} />
+          </World>
+          <Steam t={t} a={0.3} seed={30} y0={0.0} y1={0.35} />
+        </>
+      );
+    },
+  },
+  // 31 · the jinn mother speaks (s31 open ↔ s31b shut)
+  {
+    at: L(31),
+    cut: "soft",
+    draw: (t, t0) => {
+      const o = HAVE("s31b") ? talk(t, "J") : 1;
+      return (
+        <World src={S(HAVE("s31b") ? "s31b" : "s31")} t={t} keys={[[t0, 1.0, 0.5, 0.42], [L(32), 1.1, 0.5, 0.42]]} hand={0.6}>
+          <Img src={S("s31")} style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 1920, opacity: o }} />
+          <Drip t={t} t0={t0 + 0.5} x={540} y={1060} len={280} dur={1.8} />
+          <Drip t={t} t0={t0 + 1.8} x={810} y={1080} len={240} dur={1.6} />
+          <Glow x={640} y={1500} r={500} sx={1.3} a={0.18 + 0.08 * Math.sin(t * 2.3)} color={GHOST} />
+        </World>
+      );
+    },
+  },
+  // 32 · «you burned my child» (fury, jolt on «سوزوندی»)
+  {
+    at: L(32),
+    draw: (t, t0) => (
+      <World src={S("s32")} t={t} keys={[[t0, 1.06, 0.5, 0.45], [L(33), 1.2, 0.5, 0.45]]} kicks={[Wd(32, "سوزوندی")]} kick={11}>
+        <Glow x={450} y={690} r={70} a={0.25 + 0.2 * Math.abs(noise1(t * 7, 32))} color={GHOST} />
+        <Glow x={790} y={690} r={70} a={0.25 + 0.2 * Math.abs(noise1(t * 7, 33))} color={GHOST} />
+      </World>
+    ),
+  },
+  // 33 · «now I'll take yours» (only her eyes; they flare on «می‌برم»)
+  {
+    at: L(33),
+    cut: "whip",
+    draw: (t, t0) => {
+      const take = Wd(33, "می‌برم");
+      const g = 0.2 + 0.5 * ramp(t, take - 0.15, take + 0.2) * (1 - 0.5 * ramp(t, take + 0.6, L(34)));
+      return (
+        <World src={S("s33")} t={t} keys={[[t0, 1.0, 0.5, 0.42], [take, 1.12, 0.5, 0.4], [L(34), 1.2, 0.5, 0.4]]} kicks={[take]} kick={12}>
+          <Glow x={450} y={705} r={110} a={g} color={GHOST} />
+          <Glow x={1062} y={705} r={110} a={g} color={GHOST} />
+        </World>
+      );
+    },
+  },
+  // 34 · Shirin: «but I have no child» (tears, blue fire flickers on her face)
+  {
+    at: L(34),
+    draw: (t, t0) => (
+      <World src={S("s34")} t={t} keys={[[t0, 1.0, 0.5, 0.4], [L(35), 1.12, 0.48, 0.38]]}>
+        <Glow x={1180} y={700} r={330} a={0.15 + 0.15 * Math.abs(noise1(t * 5, 34))} color={GHOST} />
+      </World>
+    ),
+  },
+  // 35 · the woman laughed and laid her cold finger on Shirin's belly (cold light blooms at the touch)
+  {
+    at: L(35),
+    draw: (t, t0) => {
+      const touch = Wd(35, "شکمِ");
+      return (
+        <World src={S("s35")} t={t} keys={[[t0, 1.0, 0.62, 0.45], [Wd(35, "گذاشت"), 1.08, 0.5, 0.58], [L(36), 1.24, 0.44, 0.58]]} kicks={[touch]} kick={4}>
+          <Glow x={537} y={1112} r={200} a={0.4 * ramp(t, touch - 0.3, touch + 0.4) * (0.7 + 0.3 * beat(t - touch))} color={GHOST} />
+          <Drip t={t} t0={t0 + 0.4} x={1000} y={1080} len={300} dur={1.7} />
+          <Drip t={t} t0={t0 + 1.7} x={1180} y={1100} len={320} dur={1.8} />
+        </World>
+      );
+    },
+  },
+  // 36 · Shirin woke screaming (whip, a huge jolt, the lantern swings)
+  {
+    at: L(36),
+    cut: "whip",
+    draw: (t, t0) => {
+      const scream = Wd(36, "جیغ");
+      return (
+        <World src={S("s36")} t={t} keys={[[t0, 1.15, 0.5, 0.38], [scream, 1.0, 0.5, 0.45], [L(37), 1.05, 0.5, 0.42]]} kicks={[scream]} kick={18}>
+          <Glow x={362 + 30 * Math.sin((t - t0) * 3.4)} y={375} r={170} a={fireA(t, 36, 0.35, 0.65)} color={LAMP} />
+        </World>
+      );
+    },
+  },
+  // 37 · morning: she tells Bibi; Bibi takes a bowl of milk out to the courtyard
+  {
+    at: L(37),
+    cut: "dip",
+    draw: (t, t0) => <World src={S("s37")} t={t} keys={[[t0, 1.02, 0.5, 0.45], [Wd(37, "برداشت"), 1.1, 0.6, 0.4]]} />,
+  },
+  {
+    at: Wd(37, "برداشت") - 0.05,
+    cut: "soft",
+    draw: (t, t0) => <World src={S("s38")} t={t} keys={[[t0, 1.02, 0.5, 0.55], [L(38), 1.1, 0.53, 0.5], [Wd(38, "شیر") , 1.18, 0.52, 0.45]]} />,
+  },
+  // 38 · three Bismillahs… and the milk poured slowly on the earth
+  {
+    at: Wd(38, "شیر") - 0.1,
+    draw: (t, t0) => <World src={S("s39")} t={t} keys={[[t0, 1.0, 0.5, 0.42], [L(39), 1.14, 0.64, 0.72]]} hand={0.6} />,
+  },
+  // 39 · then a strange prayer under her breath
+  {
+    at: L(39),
+    cut: "soft",
+    draw: (t, t0) => <World src={S("s40")} t={t} keys={[[t0, 1.02, 0.5, 0.45], [L(40), 1.14, 0.48, 0.42]]} hand={0.5} />,
+  },
+  // 40 · for forty nights a bowl of milk in the courtyard: night ↔ day, the count races to ۴۰
+  {
+    at: L(40),
+    cut: "dip",
+    draw: (t, t0) => {
+      const u = ramp(t, t0 + 0.2, E(40));
+      const c = 1 + 39 * Math.pow(u, 1.7);
+      const day = (0.5 - 0.5 * Math.cos(2 * Math.PI * (c - 1))) * (1 - ramp(u, 0.3, 0.55));
+      return (
+        <>
+          <World src={S("s41")} t={t} keys={[[t0, 1.0, 0.55, 0.55], [L(41), 1.1, 0.65, 0.68]]}>
+            <Img src={S("s42")} style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 1920, opacity: day }} />
+            <Glow x={775} y={94} r={130} a={(1 - day) * (0.35 + 0.05 * Math.sin(t * 2))} color="#cfe6ff" />
+          </World>
+          <Counter t={t} t0={t0} n={Math.floor(c)} />
+        </>
+      );
+    },
+  },
+  // 41 · and every morning… the bowl was empty (little paw prints by it)
+  {
+    at: L(41),
+    draw: (t, t0) => (
+      <>
+        <World src={S("s42")} t={t} keys={[[t0, 1.1, 0.65, 0.68], [Wd(41, "کاسه"), 1.14, 0.68, 0.72], [L(42), 1.26, 0.7, 0.75]]} />
+        <Counter t={t} t0={L(40)} n={40} out={ramp(t, t0 + 0.6, t0 + 1.4)} />
+      </>
+    ),
+  },
+  // 42 · a month later Shirin knew she was pregnant (warm, a slow push to her hand on her belly)
+  {
+    at: L(42),
+    cut: "dip",
+    draw: (t, t0) => <World src={S("s43")} t={t} keys={[[t0, 1.0, 0.5, 0.4], [L(43), 1.12, 0.47, 0.55]]} hand={0.6} />,
+  },
+  // 43 · in autumn a healthy boy was born (stand-in until s44: the baby in the cradle)
+  {
+    at: L(43),
+    cut: "soft",
+    draw: (t, t0) =>
+      HAVE("s44") ? (
+        <World src={S("s44")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [L(44), 1.1, 0.5, 0.45]]} />
+      ) : (
+        <World src={S("s47")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [L(44), 1.1, 0.5, 0.42]]} tilt={0.4 * Math.sin((t - t0) * 1.3)} />
+      ),
+  },
+  // 44 · but the midwife, washing him, froze (stand-in until s45: the copper basin, wide)
+  {
+    at: L(44),
+    draw: (t, t0) =>
+      HAVE("s45") ? (
+        <World src={S("s45")} t={t} keys={[[t0, 1.0, 0.5, 0.45], [Wd(44, "خشکش"), 1.06, 0.5, 0.4], [L(45), 1.1, 0.5, 0.4]]} kicks={[Wd(44, "خشکش")]} kick={10} />
+      ) : (
+        <World src={S("s46")} t={t} keys={[[t0, 1.0, 0.5, 0.7], [Wd(44, "خشکش"), 1.02, 0.5, 0.62], [L(45), 1.05, 0.5, 0.6]]} kicks={[Wd(44, "خشکش")]} kick={10} />
+      ),
+  },
+  // 45 · on the baby's leg: the mark of a tiny hand (push in to the mark, it throbs)
+  {
+    at: L(45),
+    draw: (t, t0) => {
+      const hand = Wd(45, "دستِ");
+      return (
+        <World src={S("s46")} t={t} keys={[[t0, 1.08, 0.5, 0.55], [hand, 1.3, 0.5, 0.38], [L(46), 1.4, 0.5, 0.37]]} kicks={[hand]} kick={4}>
+          <Glow x={630} y={700} r={150} a={ramp(t, hand - 0.3, hand + 0.3) * (0.12 + 0.25 * beat(t - hand))} color={EMBER} />
+        </World>
+      );
+    },
+  },
+  // 46 · that child never cried (close on his calm face, the cradle sways)
+  {
+    at: L(46),
+    cut: "soft",
+    draw: (t, t0) => (
+      <World src={S("s47")} t={t} keys={[[t0, 1.3, 0.55, 0.2], [L(47), 1.36, 0.52, 0.24]]} tilt={0.6 * Math.sin((t - t0) * 1.4)} hand={0.6} />
+    ),
+  },
+  // 47 · only, at night, he stared at the door and laughed (the gap breathes cold light)
+  {
+    at: L(47),
+    cut: "dip",
+    draw: (t, t0) => (
+      <World src={S("s48")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [Wd(47, "زل"), 1.04, 0.5, 0.47], [L(48), 1.08, 0.5, 0.45]]} tilt={0.4 * Math.sin((t - t0) * 1.4)}>
+        <Glow x={225} y={640} r={240} sx={0.7} a={0.25 + 0.15 * Math.sin(t * 2.6)} color={GHOST} />
+        <Glow x={890} y={300} r={120} a={fireA(t, 47, 0.25, 0.45)} color={LAMP} />
+      </World>
+    ),
+  },
+  // 48 · as if someone had come to play with him (the small wet hand at the door)
+  {
+    at: L(48),
+    draw: (t, t0) => (
+      <World src={S("s49")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [Wd(48, "بازی"), 1.12, 0.44, 0.55], [L(49), 1.22, 0.43, 0.56]]} hand={0.5}>
+        <Glow x={560} y={900} r={260} sx={0.6} a={0.22 + 0.12 * Math.sin(t * 2.2)} color={GHOST} />
+        <Drip t={t} t0={t0 + 0.5} x={540} y={1110} len={260} dur={1.6} />
+        <Drip t={t} t0={t0 + 2.0} x={525} y={1110} len={260} dur={1.6} />
+      </World>
+    ),
+  },
+  // 49 · so when you pour hot water at night… (the courtyard, the pot steaming; then the title)
+  {
+    at: L(49),
+    cut: "dip",
+    draw: (t, t0) => (
+      <>
+        <World src={S("s50")} t={t} keys={[[t0, 1.0, 0.5, 0.58], [E(49), 1.12, 0.5, 0.62], [C.total, 1.16, 0.5, 0.62]]} hand={0.6} dim={0.45 * ramp(t, E(49) + 0.2, E(49) + 1.4)}>
+          <Glow x={625} y={1210} r={200} a={fireA(t, 49, 0.25, 0.45)} color={FIRE} />
+          <Glow x={980} y={700} r={150} a={fireA(t, 50, 0.3, 0.5)} color={LAMP} />
+        </World>
+        <Steam t={t} a={0.45} seed={49} y0={0.3} y1={0.65} />
+        <EndTitle t={t} t0={E(49) + 0.5} />
+      </>
+    ),
   },
 ];
 
@@ -275,6 +717,6 @@ export const V05Compositions: React.FC = () => (
   <>
     <Composition id="V05-Silent" component={V05Film} durationInFrames={Math.ceil(C.total * V05_FPS)} fps={V05_FPS} width={1080} height={1920} defaultProps={{ audio: false } as StoryProps} />
     <Composition id="V05-Sample" component={V05Film} durationInFrames={Math.ceil(SAMPLE_END * V05_FPS)} fps={V05_FPS} width={1080} height={1920} defaultProps={{ audio: false } as StoryProps} />
-    <Composition id="V05-Look" component={V05Film} durationInFrames={V05_LOOK.length} fps={V05_FPS} width={1080} height={1920} defaultProps={{ audio: false, times: V05_LOOK } as StoryProps} />
+    <Composition id="V05-Look" component={V05Film} durationInFrames={V05_LOOK.length} calculateMetadata={({ props }) => ({ durationInFrames: (props as StoryProps).times?.length ?? V05_LOOK.length })} fps={V05_FPS} width={1080} height={1920} defaultProps={{ audio: false, times: V05_LOOK } as StoryProps} />
   </>
 );
