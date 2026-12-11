@@ -70,7 +70,7 @@ const talk = (t: number, sp: string) => {
 
 
 // plates still to come from the user: draw a stand-in until they land in public/v05/img
-const MISSING = new Set(["s17", "s22", "s22b", "s23", "s31b", "s44", "s45"]);
+const MISSING = new Set(["s22b", "s31b", "s45"]);
 const HAVE = (id: string) => !MISSING.has(id);
 const S = (id: string) => P(id);
 
@@ -307,7 +307,11 @@ export const SHOTS: Shot[] = [
     at: L(17),
     draw: (t, t0) =>
       HAVE("s17") ? (
-        <World src={S("s17")} t={t} keys={[[t0, 1.02, 0.5, 0.5], [L(18), 1.12, 0.6, 0.35]]} />
+        <World src={S("s17")} t={t} keys={[[t0, 1.04, 0.4, 0.45], [Wd(17, "گربه") - 0.2, 1.1, 0.62, 0.32], [L(18), 1.2, 0.78, 0.22]]}>
+          <Glow x={1000} y={246} r={26} a={ramp(t, Wd(17, "گربه") - 0.3, Wd(17, "گربه") + 0.1) * (0.6 + 0.3 * Math.abs(noise1(t * 3, 17)))} color={FIRE} />
+          <Glow x={1037} y={246} r={26} a={ramp(t, Wd(17, "گربه") - 0.3, Wd(17, "گربه") + 0.1) * (0.6 + 0.3 * Math.abs(noise1(t * 3, 18)))} color={FIRE} />
+          <Glow x={80} y={850} r={120} a={fireA(t, 19, 0.3, 0.5)} color={LAMP} />
+        </World>
       ) : (
         <World src={S("s16")} t={t} keys={[[t0, 1.2, 0.62, 0.3], [L(18), 1.3, 0.78, 0.2]]}>
           <Glow x={831} y={88} r={110} a={0.3 + 0.06 * Math.sin(t * 1.3)} color="#cfe6ff" />
@@ -363,7 +367,7 @@ export const SHOTS: Shot[] = [
       }
       const o = HAVE("s22b") ? talk(t, "B") : 1;
       return (
-        <World src={S(HAVE("s22b") ? "s22b" : "s22")} t={t} keys={[[t0, 1.04, 0.5, 0.42], [L(23), 1.14, 0.5, 0.4]]} kicks={[Wd(22, "دختر")]} kick={14}>
+        <World src={S(HAVE("s22b") ? "s22b" : "s22")} t={t} keys={[[t0, 1.02, 0.5, 0.4], [L(23), 1.16, 0.53, 0.36]]} kicks={[Wd(22, "دختر")]} kick={14}>
           <Img src={S("s22")} style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 1920, opacity: o }} />
         </World>
       );
@@ -375,7 +379,9 @@ export const SHOTS: Shot[] = [
     cut: "dip",
     draw: (t, t0) =>
       HAVE("s23") ? (
-        <World src={S("s23")} t={t} keys={[[t0, 1.0, 0.5, 0.6], [L(24), 1.1, 0.5, 0.4]]} />
+        <World src={S("s23")} t={t} keys={[[t0, 1.0, 0.45, 0.62], [Wd(23, "پاهای"), 1.04, 0.5, 0.55], [L(24), 1.14, 0.7, 0.4]]}>
+          <Glow x={1000} y={450} r={110} a={fireA(t, 23, 0.25, 0.45)} color={LAMP} />
+        </World>
       ) : (
         <>
           <World src={S("s24")} t={t} keys={[[t0, 1.02, 0.72, 0.25], [L(24), 1.1, 0.52, 0.42]]} />
@@ -480,10 +486,20 @@ export const SHOTS: Shot[] = [
       );
     },
   },
-  // 31 · the jinn mother speaks (s31 open ↔ s31b shut)
+  // 31 · the jinn mother speaks: first her voice over a shut-mouthed stare (s31c), then the open mouth
   {
     at: L(31),
     cut: "soft",
+    draw: (t, t0) => (
+      <World src={S("s31c")} t={t} keys={[[t0, 1.0, 0.5, 0.35], [Wd(31, "حیاطِ"), 1.1, 0.5, 0.28]]} hand={0.6}>
+        <Glow x={1180} y={1150} r={260} a={0.2 + 0.15 * Math.abs(noise1(t * 4, 31))} color={GHOST} />
+        <Drip t={t} t0={t0 + 0.3} x={560} y={1050} len={260} dur={1.6} />
+        <Motes t={t} a={0.5} seed={31} />
+      </World>
+    ),
+  },
+  {
+    at: Wd(31, "حیاطِ") - 0.05,
     draw: (t, t0) => {
       const o = HAVE("s31b") ? talk(t, "J") : 1;
       return (
@@ -620,7 +636,7 @@ export const SHOTS: Shot[] = [
     cut: "soft",
     draw: (t, t0) =>
       HAVE("s44") ? (
-        <World src={S("s44")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [L(44), 1.1, 0.5, 0.45]]} />
+        <World src={S("s44")} t={t} keys={[[t0, 1.0, 0.5, 0.42], [L(44), 1.12, 0.47, 0.46]]} />
       ) : (
         <World src={S("s47")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [L(44), 1.1, 0.5, 0.42]]} tilt={0.4 * Math.sin((t - t0) * 1.3)} />
       ),
