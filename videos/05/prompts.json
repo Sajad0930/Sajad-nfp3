@@ -1,0 +1,420 @@
+{
+ "title": "آبِ جوش · ریلز عمودی · 2:3",
+ "format": "2:3",
+ "style": "Style: dark folk-horror 2D storybook illustration, like a frame from a hand-painted indie animated short film: simple flat shapes with soft painterly gradients, gentle cel shading and fine paper grain, thin soft line work only, no thick black outlines; stylized people with slightly elongated faces, large expressive almond eyes with visible catch-lights, simple noses and small mouths, natural proportions; rich hand-painted textures (mud-brick walls, woven carpets, packed earth, rough cloth); moody low-key cinematic lighting; quiet, eerie and beautiful, never cute, never photorealistic, never 3D render. Colours only from the palette: night indigo #141B2E, deep teal #1F4A4F, mud-brick ochre #A57A4F, warm sand #D8C3A0, amber lamplight #F2A03D, ghost teal #8FD3CF, bone white #E9E4D8, and ember red #C2412D as the single sparing accent.",
+ "palette": [
+  [
+   "#141B2E",
+   "night indigo",
+   "night, shadows"
+  ],
+  [
+   "#1F4A4F",
+   "deep teal",
+   "Shirin's dress, night walls"
+  ],
+  [
+   "#A57A4F",
+   "mud-brick ochre",
+   "walls, earth"
+  ],
+  [
+   "#D8C3A0",
+   "warm sand",
+   "day light, skin highlights"
+  ],
+  [
+   "#F2A03D",
+   "amber lamplight",
+   "fire, lantern"
+  ],
+  [
+   "#8FD3CF",
+   "ghost teal",
+   "the underworld, jinn light"
+  ],
+  [
+   "#E9E4D8",
+   "bone white",
+   "steam, milk, the white dress"
+  ],
+  [
+   "#C2412D",
+   "ember red",
+   "the ONE accent: burns, hot water underground, embroidery"
+  ]
+ ],
+ "character": {},
+ "designs": {
+  "SHIRIN": "SHIRIN (identical in every image, exactly as in the attached reference sheet): a slim young bride of about twenty from southern Iran, warm olive-brown skin, big dark almond eyes, thin dark eyebrows, a small straight nose, full small lips, a tiny dark beauty mark under her left eye; long glossy black hair in one thick braid over her right shoulder; she wears a long DEEP-TEAL dress in the southern Baluch style with a large rectangular embroidered chest panel and embroidered cuffs in saffron-gold and ember-red geometric stitch, and a loose sheer SAFFRON-YELLOW headscarf draped over her hair; small gold hoop earrings; bare feet.",
+  "BIBI GOLAB": "BIBI GOLAB (identical in every image, exactly as in the attached reference sheet): a tiny very old woman of about eighty-five, dark-brown deeply wrinkled skin with many fine lines, sunken cheeks, a strong hooked nose with a small silver nose stud, sharp light-hazel eyes under heavy lids, thin white hair strands at the temples; she wears a long BLACK wrap-around veil printed with tiny white flower dots over a dark PLUM-coloured dress, orange henna on her fingertips and palms, and a string of TURQUOISE prayer beads always in her hand.",
+  "THE JINN MOTHER": "THE JINN MOTHER (identical in every image, exactly as in the attached reference sheet): an unnaturally tall thin woman, skin pale grey-blue like wet clay, completely pale silver eyes with tiny black pinpoint pupils, a long thin face, very long dripping-wet hair that is black with a dark sea-green sheen, tangled like seaweed and reaching her knees; she wears a soaked long WHITE dress clinging to her body, water always dripping from her hair and hem; cold ghost-teal light around her; long pale fingers with dark nails.",
+  "THE SWADDLE": "THE SWADDLE (identical in every image): a small newborn bundle wound very tightly with strips of white cloth from head to toe like a cocoon, no face visible, faint ember-red scorch marks on the cloth and thin wisps of steam rising from it.",
+  "THE GATHERING": "THE GATHERING: a dozen silent figures in long hooded robes of ash grey and faded indigo, sitting cross-legged on the ground, faces lost in shadow under the hoods except for faint pale chins; their bare grey feet point BACKWARDS (heels in front, toes behind).",
+  "THE MIDWIFE": "THE MIDWIFE: a plump old village midwife of about sixty, round brown face, thick black eyebrows, a rust-orange headscarf tied behind the head, sleeves rolled up, a brass bangle on each wrist (she is NOT Bibi Golab).",
+  "THE BABY": "THE BABY (identical in every image): a healthy newborn boy with warm olive-brown skin, a little tuft of black hair, big dark calm eyes, wrapped in a soft saffron-yellow and teal cloth.",
+  "THE HOUSE": "THE HOUSE (identical in every image, exactly as in the attached reference): a small old southern-Iranian village courtyard house — low mud-brick walls the colour of ochre clay, a flat roof with palm-wood beams poking out, a weathered faded-blue wooden double door to the street, a packed-earth courtyard with a little dry date palm in one corner, a clay water jar, and a round clay cooking stove (a mud oven with a fire mouth) against the wall with a big dented COPPER POT on it.",
+  "THE ROOM": "THE ROOM (identical in every image): the house's one living room — rough mud-plaster walls with small arched niches holding clay jars, a low wooden door to the courtyard, a small square window, a woven kilim carpet with a teal, ember-red and sand diamond pattern on the floor, thick floor mattresses and quilts, lit only by a hanging brass oil lantern."
+ },
+ "rules": [
+  {
+   "if": "^NIGHT\\.",
+   "add": "Night look: mostly night indigo #141B2E and deep teal #1F4A4F, with warm amber pools of lamplight or fire; keep every face and shape readable on a phone (deep blue night, never pure black)."
+  },
+  {
+   "if": "^UNDER\\.",
+   "add": "Underworld look: a dark earthen cavern, no sky, lit from below by cold ghost-teal and blue flame light; mist on the ground; keep faces readable."
+  },
+  {
+   "if": "^DAY\\.",
+   "add": "Day look: soft dusty sunlight through doors and windows, warm sand and ochre, calm."
+  }
+ ],
+ "shots": [
+  {
+   "id": "C01",
+   "kind": "sheet",
+   "for": "مرجع ۱ · شیرین (اول این رو بساز و تأیید کن)",
+   "p": "Character design sheet of SHIRIN on a plain dark-teal background: full body front view, full body three-quarter view walking, side profile, and three head close-ups (calm smile, laughing, terrified with tears). Same character in every view."
+  },
+  {
+   "id": "C02",
+   "kind": "sheet",
+   "for": "مرجع ۲ · بی‌بی گلاب و ماما",
+   "p": "Character design sheet on a plain dark-teal background: BIBI GOLAB full body front view sitting cross-legged, full body standing with a cane, and three head close-ups (stern warning, shocked with wide eyes and open mouth, eyes closed whispering a prayer); beside her, smaller, THE MIDWIFE full body front view. Draw it in exactly the same art style, line quality, colours and texture as the attached sheet of SHIRIN."
+  },
+  {
+   "id": "C03",
+   "kind": "sheet",
+   "for": "مرجع ۳ · مادرِ جن، جمعیت و قنداق",
+   "p": "Character design sheet on a plain near-black background lit by ghost-teal light: THE JINN MOTHER full body front view holding THE SWADDLE, and two head close-ups (cold and still; furious with black tears); beside her THE SWADDLE alone, and two figures of THE GATHERING sitting, one from the front and one showing their backwards feet clearly. Draw it in exactly the same art style, line quality, colours and texture as the attached sheet of SHIRIN."
+  },
+  {
+   "id": "C04",
+   "kind": "sheet",
+   "for": "مرجع ۴ · خونه و اتاق",
+   "p": "A location design picture split in two halves, no people. Top half: THE HOUSE seen from a high corner of the courtyard on a cold winter night, the stove fire glowing, moonlight on the walls. Bottom half: THE ROOM at night in lantern light. Draw it in exactly the same art style, line quality, colours and texture as the attached sheet of SHIRIN."
+  },
+  {
+   "id": "s01",
+   "kind": "plate",
+   "for": "خط ۱ · آب جوش وسط حیاط",
+   "p": "NIGHT. Medium-wide shot in THE HOUSE courtyard: SHIRIN, seen from the side, tips the big steaming COPPER POT and pours a stream of boiling water onto the dark earth in the middle of the courtyard; huge clouds of white steam rise and glow in the warm light from the open room door behind her. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s02",
+   "kind": "plate",
+   "for": "خط ۲ · زیر خاک، نوزاد می‌سوزه",
+   "p": "Cross-section view cut through the ground of the courtyard at night: at the top a thin strip of the courtyard surface where steaming water is soaking in; below, in the dark packed earth, a small hollow chamber where THE SWADDLE lies; the hot water seeps down through cracks as glowing ember-red threads raining onto it. Mostly near-black brown earth, the ember-red the only bright colour. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s03",
+   "kind": "plate",
+   "for": "خط ۳ · مادرش اومده بود",
+   "p": "UNDER. Medium close-up of THE JINN MOTHER standing in darkness, head slightly lowered, wet seaweed hair hanging over half her face, one pale silver eye staring straight at the viewer, water dripping from her chin. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s04",
+   "kind": "plate",
+   "for": "خط ۴ · روستای کنار دریا",
+   "p": "NIGHT. Wide establishing view of a tiny fishing village of flat-roofed mud-brick houses on a low sandy shore of the Sea of Oman at dusk-into-night, a few date palms, two wooden fishing boats pulled up on the sand, warm lights in a few windows, a big pale moon over the calm sea. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s05",
+   "kind": "plate",
+   "for": "خط ۵ · عروس تازه",
+   "p": "DAY. SHIRIN standing shyly in the doorway of THE HOUSE courtyard with a small cloth bundle of belongings in her arms, looking around her new home, soft dusty morning light, chickens pecking in the courtyard. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s06",
+   "kind": "plate",
+   "for": "خط ۶ · با بی‌بی تنها",
+   "p": "DAY. Inside THE ROOM by day: SHIRIN and BIBI GOLAB sitting on the kilim carpet facing each other, a brass tray with two small tea glasses between them; BIBI GOLAB leaning forward, raising one henna finger as she speaks; light from the small window. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s07",
+   "kind": "plate",
+   "for": "خط ۷ · بی‌بی: بگو بسم‌الله",
+   "p": "DAY. Big close-up portrait of BIBI GOLAB's face filling the frame, looking straight at the viewer with a serious, warning expression, mouth open mid-word, warm window light on one side of her face. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s07b",
+   "kind": "plate",
+   "for": "خط ۷ · همون عکس، دهن بسته",
+   "p": "DAY. Exactly the same big close-up portrait of BIBI GOLAB as the previous image (same framing, same light), but with her mouth closed and lips pressed, eyes narrowed. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there).",
+   "opt": true
+  },
+  {
+   "id": "s08",
+   "kind": "plate",
+   "for": "خط ۸ · اونام زیر خاک خونه دارن",
+   "p": "Cross-section view straight down through the floor of THE ROOM: the kilim carpet at the very top, under it layers of earth and roots, and deep below a hidden miniature world — tiny arched doorways and little windows glowing ghost-teal carved into the earth, like a small underground village; mysterious and beautiful. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s09",
+   "kind": "plate",
+   "for": "خط ۹ · دستِ بی‌بی رو مچ شیرین",
+   "p": "DAY. Close-up of BIBI GOLAB's wrinkled henna-orange hand with the turquoise prayer beads gripping SHIRIN's slim wrist (teal embroidered cuff), urgent. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s10",
+   "kind": "plate",
+   "for": "خط ۱۰ · شیرین می‌خنده",
+   "p": "DAY. Close-up of SHIRIN laughing softly with a hand near her mouth, eyes half closed, amused and dismissive, saffron headscarf, window light. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s11",
+   "kind": "plate",
+   "for": "خط ۱۱ · اجاق و دیگ رو آتیش",
+   "p": "NIGHT. In the corner of THE HOUSE courtyard on a cold winter night: the round clay stove with a bright fire in its mouth and the big COPPER POT on top, thick steam rising into the cold air; a wooden washing basin full of wet clothes beside it. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s12",
+   "kind": "plate",
+   "for": "خط ۱۲ · دیگ رو برداشت",
+   "p": "NIGHT. SHIRIN, sleeves rolled up, lifting the heavy steaming COPPER POT off the clay stove with two folded cloths, her face lit orange from the fire below, determined. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s13",
+   "kind": "plate",
+   "for": "خط ۱۳ · یه‌جا خالیش کرد",
+   "p": "NIGHT. Low close-up at ground level: a thick stream of boiling water crashing onto the dark packed earth of the courtyard, splashing, an explosion of white steam; SHIRIN's bare feet and teal hem at the edge of the frame. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s14",
+   "kind": "plate",
+   "for": "خط ۱۴ · بسم‌الله نگفت",
+   "p": "NIGHT. Close-up of SHIRIN's face in profile, half hidden in drifting steam, lips firmly closed, calm and unaware, cold blue night behind her. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s15",
+   "kind": "plate",
+   "for": "خط ۱۵ · جیغ زیر خاک",
+   "p": "Underground close-up in total darkness: THE SWADDLE lying in its earthen hollow, steam pouring off it, glowing ember-red scorch lines on the cloth, tiny cracks of light from above; tragic and frightening, nothing graphic. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s16",
+   "kind": "plate",
+   "for": "خط ۱۶ · همه‌چی ساکت شد",
+   "p": "NIGHT. High wide view of THE HOUSE courtyard, empty and still, a dark wet patch in the middle of the earth with the last thin wisps of steam, the copper pot left on the ground, moonlight. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s17",
+   "kind": "plate",
+   "for": "خط ۱۷ · لابد گربه بوده",
+   "p": "NIGHT. SHIRIN in the courtyard shrugging, glancing up at a thin black cat with glowing amber eyes sitting on top of the mud-brick wall against the night sky. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s18",
+   "kind": "plate",
+   "for": "خط ۱۸ · نصفه‌شب، گریه‌ی بچه",
+   "p": "NIGHT. Inside THE ROOM at night, the lantern turned very low: SHIRIN lying on her floor mattress under a patterned quilt, eyes wide open in the dark, listening; BIBI GOLAB asleep on another mattress behind her. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s19",
+   "kind": "plate",
+   "for": "خط ۱۹ · هیچ بچه‌ای نبود",
+   "p": "NIGHT. An old empty cloth baby hammock-cradle hanging from a wooden beam in a dark corner of THE ROOM, faintly lit by the low lantern, completely empty. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s20",
+   "kind": "plate",
+   "for": "خط ۲۰ · صدا از زیر فرش",
+   "p": "NIGHT. Very low angle across the kilim carpet of THE ROOM in the dark, the carpet slightly bulging in the middle as if something pushes from beneath, dust trembling in a thin beam of moonlight. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s21",
+   "kind": "plate",
+   "for": "خط ۲۱ · بی‌بی از جاش پرید",
+   "p": "NIGHT. BIBI GOLAB sitting bolt upright on her mattress in THE ROOM, clutching the quilt and her turquoise beads, face pale and frightened, the low lantern behind her. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s22",
+   "kind": "plate",
+   "for": "خط ۲۲ · چیکار کردی دختر؟!",
+   "p": "NIGHT. Big close-up portrait of BIBI GOLAB's face filling the frame, eyes wide with horror, mouth open in a shout, lit from below by the lantern. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s22b",
+   "kind": "plate",
+   "for": "خط ۲۲ · همون عکس، دهن بسته",
+   "p": "NIGHT. Exactly the same big close-up of BIBI GOLAB as the previous image (same framing, same light), but her mouth is closed and trembling, eyes still wide. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there).",
+   "opt": true
+  },
+  {
+   "id": "s23",
+   "kind": "plate",
+   "for": "خط ۲۳ · جای پاهای کوچیک",
+   "p": "Early grey morning. High view of THE HOUSE courtyard: a trail of tiny bare baby footprints pressed into the damp dark earth, starting from the middle of the courtyard where the water was poured and leading straight to the low door of THE ROOM; cold mist. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s24",
+   "kind": "plate",
+   "for": "خط ۲۴ · بخار از جاپاها",
+   "p": "Early grey morning. Close-up at ground level of three tiny baby footprints in the damp earth, thin white wisps of steam rising out of each footprint. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s25",
+   "kind": "plate",
+   "for": "خط ۲۵ · سوختگی شکل دست",
+   "p": "Close-up of SHIRIN's forearm with her teal embroidered sleeve pushed up: on the inside of her wrist a reddish burn mark in the exact shape of a tiny baby's hand, with five little fingers; her other hand holding the sleeve, trembling; soft morning light. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s26",
+   "kind": "plate",
+   "for": "خط ۲۶ · رختخواب خالی",
+   "p": "NIGHT. SHIRIN's floor mattress in THE ROOM, empty, the quilt thrown back, the hollow where she lay still visible, the lantern flame bending low. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s27",
+   "kind": "plate",
+   "for": "خط ۲۷ · حلقه‌ی آتیش آبی",
+   "p": "UNDER. Wide view of a vast earthen cavern deep underground: SHIRIN in her nightdress-teal dress standing barefoot and small in the centre of a wide ring of small cold BLUE flames burning straight out of the ground, looking around in terror. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s28",
+   "kind": "plate",
+   "for": "خط ۲۸ · پاهای برعکس",
+   "p": "UNDER. Low ground-level shot past the ring of blue flames: in the foreground the bare grey feet of THE GATHERING, clearly turned BACKWARDS; behind them the silent hooded figures sitting in a circle; SHIRIN small and blurred in the middle. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s29",
+   "kind": "plate",
+   "for": "خط ۲۹ · زن با پیرهن سفید خیس",
+   "p": "UNDER. THE JINN MOTHER standing tall in the middle of the circle of blue flames, water dripping into a dark pool at her feet, holding THE SWADDLE against her chest, staring down. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s30",
+   "kind": "plate",
+   "for": "خط ۳۰ · قنداق ناله می‌کرد",
+   "p": "UNDER. Close-up of THE SWADDLE cradled in THE JINN MOTHER's long pale grey-blue fingers, steam and faint ember-red scorch marks, drops of water falling on it. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s31",
+   "kind": "plate",
+   "for": "خط ۳۱ · مادر جن حرف می‌زنه",
+   "p": "UNDER. Big close-up portrait of THE JINN MOTHER's face filling the frame, pale silver eyes, wet seaweed hair framing her face, mouth open mid-word, cold ghost-teal light from below. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s31b",
+   "kind": "plate",
+   "for": "خط ۳۱ · همون عکس، دهن بسته",
+   "p": "UNDER. Exactly the same big close-up of THE JINN MOTHER as the previous image (same framing, same light), but her mouth is closed in a thin line. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there).",
+   "opt": true
+  },
+  {
+   "id": "s32",
+   "kind": "plate",
+   "for": "خط ۳۲ · بچه‌ی منو سوزوندی",
+   "p": "UNDER. Close-up of THE JINN MOTHER, furious and grieving, black tears running down her pale grey-blue cheeks, teeth slightly bared, blue flames reflected in her silver eyes. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s33",
+   "kind": "plate",
+   "for": "خط ۳۳ · بچه‌ی تو رو می‌برم",
+   "p": "UNDER. Extreme close-up of THE JINN MOTHER's eyes and the bridge of her nose only, eyes narrowing, water drops on her lashes, ghost-teal light. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s34",
+   "kind": "plate",
+   "for": "خط ۳۴ · من بچه ندارم",
+   "p": "UNDER. Close-up of SHIRIN's terrified face, tears on her cheeks, lips trembling, blue flame light flickering on her face, saffron headscarf slipping off. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s35",
+   "kind": "plate",
+   "for": "خط ۳۵ · انگشت سرد رو شکم",
+   "p": "UNDER. Close-up from the side: THE JINN MOTHER's long pale grey-blue finger with a dark nail touching SHIRIN's belly over the teal embroidered dress; SHIRIN's hands frozen in the air. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s36",
+   "kind": "plate",
+   "for": "خط ۳۶ · از خواب پرید",
+   "p": "NIGHT. SHIRIN sitting bolt upright on her mattress in THE ROOM, screaming, hair loose and wild, the quilt falling, the lantern swinging behind her. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s37",
+   "kind": "plate",
+   "for": "خط ۳۷ · خواب رو تعریف کرد",
+   "p": "DAY. Morning in THE ROOM: SHIRIN, pale and exhausted, talking with her hands open, BIBI GOLAB listening with a grave face, prayer beads still in her fingers. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s38",
+   "kind": "plate",
+   "for": "خط ۳۸ · کاسه‌ی شیر وسط حیاط",
+   "p": "DAY. Early morning: BIBI GOLAB sitting cross-legged on the bare earth in the middle of THE HOUSE courtyard, holding a white-and-blue enamel bowl full of milk in both hands, eyes lowered; SHIRIN watching from the room door. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s39",
+   "kind": "plate",
+   "for": "خط ۳۹ · شیر رو ریخت رو خاک",
+   "p": "DAY. Close-up of BIBI GOLAB's henna hands tilting the white-and-blue enamel bowl, a thin slow stream of white milk falling onto the dark earth and soaking in. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s40",
+   "kind": "plate",
+   "for": "خط ۴۰ · دعای زیر لب",
+   "p": "DAY. Close-up of BIBI GOLAB's face, eyes closed, lips moving in a whispered prayer, tears in the wrinkles of her cheeks, turquoise beads raised near her chin. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s41",
+   "kind": "plate",
+   "for": "خط ۴۱ · کاسه‌ی شیر در شب",
+   "p": "NIGHT. The white-and-blue enamel bowl full of milk standing alone in a corner of THE HOUSE courtyard by the mud wall, moonlight on the milk, the rest of the courtyard dark. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s42",
+   "kind": "plate",
+   "for": "خط ۴۲ · صبح، کاسه خالی",
+   "p": "DAY. Exactly the same corner and the same bowl in pale early-morning light, but the bowl is completely EMPTY, only a thin white ring inside; tiny damp footprints around it. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s43",
+   "kind": "plate",
+   "for": "خط ۴۳ · شیرین بارداره",
+   "p": "DAY. SHIRIN standing by the small window of THE ROOM with one hand resting on her belly, a soft uncertain smile, warm light on her face. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s44",
+   "kind": "plate",
+   "for": "خط ۴۴ · پسرِ سالم",
+   "p": "Warm golden autumn afternoon light. SHIRIN sitting on the floor of THE ROOM holding THE BABY in her arms, smiling tiredly and tenderly; BIBI GOLAB beside her with her hand on the baby. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s45",
+   "kind": "plate",
+   "for": "خط ۴۵ · دستای ماما خشک شد",
+   "p": "DAY. THE MIDWIFE kneeling over a shallow copper basin, washing THE BABY, suddenly frozen, her eyes wide with fear, staring at the baby's leg. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s46",
+   "kind": "plate",
+   "for": "خط ۴۶ · جای دست کوچیک رو پای بچه",
+   "p": "Close-up of THE BABY's chubby little leg held in THE MIDWIFE's hands over the copper basin: on the calf a reddish-brown birthmark in the exact shape of a tiny hand with five fingers, the same as the mark on Shirin's wrist. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s47",
+   "kind": "plate",
+   "for": "خط ۴۷ · هیچ‌وقت گریه نکرد",
+   "p": "DAY. THE BABY lying awake in the cloth hammock-cradle, perfectly calm and silent, big dark eyes open, the little hand-shaped mark visible on his leg. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s48",
+   "kind": "plate",
+   "for": "خط ۴۸ · زل می‌زد و می‌خندید",
+   "p": "NIGHT. THE BABY in the cloth hammock-cradle in THE ROOM at night, turned toward the low door, which stands ajar with cold ghost-teal light coming through the gap; the baby smiling and reaching out a hand toward the door. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s49",
+   "kind": "plate",
+   "for": "خط ۴۹ · یکی اومده بود بازی کنه",
+   "p": "NIGHT. The low door of THE ROOM, slightly ajar, seen from inside; in the dark gap a small pale grey-blue wet child's hand curls around the edge of the door; water drips on the threshold; ghost-teal light. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  },
+  {
+   "id": "s50",
+   "kind": "plate",
+   "for": "خط ۵۰ · پایان",
+   "p": "NIGHT. THE HOUSE courtyard at night, empty, the big dented COPPER POT steaming on the bare earth in the middle, the room door glowing amber, a thin crescent moon; calm and ominous. Leave the lowest fifth of the picture as calm darker ground or shadow with no important detail (subtitles go there)."
+  }
+ ]
+}
