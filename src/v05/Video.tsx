@@ -9,7 +9,7 @@ import { Drip, Glow, Steam } from "../styles/painted-story/lib/atmos";
 import { makeClock, type VoJson } from "../styles/painted-story/lib/clock";
 import { StoryFilm, type Shot, type StoryProps, type StorySpec } from "../styles/painted-story/lib/film";
 import { NIGHT_DOC, useTheme, type Theme } from "../styles/painted-story/lib/theme";
-import { F } from "../styles/painted-story/lib/fonts";
+import { F, useStoryFonts } from "../styles/painted-story/lib/fonts";
 import { clamp, hash, mix, noise1, ramp } from "../styles/painted-story/lib/time";
 import VO from "./vo.json";
 
@@ -729,10 +729,32 @@ export const V05Film: React.FC<StoryProps> = (p) => <StoryFilm spec={V05_SPEC} t
 export const SAMPLE_END = L(16) - 0.1;
 export const V05_LOOK = [0.6, Wd(1, "ریخت") + 0.6, Wd(2, "سوخت") + 0.3, L(3) + 1.2, L(4) + 1.5, L(5) + 1.0, L(6) + 1.5, L(7) + 0.8, L(8) + 2.0, L(9) + 0.8, L(10) + 0.5, L(11) + 1.5, L(12) + 1.2, Wd(13, "خالیش") + 0.4, L(14) + 1.0, Wd(15, "جیغِ") + 0.2];
 
+
+// ── cover (Shorts / Reels thumbnail, 1080×1920) ────────────────────────────────────────────────────────────────
+export const V05Cover: React.FC<{ bg?: string }> = ({ bg = "s31c" }) => {
+  useStoryFonts();
+  const sd = "0 4px 24px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.9)";
+  return (
+    <div style={{ position: "absolute", inset: 0, background: "#06070d", overflow: "hidden" }}>
+      <Img src={P(bg)} style={{ position: "absolute", left: -100, top: -40, width: 1280, height: 1920, maxWidth: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(120% 80% at 50% 30%, transparent 40%, rgba(4,6,12,0.75) 85%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1000, background: "linear-gradient(to bottom, transparent, rgba(5,7,14,0.88) 45%, #05070e)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1060, textAlign: "center", direction: "rtl" }}>
+        <div style={{ fontFamily: F.fa, fontSize: 58, color: "#f4ead8", textShadow: sd }}>
+          شب، بدونِ <span style={{ color: "#ff5a3c" }}>بسم‌الله</span>
+        </div>
+        <div style={{ fontFamily: F.fa, fontSize: 58, color: "#f4ead8", textShadow: sd, marginTop: 6 }}>آبِ جوش ریخت تو حیاط...</div>
+        <div style={{ fontFamily: F.head, fontSize: 230, lineHeight: 1.15, marginTop: 30, color: "#f6e7cf", textShadow: `${sd}, 0 0 60px rgba(255,110,50,0.55)` }}>آبِ جوش</div>
+      </div>
+    </div>
+  );
+};
+
 export const V05Compositions: React.FC = () => (
   <>
     <Composition id="V05-Silent" component={V05Film} durationInFrames={Math.ceil(C.total * V05_FPS)} fps={V05_FPS} width={1080} height={1920} defaultProps={{ audio: false } as StoryProps} />
     <Composition id="V05-Sample" component={V05Film} durationInFrames={Math.ceil(SAMPLE_END * V05_FPS)} fps={V05_FPS} width={1080} height={1920} defaultProps={{ audio: false } as StoryProps} />
+    <Composition id="V05-Cover" component={V05Cover} durationInFrames={1} fps={V05_FPS} width={1080} height={1920} defaultProps={{ bg: "s31c" }} />
     <Composition id="V05-Look" component={V05Film} durationInFrames={V05_LOOK.length} calculateMetadata={({ props }) => ({ durationInFrames: (props as StoryProps).times?.length ?? V05_LOOK.length })} fps={V05_FPS} width={1080} height={1920} defaultProps={{ audio: false, times: V05_LOOK } as StoryProps} />
   </>
 );
