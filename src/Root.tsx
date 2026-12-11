@@ -21,6 +21,7 @@ import { KitV3Compositions } from "./styles/kit-v3";
 import { V01Compositions } from "./v01/Video";
 import { V02Compositions } from "./v02/Video";
 import { V03Compositions } from "./v03/Video";
+import { V05Compositions } from "./v05/Video";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -70,6 +71,7 @@ export const RemotionRoot: React.FC = () => {
       <V01Compositions />
       <V02Compositions />
       <V03Compositions />
+      <V05Compositions />
 
     </>
   );
