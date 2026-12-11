@@ -70,7 +70,7 @@ const talk = (t: number, sp: string) => {
 
 
 // plates still to come from the user: draw a stand-in until they land in public/v05/img
-const MISSING = new Set(["s22b", "s31b", "s45"]);
+const MISSING = new Set(["s22b", "s31b"]);
 const HAVE = (id: string) => !MISSING.has(id);
 const S = (id: string) => P(id);
 
@@ -646,7 +646,7 @@ export const SHOTS: Shot[] = [
     at: L(44),
     draw: (t, t0) =>
       HAVE("s45") ? (
-        <World src={S("s45")} t={t} keys={[[t0, 1.0, 0.5, 0.45], [Wd(44, "خشکش"), 1.06, 0.5, 0.4], [L(45), 1.1, 0.5, 0.4]]} kicks={[Wd(44, "خشکش")]} kick={10} />
+        <World src={S("s45")} t={t} keys={[[t0, 1.0, 0.5, 0.5], [Wd(44, "خشکش"), 1.08, 0.53, 0.32], [L(45), 1.14, 0.54, 0.29]]} kicks={[Wd(44, "خشکش")]} kick={10} />
       ) : (
         <World src={S("s46")} t={t} keys={[[t0, 1.0, 0.5, 0.7], [Wd(44, "خشکش"), 1.02, 0.5, 0.62], [L(45), 1.05, 0.5, 0.6]]} kicks={[Wd(44, "خشکش")]} kick={10} />
       ),
