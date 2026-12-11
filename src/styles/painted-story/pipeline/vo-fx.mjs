@@ -32,7 +32,7 @@ for (const s of SP) g.push(`[i${s}]${only(s)},${PRESET[FX[s]] ?? FX[s]}[o${s}]`)
 g.push(`${SP.map((s) => `[o${s}]`).join("")}amix=inputs=${SP.length}:normalize=0:duration=first[out]`);
 const graph = path.join(path.dirname(path.resolve(OUT)), path.basename(OUT).replace(/\.wav$/i, "") + ".graph");
 fs.writeFileSync(graph, g.join(";\n")); // a file, not the command line: long line lists overflow Windows' limit
-execFileSync("ffmpeg", ["-v", "error", "-y", "-i", IN, "-/filter_complex", graph, "-map", "[out]", "-ar", "48000", "-c:a", "pcm_s16le", OUT], { stdio: "inherit" });
+execFileSync("ffmpeg", ["-v", "error", "-y", "-i", IN, "-filter_complex_script", graph, "-map", "[out]", "-ar", "48000", "-c:a", "pcm_s16le", OUT], { stdio: "inherit" });
 for (const s of SP) {
   const parts = VO.segs.filter((x) => x.sp === s).map((x) => `between(t,${x.start.toFixed(2)},${x.end.toFixed(2)})`).join("+");
   const r = spawnSync("ffmpeg", ["-v", "info", "-i", OUT, "-af", `volume=0:enable='not(${parts})',ebur128=framelog=quiet`, "-f", "null", "-"]).stderr.toString();

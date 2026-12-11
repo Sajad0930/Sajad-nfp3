@@ -1,0 +1,87 @@
+[
+{
+"id": "pour_hot",
+"text": "a heavy copper pot of boiling water poured in one go onto bare packed earth in a courtyard at night, splash, loud hissing steam sizzle, then dripping, no voices",
+"dur": 4
+},
+{
+"id": "baby_shriek_under",
+"text": "a newborn baby's single thin high shriek of pain heard muffled from deep under the ground, then sudden silence, eerie, no music",
+"dur": 2.5
+},
+{
+"id": "baby_cry_floor",
+"text": "a newborn baby crying weakly, muffled and hollow as if coming from under a wooden floor deep below, a dark silent room at night, eerie, no music",
+"dur": 6
+},
+{
+"id": "wake_scream",
+"text": "a young woman wakes from a nightmare with a short sharp scream and then panicked gasping breaths, in a small quiet room",
+"dur": 2.5
+},
+{
+"id": "blue_fire",
+"text": "deep underground earthen cavern ambience: low ominous drone, many small cold fires softly flickering and hissing, faint unintelligible whispers, water dripping, no music",
+"dur": 10
+},
+{
+"id": "swaddle_moan",
+"text": "a weak eerie whimpering moan of a tiny swaddled infant in a damp cavern, hollow, sad, no music",
+"dur": 3
+},
+{
+"id": "cat_meow",
+"text": "a single low wary meow of a black cat on a wall at night, outdoors, quiet",
+"dur": 1.5
+},
+{
+"id": "baby_giggle",
+"text": "a happy newborn baby giggling softly alone in a dark quiet room at night, slightly echoey, eerie, no music",
+"dur": 3
+},
+{
+"id": "sea_night",
+"text": "gentle small waves washing on a sandy shore at night near a quiet fishing village, soft wind, distant, calm",
+"dur": 8
+},
+{
+"id": "door_creak",
+"text": "an old wooden door slowly creaking open by itself at night, long eerie creak, quiet room",
+"dur": 3
+},
+{
+"id": "milk_pour",
+"text": "a thin stream of milk poured slowly from a small enamel bowl onto dry earth, soft trickle, outdoors morning, quiet",
+"dur": 3.5
+},
+{
+"id": "hit_boom",
+"text": "one deep dark cinematic horror impact boom with a short reverse whoosh before it, sub bass, long dark tail",
+"dur": 3
+},
+{
+"id": "riser",
+"text": "a dark cinematic horror riser: rising eerie strings and breath noise swelling over four seconds then cut off",
+"dur": 4
+},
+{
+"id": "heartbeat",
+"text": "slow heavy human heartbeat, deep and muffled, four beats, nothing else",
+"dur": 4
+},
+{
+"id": "crowd_hum",
+"text": "a circle of many hidden voices humming one low ancient note together underground, hollow cavern echo, no words",
+"dur": 8
+},
+{
+"id": "bibi_gasp",
+"text": "an old woman gasps in fear, sharp short intake of breath, in a quiet room",
+"dur": 1.5
+},
+{
+"id": "wet_drip_steps",
+"text": "slow wet bare footsteps and heavy water dripping from soaked cloth onto stone, close, cavern echo",
+"dur": 4
+}
+]

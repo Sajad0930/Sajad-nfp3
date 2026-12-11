@@ -4,3 +4,4 @@ out
 *.part.mp4
 .remotion
 public/v03/vo.wav
+videos/05/music/*.wav

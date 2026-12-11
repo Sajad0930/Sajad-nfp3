@@ -1,0 +1,18 @@
+{
+ "positive_global_styles": [
+  "dark folk-horror film score for a narrated ghost tale from the Persian Gulf coast of southern Iran",
+  "breathy ney reed flute, a low droning bagpipe-like reed (neyanban) far away, soft frame drum, oud harmonics, low bowed strings, deep sub drones",
+  "slow, about 60 BPM, minimal, lots of space for the narrator's voice",
+  "high-end modern film-score recording, intimate and eerie"
+ ],
+ "negative_global_styles": ["vocals", "singing", "choir", "lyrics", "EDM", "drum kit", "pop", "rock", "trap", "happy", "upbeat", "comedy"],
+ "sections": [
+  {"section_name": "Hook", "positive_local_styles": ["immediate dark tension: a low sub drone and a cold bowed-string cluster from the first second, one deep impact hit at about 5 seconds, then a trembling tremolo"], "negative_local_styles": ["melody", "drums"], "duration_ms": 10500, "lines": []},
+  {"section_name": "Village and the warning", "positive_local_styles": ["mysterious and old: a slow lonely ney flute melody over a soft reed drone, faint frame drum heartbeat, warm but uneasy, like an old wives' tale told by lamplight"], "negative_local_styles": ["loud", "fast"], "duration_ms": 22200, "lines": []},
+  {"section_name": "The pour", "positive_local_styles": ["tension building: low pulsing strings getting closer, ticking frame-drum taps speeding up very slowly, rising dissonance, then a sudden full stop into silence at the end"], "negative_local_styles": ["release", "melody"], "duration_ms": 17800, "lines": []},
+  {"section_name": "Haunting nights", "positive_local_styles": ["creeping dread: near silence, a detuned music-box-like oud figure, airy breath textures, faint distant reed drone, single low piano notes"], "negative_local_styles": ["drums", "loud"], "duration_ms": 35500, "lines": []},
+  {"section_name": "The underworld", "positive_local_styles": ["the climax: deep ritual frame drums slowly pounding, dark low reed drone, dissonant bowed strings and growling textures swelling, hypnotic and terrifying, ending on a sudden hard cut to silence"], "negative_local_styles": ["happy", "melody hooks"], "duration_ms": 37500, "lines": []},
+  {"section_name": "Milk and forty nights", "positive_local_styles": ["sorrowful prayer: a gentle ney flute lament over soft warm strings, slow and solemn, hopeful but uneasy"], "negative_local_styles": ["drums", "loud"], "duration_ms": 27700, "lines": []},
+  {"section_name": "The child", "positive_local_styles": ["an eerie lullaby: a simple slow lullaby melody on oud and music box, slightly detuned and unsettling, a cold drone underneath, ends with one deep low hit and a long dark fading tail"], "negative_local_styles": ["drums", "happy"], "duration_ms": 28000, "lines": []}
+ ]
+}
