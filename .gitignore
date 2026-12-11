@@ -5,3 +5,6 @@ out
 .remotion
 public/v03/vo.wav
 videos/05/music/*.wav
+public/v05/vo.wav
+public/v05/vo-fx.wav
+public/v05/vo-fx.graph
